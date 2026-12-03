@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anabel Ramos · Salud Integrativa · Readaptación deportiva en Pilas (Sevilla)</title>
 <meta name="description" content="Estudio de readaptación deportiva en Pilas, Sevilla. Embarazo y posparto, suelo pélvico y diástasis, lesiones deportivas y patologías crónicas y neurológicas.">
-<meta name="theme-color" content="#0F1110">
+<meta name="theme-color" content="#1E3631">
 <style>
 @font-face{font-family:'Cormorant';font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Cormorant';font-weight:500;font-style:italic;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
 @font-face{font-family:'Jost';font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Jost';font-weight:500;font-display:swap;src:url(fonts/jost-latin-500-normal.woff2) format('woff2')}
-:root{--bk:#0F1110;--bk2:#181B19;--g:#2FA35A;--g2:#46C274;--gl:#E8F3EC;--w:#FAFAF7;--ink:#151816;--soft:#68706A;--line:#E3E6E1;--wa:#25D366}
+:root{--bk:#1E3631;--bk2:#26433D;--g:#C26A47;--g2:#E9A07C;--gl:#EFE5D8;--w:#F7F2EA;--ink:#1D2623;--soft:#6B6F66;--line:#E4D9CA;--wa:#25D366}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{font-family:'Jost',system-ui,sans-serif;font-size:17px;line-height:1.65;color:var(--ink);background:var(--w);overflow-x:hidden}
@@ -37,7 +37,7 @@ section{padding:110px 0;position:relative}
 
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,transform .4s,box-shadow .4s}
-header.solid{background:rgba(250,250,247,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+header.solid{background:rgba(247,242,234,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
 header.hide{transform:translateY(-100%)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;transition:color .4s}
@@ -95,7 +95,7 @@ header.solid .burger{color:var(--ink)}
 .about h2 .serif{color:var(--g)}
 .about p{color:var(--soft);margin-bottom:16px;font-size:1.05rem}
 .stack{position:relative;height:560px}
-.stack img{position:absolute;width:58%;aspect-ratio:352/400;object-fit:cover;border-radius:20px;box-shadow:0 30px 60px rgba(15,17,16,.18)}
+.stack img{position:absolute;width:58%;aspect-ratio:352/400;object-fit:cover;border-radius:20px;box-shadow:0 30px 60px rgba(30,54,49,.2)}
 .stack img:nth-child(1){left:0;top:0}
 .stack img:nth-child(2){right:0;top:120px}
 .stack .note{position:absolute;left:10%;bottom:10px;background:var(--bk);color:#fff;border-radius:18px;padding:18px 22px;max-width:260px;font-size:.95rem;line-height:1.4}
@@ -123,17 +123,20 @@ header.solid .burger{color:var(--ink)}
 .item:hover .peek{opacity:1;transform:translate(0,-50%) rotate(-3deg) scale(1)}
 
 /* método */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:60px;position:relative}
-.steps::before{content:"";position:absolute;left:0;right:0;top:30px;height:1px;background:var(--line)}
-.steps .bar{position:absolute;left:0;top:30px;height:2px;background:var(--g);width:0;transition:width 1.8s cubic-bezier(.6,0,.2,1)}
-.steps.in .bar{width:100%}
-.step{position:relative;padding-top:66px}
-.step i{position:absolute;top:18px;left:0;width:25px;height:25px;border-radius:50%;background:var(--w);border:2px solid var(--g);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
-.steps.in .step i{transform:scale(1)}
-.steps.in .step:nth-child(3) i{transition-delay:.45s}.steps.in .step:nth-child(4) i{transition-delay:.9s}.steps.in .step:nth-child(5) i{transition-delay:1.35s}
-.step h3{font-size:1.5rem;margin-bottom:8px}
-.step h3 span{font-family:'Cormorant',serif;font-style:italic;color:var(--g);margin-right:6px}
-.step p{color:var(--soft);font-size:.97rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px;counter-reset:st}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 26px 28px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,background .5s,color .5s}
+.step::before{counter-increment:st;content:"0" counter(st);position:absolute;right:16px;top:4px;font-family:'Cormorant',serif;font-style:italic;font-size:5.4rem;line-height:1;color:transparent;-webkit-text-stroke:1px var(--g);opacity:.55;transition:transform .6s,opacity .5s}
+.step::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.steps.in .step::after{transform:scaleX(1)}
+.steps.in .step:nth-child(2)::after{transition-delay:.15s}.steps.in .step:nth-child(3)::after{transition-delay:.3s}.steps.in .step:nth-child(4)::after{transition-delay:.45s}
+.step:hover{transform:translateY(-6px);background:var(--bk);color:#fff;box-shadow:0 24px 50px rgba(30,54,49,.25)}
+.step:hover::before{opacity:1;transform:translateY(-4px) rotate(-4deg);-webkit-text-stroke-color:var(--g2)}
+.step:hover p{color:rgba(255,255,255,.7)}
+.step .ico{width:46px;height:46px;border-radius:14px;background:var(--gl);display:grid;place-items:center;margin-bottom:56px;color:var(--g);transition:background .5s}
+.step:hover .ico{background:rgba(255,255,255,.1);color:var(--g2)}
+.step .ico svg{width:22px;height:22px}
+.step h3{font-size:1.45rem;margin-bottom:8px}
+.step p{color:var(--soft);font-size:.96rem;transition:color .5s}
 .center{text-align:center}
 .center h2{font-size:clamp(2.3rem,5vw,3.8rem);margin-top:16px}
 .center h2 .serif{color:var(--g)}
@@ -144,7 +147,7 @@ header.solid .burger{color:var(--ink)}
 .gal-track figure{width:290px;flex:none;border-radius:20px;overflow:hidden;position:relative}
 .gal-track img{width:100%;aspect-ratio:352/400;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .gal-track figure:hover img{transform:scale(1.06)}
-.gal-track figcaption{position:absolute;left:14px;bottom:14px;background:rgba(15,17,16,.75);color:#fff;font-size:.82rem;padding:5px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.gal-track figcaption{position:absolute;left:14px;bottom:14px;background:rgba(30,54,49,.8);color:#fff;font-size:.82rem;padding:5px 12px;border-radius:999px;backdrop-filter:blur(6px)}
 
 /* política */
 .policy{display:flex;gap:22px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:4px solid var(--g);border-radius:18px;padding:26px 28px;margin-top:40px}
@@ -198,8 +201,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .item{grid-template-columns:60px 1fr 44px}
   .item p{grid-column:2/3;grid-row:2}
   .item .peek{display:none}
-  .steps{grid-template-columns:1fr 1fr;row-gap:40px}
-  .steps::before,.steps .bar{display:none}
+  .steps{grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
   .burger{display:block}
@@ -213,7 +215,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   section{padding:80px 0}
   .wrap{padding:0 16px}
   .hero-actions .btn{flex:1 1 100%;justify-content:center}
-  .steps{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:12px}
+  .step{display:grid;grid-template-columns:46px 1fr;column-gap:16px;padding:22px 20px}
+  .step .ico{margin:0;grid-row:span 2}
+  .step::before{font-size:3.6rem;top:2px}
   .stack{height:400px}
   .gal-track figure{width:220px}
   form{padding:26px 20px}
@@ -277,7 +282,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="stack">
       <img class="rv-img" src="img/g1.jpg" alt="Anabel acompañando a una clienta en un ejercicio" width="352" height="400" loading="lazy" data-speed="-0.06">
       <img class="rv-img" src="img/g4.jpg" alt="Clienta entrenando con balón medicinal en el estudio" width="352" height="400" loading="lazy" data-speed="0.08">
-      <div class="note rv"><b>Nueva etapa</b>Anabel Ramos Estudio evoluciona a Salud Integrativa.</div>
     </div>
     <div>
       <span class="tag rv">Sobre mí</span>
@@ -308,11 +312,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <div class="center"><span class="tag rv">Cómo trabajo</span><h2 class="rv">Un proceso <span class="serif">claro y cercano</span></h2></div>
     <div class="steps" id="steps">
-      <span class="bar"></span>
-      <div class="step"><i></i><h3><span>01</span>Valoración</h3><p>Conocemos tu historia y evaluamos cómo se mueve tu cuerpo.</p></div>
-      <div class="step"><i></i><h3><span>02</span>Plan a medida</h3><p>Diseño un programa adaptado a tu momento y tus objetivos.</p></div>
-      <div class="step"><i></i><h3><span>03</span>Sesiones guiadas</h3><p>Entrenamos juntas en el estudio, corrigiendo cada detalle.</p></div>
-      <div class="step"><i></i><h3><span>04</span>Seguimiento</h3><p>Medimos tu evolución y ajustamos el plan cuando lo necesitas.</p></div>
+      <div class="step"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Valoración</h3><p>Conocemos tu historia y evaluamos cómo se mueve tu cuerpo.</p></div>
+      <div class="step"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v18H7zM10 8h4M10 12h4M10 16h2"/></svg></span><h3>Plan a medida</h3><p>Diseño un programa adaptado a tu momento y tus objetivos.</p></div>
+      <div class="step"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg></span><h3>Sesiones guiadas</h3><p>Entrenamos juntas en el estudio, corrigiendo cada detalle.</p></div>
+      <div class="step"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><h3>Seguimiento</h3><p>Medimos tu evolución y ajustamos el plan cuando lo necesitas.</p></div>
     </div>
     <div class="policy rv"><b>⭕</b><p><strong>Política del estudio.</strong> Para anular o modificar una cita (sesión o valoración previa), avisa con un mínimo de <strong>24 h de antelación</strong>. Si no, la sesión se computará como realizada y abonada.</p></div>
   </div>
