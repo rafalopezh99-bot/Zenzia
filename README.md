@@ -73,3 +73,22 @@ Dar de alta una web nueva:
 Requisito: variable de entorno `NETLIFY_AUTH_TOKEN` (token personal de Netlify) en el sitio de Zenzia.
 
 `public/zz/site.js` queda solo para las webs que aún lo cargan (3DLAB); ya no registra visitas.
+
+## Seguridad del registro (anti-bots)
+
+En noviembre de 2026 entraron bots que creaban cuentas con enlaces de spam en el nombre. Defensas:
+
+- **Formulario** (`lib/signupGuard.ts`): campo trampa oculto, sello de tiempo firmado (mínimo 3 s
+  rellenando el formulario), límite de 5 intentos por hora y por IP, nombres sin enlaces ni
+  reclamos y dominios de email desechables bloqueados. A los bots se les responde como si todo
+  hubiera ido bien, sin crear nada.
+- **El negocio se crea al confirmar el email**, no al registrarse (`finishSignup` en
+  `lib/signup.ts`, desde `/auth/callback` o al iniciar sesión). La función
+  `create_signup_company` exige sesión del propio usuario y email confirmado
+  (migración `2026-12-03b`), y valida los textos (`signup_text_ok`, migración `2026-12-03a`).
+- **Captcha (Cloudflare Turnstile)** en registro, login y recuperar contraseña. Se activa así:
+  1. Cloudflare → Turnstile → añadir sitio (`zenzia.es`, `app.zenzia.es`, `www.zenzia.es`).
+  2. Netlify → variable `NEXT_PUBLIC_TURNSTILE_SITE_KEY` con la clave pública, y volver a desplegar.
+  3. Supabase → Authentication → Attack Protection → activar Captcha, proveedor Turnstile, con la
+     clave secreta. Así Supabase rechaza también las altas hechas directamente contra su API.
+- En Supabase → Authentication: confirmación de email activada y límites de envío por defecto.

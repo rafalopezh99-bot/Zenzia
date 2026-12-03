@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Card, Input, Select, PrimaryButton } from "@/components/ui";
 import { VERTICAL_CATALOG, VERTICAL_CATEGORIES } from "@/lib/verticals";
 import ZenziaLogo from "@/components/ZenziaLogo";
+import Captcha from "@/components/Captcha";
+import { formStamp } from "@/lib/signupGuard";
 
 // Alta de cuenta en Zenzia (autoservicio): crea usuario, negocio y módulos
 // de su sector. Después: asistente inicial (/onboarding) y pago del plan
@@ -22,8 +24,16 @@ export default async function RegistroPage(props: { searchParams: Promise<{ plan
         )}
 
         <form action="/api/registro" method="post" className="space-y-3">
-          <Input name="full_name" placeholder="Tu nombre" required className="w-full" />
-          <Input name="business_name" placeholder="Nombre de tu consulta o negocio" required className="w-full" />
+          {/* Anti-bots (lib/signupGuard.ts): sello de tiempo firmado y campo trampa que una persona no ve. */}
+          <input type="hidden" name="t" value={formStamp()} />
+          <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+            <label>
+              No rellenes este campo
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+            </label>
+          </div>
+          <Input name="full_name" placeholder="Tu nombre" required maxLength={80} className="w-full" />
+          <Input name="business_name" placeholder="Nombre de tu consulta o negocio" required maxLength={100} className="w-full" />
           <div className="group space-y-3">
           <Select name="vertical" required defaultValue="" className="w-full">
             <option value="" disabled>
@@ -64,6 +74,7 @@ export default async function RegistroPage(props: { searchParams: Promise<{ plan
               .
             </span>
           </label>
+          <Captcha />
           <PrimaryButton className="w-full">Crear cuenta</PrimaryButton>
         </form>
 

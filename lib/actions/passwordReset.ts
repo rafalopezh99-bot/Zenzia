@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
+import { captchaToken } from "@/lib/signupGuard";
 
 // Paso 1: email con el enlace para cambiar la contraseña. Siempre se responde
 // lo mismo (exista o no la cuenta) para no revelar qué emails están dados de alta.
@@ -12,7 +13,11 @@ export async function requestPasswordReset(formData: FormData) {
     const h = await headers();
     const origin = process.env.NEXT_PUBLIC_SITE_URL ?? `${h.get("x-forwarded-proto") ?? "https"}://${h.get("host")}`;
     const supabase = await createClient();
-    await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${origin}/auth/callback?next=/nueva-contrasena` });
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${origin}/auth/callback?next=/nueva-contrasena`,
+      captchaToken: captchaToken(formData),
+    });
+    if (error && /captcha/i.test(error.message)) redirect("/recuperar?error=Completa la verificación de seguridad.");
   }
   redirect("/recuperar?enviado=1");
 }

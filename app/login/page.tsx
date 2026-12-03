@@ -5,10 +5,12 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Input, PrimaryButton } from "@/components/ui";
 import ZenziaLogo from "@/components/ZenziaLogo";
+import Captcha from "@/components/Captcha";
 
 export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const router = useRouter();
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -21,6 +23,7 @@ export default function LoginPage() {
     if (result.error) {
       setError(result.error);
       setLoading(false);
+      setAttempt((n) => n + 1); // token de captcha nuevo para el siguiente intento
       return;
     }
     router.push("/dashboard");
@@ -43,6 +46,7 @@ export default function LoginPage() {
             ¿Olvidaste tu contraseña?
           </Link>
         </div>
+        <Captcha resetKey={attempt} />
         {error && <p className="text-sm text-red-600">{error}</p>}
         <PrimaryButton disabled={loading} className="w-full">
           {loading ? "Entrando..." : "Entrar"}
