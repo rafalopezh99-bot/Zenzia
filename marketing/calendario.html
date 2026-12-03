@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario de contenido Zenzia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: agenda de trabajo, clara y práctica, en la voz de marca de Zenzia.
+   IDEA: la propia agenda de Zenzia: días con hora colgada y una cita por publicación.
+   PICTURE: la agenda semanal es la imagen; arriba, la tira del mes con un punto por publicación.
+   COLOUR and TYPE: blanco + azul marino Zenzia #163e6e + celeste #2f9ce0; Inter, como la marca.
+   LAYOUT: cabecera corta, tira del mes, pestañas de semana, lista de días; rutina y hashtags al final. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1a2c);--raised:light-dark(#f1f6fb,#12263d);--ink:light-dark(#0b2a4a,#e6eef7);
+--muted:light-dark(#5c7893,#9fb6cc);--line:light-dark(#dce7f1,#22405f);--navy:light-dark(#163e6e,#4fa8e8);
+--cel:#2f9ce0;--onnavy:light-dark(#fff,#0b1a2c);--ok:light-dark(#1f7a4a,#5fd39a);--okbg:light-dark(#e4f4ea,#123526);
+--hol:light-dark(#fbeee6,#3a2418);--holink:light-dark(#9a4b1d,#f0b48c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:24px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:62ch;margin:12px 0 0}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:26px}
+.strip .h{font-size:13px;color:var(--muted);text-align:center;font-weight:600}
+.sd{border-radius:12px;background:var(--raised);padding:8px 6px;min-height:58px;cursor:pointer;border:2px solid transparent;text-align:left;font:inherit;color:inherit}
+.sd b{font-size:15px}.sd.hol{background:var(--hol)}.sd.hol b{color:var(--holink)}
+.sd.cur{border-color:var(--navy)}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:6px}.dots i{width:8px;height:8px;border-radius:50%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:50%}
+.c-car{background:#163e6e}.c-reel{background:#2f9ce0}.c-li{background:#e8913a}.c-post{background:#6cc1ee}.c-st{background:#9fb6cc}
+:root[data-theme=dark] .c-car{background:#4fa8e8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .c-car{background:#4fa8e8}}
+.tabs{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:2;border-bottom:1px solid var(--line)}
+.tab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--onnavy)}
+.tab:focus-visible,.sd:focus-visible,button:focus-visible{outline:3px solid var(--cel);outline-offset:2px}
+.week{margin-top:28px}
+.wk-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.wk-h p{margin:0;color:var(--muted)}
+.prog{font-size:14px;color:var(--muted);white-space:nowrap}
+.day{display:grid;grid-template-columns:86px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.dn{font-size:34px;font-weight:800;line-height:1;color:var(--navy)}.dn small{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:6px}
+.day.hol .dn{color:var(--holink)}
+.item{border-radius:16px;background:var(--raised);padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}
+.item:last-child{margin-bottom:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--muted)}
+.meta .pl{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}.meta .pl i{width:10px;height:10px;border-radius:50%}
+.t{font-size:18px;font-weight:700;line-height:1.3;margin:4px 0 2px}
+.d{margin:0;color:var(--muted);font-size:15px}
+.hook{margin:8px 0 0;font-size:15px;border-left:3px solid var(--cel);padding-left:10px}
+.st{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;align-self:start}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.todo{background:var(--bg);color:var(--navy);border:1.5px solid var(--line)}
+.chk{grid-column:2;grid-row:2;align-self:end;justify-self:end;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--navy)}
+.item.done{opacity:.55}.item.done .t{text-decoration:line-through}
+.note{font-size:14px;color:var(--holink);background:var(--hol);border-radius:12px;padding:10px 14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.box{background:var(--raised);border-radius:18px;padding:20px}
+.box h3{margin:0 0 8px;font-size:18px}
+.box ul{margin:0;padding-left:18px}.box li{margin:4px 0}
+.tags{font-size:15px;color:var(--muted);margin:6px 0 10px;overflow-wrap:anywhere}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--navy);color:var(--onnavy);font:600 15px Inter,sans-serif;cursor:pointer}
+.small{font-size:13px;color:var(--muted)}
+@media(max-width:600px){.day{grid-template-columns:1fr;gap:10px}.dn{display:flex;align-items:baseline;gap:10px}.dn small{margin:0}
+.item{grid-template-columns:1fr}.st{justify-self:start;grid-row:1}.chk{grid-column:1;grid-row:auto;justify-self:start}
+.sd{min-height:48px;padding:6px 4px}.sd b{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.item{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+ <div class="wrap">
+  <h1>Calendario de contenido de Zenzia: diciembre</h1>
+  <p class="lead">Del lunes 7 de diciembre al domingo 3 de enero. Tres publicaciones de Instagram y dos de LinkedIn por semana, historias a diario y los festivos libres. Pulsa un día para ir a él y marca cada publicación cuando la subas.</p>
+  <div class="strip" id="strip" aria-label="Mes"></div>
+  <div class="legend">
+   <span><i class="c-car"></i>Carrusel Instagram</span><span><i class="c-reel"></i>Reel (Instagram + TikTok)</span>
+   <span><i class="c-post"></i>Post Instagram</span><span><i class="c-li"></i>LinkedIn</span><span><i class="c-st"></i>Solo historias</span>
+  </div>
+ </div>
+</header>
+<main class="band" style="padding-top:20px">
+ <div class="wrap">
+  <div class="tabs" id="tabs" role="group" aria-label="Semanas"></div>
+  <div id="weeks"></div>
+
+  <section style="margin-top:44px">
+   <h2>Lo que se repite cada semana</h2>
+   <div class="grid2">
+    <div class="box"><h3>Horarios</h3><ul>
+     <li>Instagram: de 13:00 a 14:30 o de 20:30 a 22:00</li>
+     <li>LinkedIn: de 8:00 a 9:30, de martes a jueves</li>
+     <li>TikTok: el mismo Reel, el mismo día, de 19:00 a 21:00</li></ul></div>
+    <div class="box"><h3>Historias, cada día (5 minutos)</h3><ul>
+     <li>Compartir la publicación del día con una pregunta o encuesta</li>
+     <li>Un «detrás de escena»: tu pantalla, tu mesa, lo que estás mejorando</li>
+     <li>Una vez por semana: sticker de enlace a zenzia.es</li></ul></div>
+    <div class="box"><h3>Después de publicar (15 minutos)</h3><ul>
+     <li>Responder todos los comentarios la primera hora</li>
+     <li>Comentar en 10 cuentas de fisios, nutris o entrenadores</li>
+     <li>Domingo: anotar qué publicación funcionó mejor</li></ul></div>
+   </div>
+  </section>
+
+  <section style="margin-top:44px">
+   <h2>Hashtags para copiar</h2>
+   <div class="grid2" id="tagbox"></div>
+   <p class="small" id="copied" aria-live="polite"></p>
+  </section>
+ </div>
+</main>
+
+<script>
+{
+const P={car:["Carrusel","c-car"],reel:["Reel","c-reel"],post:["Post","c-post"],li:["LinkedIn","c-li"],st:["Historias","c-st"]};
+const W=[
+ {n:"Semana 1",r:"7–13 dic",tema:"Presentación: qué problema resolvemos",days:[
+  {d:7,w:"Lun",it:[{p:"car",h:"13:30",t:"5 señales de que tu agenda te está costando dinero",x:"Carrusel de 7 imágenes. Engancha con el dolor del día a día.",k:"¿Cuántas de estas te pasan?",ok:1}]},
+  {d:8,w:"Mar",hol:"Festivo (Inmaculada). Solo una historia con encuesta: «¿Cuál de las 5 señales te pasa más?»",it:[{p:"st",h:"12:00",t:"Encuesta del carrusel en historias",x:"Reutiliza la portada del carrusel con el sticker de encuesta."}]},
+  {d:9,w:"Mié",it:[{p:"reel",h:"20:30",t:"Tu cliente reserva mientras duermes",x:"Reel de 16 s del flujo de reserva online. Añade un audio en tendencia.",k:"Son las 23:47 y tu cliente quiere cita.",ok:1}]},
+  {d:10,w:"Jue",it:[{p:"li",h:"8:30",t:"Presentación: estoy construyendo Zenzia",x:"Post personal con la imagen de presentación. Pide que lo prueben y opinen.",k:"Llevo meses construyendo algo y hoy toca contarlo.",ok:1}]},
+  {d:11,w:"Vie",it:[{p:"post",h:"13:30",t:"Zenzia en una imagen: los 3 planes",x:"Start 14,99 €, Smart 34,99 € y Pro 49,99 €, con lo principal de cada uno y la prueba de 14 días.",k:"¿Qué plan encaja con tu negocio?"}]},
+  {d:12,w:"Sáb",it:[{p:"st",h:"11:00",t:"Detrás de escena",x:"Una foto o vídeo tuyo trabajando en Zenzia."}]}]},
+ {n:"Semana 2",r:"14–20 dic",tema:"Cobros y facturas",days:[
+  {d:14,w:"Lun",it:[{p:"car",h:"13:30",t:"VeriFactu explicado en 6 diapositivas",x:"Qué es, a quién afecta y qué tienes que hacer. Comprueba las fechas en el BOE el mismo día de publicar: han cambiado varias veces.",k:"VeriFactu sin tecnicismos."}]},
+  {d:15,w:"Mar",it:[{p:"li",h:"8:30",t:"Por qué un CRM por sectores y no uno genérico",x:"Un fisio no necesita lo mismo que un taller: módulos que se activan según el negocio.",k:"Un fisio y un taller no deberían usar el mismo programa."}]},
+  {d:16,w:"Mié",it:[{p:"reel",h:"20:30",t:"De la cita a la factura en 10 segundos",x:"Grabación de pantalla: marcar una cita como cobrada y ver la factura generada.",k:"Cobras la cita. La factura ya está hecha."}]},
+  {d:17,w:"Jue",it:[{p:"li",h:"8:30",t:"Pregunta abierta: ¿cómo gestionas tus cobros?",x:"Post corto para generar conversación con profesionales y entender sus problemas.",k:"Pregunta sincera para autónomos que trabajan con citas:"}]},
+  {d:18,w:"Vie",it:[{p:"car",h:"13:30",t:"3 mensajes para reclamar un pago sin quedar mal",x:"Plantillas de WhatsApp listas para copiar: suave, recordatorio y firme. Es contenido que se guarda y se comparte.",k:"Guárdalo para la próxima vez que te deban dinero."}]},
+  {d:19,w:"Sáb",it:[{p:"st",h:"11:00",t:"Encuesta: ¿cobras al momento o a final de mes?",x:"Historia con encuesta; las respuestas te sirven para ideas de contenido."}]}]},
+ {n:"Semana 3",r:"21–27 dic",tema:"Cierre de año",days:[
+  {d:21,w:"Lun",it:[{p:"car",h:"13:30",t:"Cierra el año en orden: checklist de 7 pasos",x:"Revisar cobros pendientes, facturas, clientes inactivos, horarios de enero, reseñas…",k:"Antes de irte de vacaciones, haz esto."}]},
+  {d:22,w:"Mar",it:[{p:"li",h:"8:30",t:"Balance del año construyendo Zenzia",x:"Lo que has construido, lo que aprendiste y lo que harías distinto. Sin cifras que no tengas.",k:"Lo que aprendí este año construyendo un CRM yo solo."}]},
+  {d:23,w:"Mié",it:[{p:"reel",h:"20:30",t:"Adiós a los clientes que no avisan",x:"Recordatorios automáticos: la cita, el email que llega y la agenda llena.",k:"¿Otra vez un hueco vacío en la agenda?"}]},
+  {d:24,w:"Jue",hol:"Nochebuena. Solo una historia de felicitación, publicada por la mañana.",it:[{p:"st",h:"10:00",t:"Felices fiestas",x:"Historia sencilla con el logo de Zenzia."}]},
+  {d:25,w:"Vie",hol:"Navidad. Sin publicaciones.",it:[]}]},
+ {n:"Semana 4",r:"28 dic–3 ene",tema:"Empieza 2027 organizado",days:[
+  {d:28,w:"Lun",it:[{p:"car",h:"13:30",t:"Propósitos 2027 para tu negocio (que sí vas a cumplir)",x:"5 propósitos concretos: reservas online, cero facturas a mano, reseñas, recuperar clientes, menos WhatsApp.",k:"Este año, tu negocio también tiene propósitos."}]},
+  {d:29,w:"Mar",it:[{p:"li",h:"8:30",t:"Qué viene en Zenzia en 2027",x:"Lo que está en camino: notas con IA, lista de espera, pago online y conexiones con otras apps.",k:"Esto es lo que viene en Zenzia en 2027."}]},
+  {d:30,w:"Mié",it:[{p:"reel",h:"20:30",t:"Reseñas de Google en piloto automático",x:"Tras la cita, el cliente recibe la petición de reseña sin que tú hagas nada.",k:"¿Cuántas reseñas te ha dejado tu último mes de clientes?"}]},
+  {d:31,w:"Jue",hol:"Nochevieja. Solo una historia de cierre de año.",it:[{p:"st",h:"12:00",t:"Gracias por este año",x:"Historia corta de despedida del año."}]},
+  {d:1,w:"Vie",hol:"Año Nuevo. Sin publicaciones.",it:[]},
+  {d:2,w:"Sáb",it:[{p:"post",h:"12:00",t:"Empieza enero con 14 días gratis",x:"Post de llamada a la acción: prueba Zenzia gratis durante 14 días.",k:"Enero empieza aquí."}]}]}
+];
+const KEY="zz-cal-done";let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const id=(wi,d,i)=>`w${wi}d${d}i${i}`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const all=[];W.forEach((w,wi)=>w.days.forEach(d=>all.push({wi,...d})));
+const strip=document.getElementById("strip");
+const dates=[];for(let i=0;i<28;i++){const dt=new Date(2026,11,7+i);dates.push(dt)}
+strip.innerHTML="LMXJVSD".split("").map(c=>`<div class="h">${c}</div>`).join("")+dates.map((dt,i)=>{
+ const wi=Math.floor(i/7),d=dt.getDate(),e=W[wi].days.find(x=>x.d===d);
+ const dots=e?e.it.map(it=>`<i class="${P[it.p][1]}"></i>`).join(""):"";
+ return `<button class="sd${e&&e.hol?" hol":""}" data-w="${wi}" data-d="${d}" aria-label="${d} de ${dt.getMonth()===11?"diciembre":"enero"}"><b>${d}</b><div class="dots">${dots}</div></button>`}).join("");
+
+const tabs=document.getElementById("tabs");
+tabs.innerHTML=W.map((w,i)=>`<button class="tab" data-w="${i}">${w.n} · ${w.r}</button>`).join("")+`<button class="tab" data-w="all">Todo</button>`;
+
+const weeks=document.getElementById("weeks");
+function render(){
+ weeks.innerHTML=W.map((w,wi)=>{
+  const items=w.days.flatMap(d=>d.it.map((it,i)=>id(wi,d.d,i)));const n=items.filter(k=>done[k]).length;
+  return `<section class="week" id="week-${wi}" data-w="${wi}"><div class="wk-h"><div><h2>${w.n}: ${esc(w.tema)}</h2><p>${w.r}</p></div><span class="prog">${n} de ${items.length} publicadas</span></div>`+
+  w.days.map(d=>`<div class="day${d.hol?" hol":""}" id="d-${wi}-${d.d}"><div class="dn">${d.d}<small>${d.w}</small></div><div>`+
+   (d.hol?`<p class="note">${esc(d.hol)}</p>`:"")+
+   d.it.map((it,i)=>{const k=id(wi,d.d,i);return `<div class="item${done[k]?" done":""}"><div><div class="meta"><span class="pl"><i class="${P[it.p][1]}"></i>${P[it.p][0]}</span><span>${it.h}</span></div>
+    <div class="t">${esc(it.t)}</div><p class="d">${esc(it.x)}</p>${it.k?`<p class="hook">Primera frase: «${esc(it.k)}»</p>`:""}</div>
+    <span class="st ${it.ok?"ok":"todo"}">${it.ok?"Listo para subir":"Por preparar"}</span>
+    <label class="chk"><input type="checkbox" data-k="${k}"${done[k]?" checked":""}> Publicado</label></div>`}).join("")+`</div></div>`).join("")+`</section>`}).join("");
+}
+let cur="all";
+function show(w){cur=w;for(const b of tabs.children)b.setAttribute("aria-pressed",String(b.dataset.w===String(w)));
+ for(const s of weeks.children)s.hidden=!(w==="all"||s.dataset.w===String(w))}
+render();
+// Semana actual por defecto según la fecha de hoy
+const t=new Date(),start=new Date(2026,11,7),diff=Math.floor((new Date(t.getFullYear(),t.getMonth(),t.getDate())-start)/864e5);
+show(diff>=0&&diff<28?Math.floor(diff/7):"all");
+if(diff>=0&&diff<28){const b=strip.querySelectorAll(".sd")[diff];if(b)b.classList.add("cur")}
+
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)show(b.dataset.w==="all"?"all":+b.dataset.w)});
+strip.addEventListener("click",e=>{const b=e.target.closest(".sd");if(!b)return;const wi=+b.dataset.w;
+ if(cur!=="all"&&cur!==wi)show(wi);const el=document.getElementById(`d-${wi}-${b.dataset.d}`);
+ if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})});
+weeks.addEventListener("change",e=>{const c=e.target.closest("input[data-k]");if(!c)return;done[c.dataset.k]=c.checked;save();render();show(cur)});
+
+const TAGS=[["Instagram · sectores","#fisioterapia #nutricionista #entrenadorpersonal #psicologia #centrodeestetica #pilates #autonomos #emprendedoras"],
+ ["Instagram · gestión","#gestiondenegocios #agendaonline #reservasonline #crm #productividad #negociolocal #facturacion"],
+ ["LinkedIn","#emprendimiento #saas #crm #autonomos #buildinpublic #pymes"]];
+const tb=document.getElementById("tagbox"),cp=document.getElementById("copied");
+tb.innerHTML=TAGS.map((x,i)=>`<div class="box"><h3>${x[0]}</h3><p class="tags">${x[1]}</p><button class="btn" data-i="${i}">Copiar</button></div>`).join("");
+tb.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+ try{await navigator.clipboard.writeText(TAGS[+b.dataset.i][1]);cp.textContent="Copiado."}catch(_){cp.textContent="No se pudo copiar: mantén pulsado el texto para seleccionarlo."}});
+}
+</script>
+</body>
+</html>
