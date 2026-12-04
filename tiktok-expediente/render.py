@@ -202,6 +202,7 @@ if __name__ == "__main__":
             "[2]volume=0.22[mu];[vo]asplit[vo1][vo2];[mu][vo1]sidechaincompress=threshold=0.05:ratio=4:release=400[mud];"
             "[vo2][mud]amix=inputs=2:normalize=0:duration=first[a]",
             "-map","0:v","-map","[a]","-c:v","libx264","-preset","slow","-crf","23","-maxrate","3500k","-bufsize","7000k",
-            "-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-movflags","+faststart","-shortest",f"videos/{v['id']}.mp4"], check=True)
-        os.remove(tmpv)
+            "-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-movflags","+faststart","-t",f"{T:.3f}",f"videos/{v['id']}.mp4"], check=True)
+        d = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f"videos/{v['id']}.mp4"]))
+        assert abs(d - T) < 0.3, f"duracion {d} != {T}"
         print(v["id"], f"{T:.1f}s", flush=True)
