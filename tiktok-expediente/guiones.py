@@ -61,3 +61,43 @@ VIDEOS = [
   "voz": "La estafa de sesenta y cinco mil millones de dólares. Bernie Madoff no era un desconocido: había sido presidente del NASDAQ. Prometía a sus clientes ganancias estables, año tras año, sin pérdidas. El truco: pagaba a los inversores antiguos con el dinero de los nuevos. Un esquema Ponzi que duró décadas. Un analista, Harry Markopolos, avisó a la SEC varias veces desde el año 2000. Nadie hizo caso. En 2008, con la crisis, los clientes pidieron su dinero… y no había. Madoff se lo confesó a sus hijos, y ellos lo denunciaron. Condena: ciento cincuenta años de prisión. Murió en la cárcel en 2021. ¿Cómo nadie lo vio venir? Sígueme para más casos.",
  },
 ]
+
+# Narración por diapositiva (números escritos en letra para la voz)
+NARRACION = {
+ "01-torre-eiffel": [
+  "El hombre que vendió la Torre Eiffel… dos veces.",
+  "París, mil novecientos veinticinco. Un periódico publica que mantener la torre cuesta una fortuna.",
+  "Víctor Lustig, estafador profesional, lo lee… y tiene una idea.",
+  "Se hace pasar por funcionario del gobierno francés.",
+  "Reúne en secreto a cinco empresarios de chatarra en un hotel de lujo.",
+  "Les dice que la torre será desmantelada y vendida como metal.",
+  "Uno de ellos, André Poisson, paga. Y Lustig huye a Austria con el dinero.",
+  "Poisson sintió tanta vergüenza que nunca lo denunció.",
+  "¿Y Lustig? Volvió a París… e intentó venderla otra vez.",
+  "Terminó sus días en Alcatraz. ¿Conocías esta historia?",
+ ],
+ "02-23F-golpe-espana": [
+  "El golpe de Estado que quedó grabado en cámara.",
+  "Madrid, veintitrés de febrero de mil novecientos ochenta y uno. El Congreso vota a un nuevo presidente.",
+  "A las seis y veintitrés de la tarde, el teniente coronel Antonio Tejero entra armado con cerca de doscientos guardias civiles.",
+  "¡Quieto todo el mundo! Y dispara al techo.",
+  "Casi todos los diputados se tiran al suelo. Tres se quedan sentados: Suárez, Carrillo y Gutiérrez Mellado.",
+  "Mientras, en Valencia, el general Milans del Bosch saca los tanques a la calle.",
+  "Una cámara de televisión siguió grabando. Y la radio narró en directo toda la noche.",
+  "A la una y catorce de la madrugada, el rey aparece en televisión contra el golpe.",
+  "Al día siguiente, Tejero se rinde. Fue condenado a treinta años de prisión.",
+  "Se le conoce como el veintitrés efe. ¿Quieres la segunda parte?",
+ ],
+ "03-madoff": [
+  "La estafa de sesenta y cinco mil millones de dólares.",
+  "Bernie Madoff no era un desconocido: había sido presidente del Nasdaq.",
+  "Prometía a sus clientes ganancias estables, año tras año. Sin pérdidas.",
+  "El truco: pagaba a los inversores antiguos con el dinero de los nuevos.",
+  "Un esquema Ponzi que duró décadas.",
+  "Un analista, Harry Markopolos, avisó a las autoridades varias veces desde el año dos mil. Nadie hizo caso.",
+  "En dos mil ocho, con la crisis, los clientes pidieron su dinero… y no había.",
+  "Madoff se lo confesó a sus hijos. Ellos lo denunciaron.",
+  "Condena: ciento cincuenta años de prisión. Murió en la cárcel en dos mil veintiuno.",
+  "¿Cómo nadie lo vio venir? Sígueme para más casos.",
+ ],
+}

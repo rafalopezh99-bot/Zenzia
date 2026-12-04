@@ -89,12 +89,12 @@ def chrome(v, idx, n):
     layer = Image.new("RGBA", (W, H), (0,0,0,0))
     d = ImageDraw.Draw(layer)
     d.rectangle([70, 150, 70+14, 150+44], fill=RED+(255,))
-    d.text((100, 152), f"EXPEDIENTE #{v['num']}", font=f_mono, fill=WHITE+(235,))
+    d.text((100, 152), f"LO QUE NO TE CONTARON · #{v['num']}", font=f_mono, fill=WHITE+(235,))
     d.text((100, 196), v["cat"], font=f_mono, fill=RED+(255,))
     # REC dot top right
     d.ellipse([W-170, 162, W-146, 186], fill=RED+(255,))
     d.text((W-136, 152), "REC", font=f_mono, fill=WHITE+(220,))
-    d.text((70, H-330), "@expediente.oscuro", font=f_mono, fill=GREY+(200,))
+    d.text((70, H-330), "@loquenotecontaron", font=f_mono, fill=GREY+(200,))
     a = np.asarray(layer).astype(np.float32)
     return a[..., :3], a[..., 3:]/255.0
 
@@ -110,7 +110,7 @@ def ease(t): t = min(max(t,0),1); return 1-(1-t)**3
 def render(v, out):
     bg = background(v["year"])
     ch_rgb, ch_a = chrome(v, 0, 0)
-    durs = [dur(s) for s in v["slides"]]
+    durs = v.get("durs") or [dur(s) for s in v["slides"]]
     T = sum(durs); nf = int(T*FPS)
     p = subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24",
         "-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-preset","medium","-crf","19",
@@ -158,15 +158,50 @@ def music(T, out):
         "-filter_complex","[1]lowpass=f=600[n];[0][n]amix=inputs=2:normalize=0,aecho=0.8:0.6:400:0.3,"
         f"afade=t=in:d=1.5,afade=t=out:st={T-2}:d=2,loudnorm=I=-18[a]","-map","[a]","-c:a","aac","-b:a","160k",out], check=True)
 
+VOICE = "em_alex"
+TTS = "/tmp/claude-0/s/619804233246/scratchpad/tts/"
+GAP = 0.45
+
+def voiceover(v, out):
+    import soundfile as sf
+    from kokoro_onnx import Kokoro
+    from guiones import NARRACION
+    k = Kokoro(TTS+"kokoro-v1.0.onnx", TTS+"voices-v1.0.bin")
+    parts, durs, sr = [], [], 24000
+    for i, line in enumerate(NARRACION[v["id"]]):
+        a, sr = k.create(line, voice=VOICE, speed=1.05, lang="es")
+        lead = 0.35 if i == 0 else 0.12
+        tail = GAP + (1.8 if i == len(NARRACION[v["id"]])-1 else 0)
+        seg = np.concatenate([np.zeros(int(lead*sr)), a, np.zeros(int(tail*sr))])
+        parts.append(seg); durs.append(len(seg)/sr)
+    sf.write(out, np.concatenate(parts).astype(np.float32), sr)
+    return durs
+
+def music(T, out):
+    expr = ("0.18*sin(2*PI*55*t)*(0.6+0.4*sin(2*PI*0.08*t))"
+            "+0.10*sin(2*PI*82.41*t)*(0.5+0.5*sin(2*PI*0.05*t+1))"
+            "+0.05*sin(2*PI*110.3*t)"
+            "+0.35*sin(2*PI*48*t)*exp(-14*mod(t,1.25))+0.25*sin(2*PI*44*t)*exp(-14*mod(t-0.28,1.25))*gte(mod(t,1.25),0.28)")
+    subprocess.run(["ffmpeg","-y","-loglevel","error","-f","lavfi","-i",f"aevalsrc='{expr}':s=44100:d={T}",
+        "-f","lavfi","-i",f"anoisesrc=c=pink:a=0.03:d={T}",
+        "-filter_complex","[1]lowpass=f=600[n];[0][n]amix=inputs=2:normalize=0,aecho=0.8:0.6:400:0.3,"
+        f"afade=t=in:d=1.5,afade=t=out:st={T-2}:d=2,loudnorm=I=-18[a]","-map","[a]","-c:a","pcm_s16le",out], check=True)
+
 if __name__ == "__main__":
-    sel = sys.argv[1:] 
+    import os
+    S = "/tmp/claude-0/s/619804233246/scratchpad/"
+    sel = sys.argv[1:]
     for v in VIDEOS:
         if sel and v["id"] not in sel: continue
-        tmpv, tmpa = f"/tmp/claude-0/s/619804233246/scratchpad/{v['id']}.v.mp4", f"/tmp/claude-0/s/619804233246/scratchpad/{v['id']}.a.m4a"
-        import os
-        T = sum(dur(s) for s in v["slides"]) if os.path.exists(tmpv) else render(v, tmpv)
-        music(T, tmpa)
-        subprocess.run(["ffmpeg","-y","-loglevel","error","-i",tmpv,"-i",tmpa,"-c","copy","-shortest",f"videos/{v['id']}.mp4"], check=True)
-        with open(f"videos/{v['id']}.txt","w") as fh:
-            fh.write(f"DESCRIPCIÓN PARA TIKTOK:\n{v['caption']}\n\nGUION PARA VOZ EN OFF (opcional):\n{v['voz']}\n")
-        print(v["id"], f"{T:.1f}s")
+        vo = S+v["id"]+".voz.wav"
+        v["durs"] = voiceover(v, vo); T = sum(v["durs"])
+        tmpv, tmpm = S+v["id"]+".v.mp4", S+v["id"]+".m.wav"
+        render(v, tmpv); music(T, tmpm)
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-i",tmpv,"-i",vo,"-i",tmpm,"-filter_complex",
+            "[1]highpass=f=70,acompressor=threshold=0.1:ratio=3,loudnorm=I=-15:TP=-1.5[vo];"
+            "[2]volume=0.22[mu];[vo]asplit[vo1][vo2];[mu][vo1]sidechaincompress=threshold=0.05:ratio=4:release=400[mud];"
+            "[vo2][mud]amix=inputs=2:normalize=0:duration=first[a]",
+            "-map","0:v","-map","[a]","-c:v","libx264","-preset","slow","-crf","23","-maxrate","3500k","-bufsize","7000k",
+            "-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-movflags","+faststart","-shortest",f"videos/{v['id']}.mp4"], check=True)
+        os.remove(tmpv)
+        print(v["id"], f"{T:.1f}s", flush=True)
