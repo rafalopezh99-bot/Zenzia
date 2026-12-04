@@ -196,13 +196,13 @@ if __name__ == "__main__":
         vo = S+v["id"]+".voz.wav"
         v["durs"] = voiceover(v, vo); T = sum(v["durs"])
         tmpv, tmpm = S+v["id"]+".v.mp4", S+v["id"]+".m.wav"
-        render(v, tmpv); music(T, tmpm)
+        if not os.path.exists(tmpv): render(v, tmpv)
+        music(T, tmpm)
         subprocess.run(["ffmpeg","-y","-loglevel","error","-i",tmpv,"-i",vo,"-i",tmpm,"-filter_complex",
-            "[1]highpass=f=70,acompressor=threshold=0.1:ratio=3,loudnorm=I=-15:TP=-1.5[vo];"
-            "[2]volume=0.22[mu];[vo]asplit[vo1][vo2];[mu][vo1]sidechaincompress=threshold=0.05:ratio=4:release=400[mud];"
+            "[1]highpass=f=70,acompressor=threshold=0.1:ratio=3,loudnorm=I=-15:TP=-1.5,aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono[vo];"
+            "[2]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono,volume=0.22[mu];[vo]asplit[vo1][vo2];[mu][vo1]sidechaincompress=threshold=0.05:ratio=4:release=400[mud];"
             "[vo2][mud]amix=inputs=2:normalize=0:duration=first[a]",
-            "-map","0:v","-map","[a]","-c:v","libx264","-preset","slow","-crf","23","-maxrate","3500k","-bufsize","7000k",
-            "-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-movflags","+faststart","-t",f"{T:.3f}",f"videos/{v['id']}.mp4"], check=True)
+            "-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart","-t",f"{T:.3f}",f"videos/{v['id']}.mp4"], check=True)
         d = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f"videos/{v['id']}.mp4"]))
         assert abs(d - T) < 0.3, f"duracion {d} != {T}"
         print(v["id"], f"{T:.1f}s", flush=True)
