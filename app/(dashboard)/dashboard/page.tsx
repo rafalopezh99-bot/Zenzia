@@ -70,12 +70,13 @@ export default async function DashboardPage() {
   const nextMonth = nowParts.month === 12 ? { year: nowParts.year + 1, month: 1 } : { year: nowParts.year, month: nowParts.month + 1 };
   const monthEnd = fromAppLocalInput(`${nextMonth.year}-${String(nextMonth.month).padStart(2, "0")}-01T00:00`);
 
-  // Las consultas de aquí abajo son independientes entre sí, así que se
-  // lanzan todas a la vez en vez de una detrás de otra. Lo que cambia según
-  // el vertical (academia ve sus clases de hoy/mañana; el resto ve
-  // notificaciones, próximas citas y el desglose de leads) se pide aparte
-  // para no traer de Supabase datos que luego no se van a pintar.
-  const [{ count: contactCount }, { data: paidThisMonth }, { count: supplierCount }] = await Promise.all([
+  // Todas las consultas de esta página son independientes entre sí, así que
+  // se lanzan a la vez y se esperan juntas al final (`tasks`): la página
+  // tarda lo que la consulta más lenta, no la suma de todas. Cada bloque
+  // sigue pidiendo solo lo que pinta según el vertical y los widgets
+  // activados, para no traer de Supabase datos que no se van a usar.
+  const tasks: Promise<unknown>[] = [];
+  const basePromise = Promise.all([
     supabase.from("contacts").select("*", { count: "exact", head: true }).eq("status", "active"),
     supabase
       .from("invoices")
@@ -85,7 +86,6 @@ export default async function DashboardPage() {
       .lt("paid_at", monthEnd.toISOString()),
     supabase.from("suppliers").select("*", { count: "exact", head: true }),
   ]);
-  const earnedThisMonth = (paidThisMonth ?? []).reduce((sum: number, i: any) => sum + Number(i.amount), 0);
 
   let classesToday: any[] = [];
   let classesTomorrow: any[] = [];
@@ -96,6 +96,7 @@ export default async function DashboardPage() {
     {} as Record<(typeof PIPELINE_STAGES)[number], number>
   );
 
+  tasks.push((async () => {
   if (isAcademia) {
     const [{ data: today }, { data: tomorrow }] = await Promise.all([
       supabase
@@ -137,12 +138,13 @@ export default async function DashboardPage() {
       stageCounts[stage] += 1;
     }
   }
+  })());
 
   // Gráficas nuevas — cada una solo lanza su consulta si está activada en
   // "Editar panel", para no pagar el coste de traer facturas/presupuestos
   // de empresas que no las tienen puestas en su dashboard.
   let monthlyBilling: { label: string; total: number }[] = [];
-  if (show("chart_facturacion_mensual")) {
+  if (show("chart_facturacion_mensual")) tasks.push((async () => {
     const yearStart = fromAppLocalInput(`${nowParts.year}-01-01T00:00`);
     const yearEnd = fromAppLocalInput(`${nowParts.year + 1}-01-01T00:00`);
     const { data: paidThisYear } = await supabase
@@ -156,10 +158,10 @@ export default async function DashboardPage() {
       const idx = appLocalParts(new Date((inv as any).paid_at)).month - 1;
       if (idx >= 0 && idx < 12) monthlyBilling[idx].total += Number((inv as any).amount);
     }
-  }
+  })());
 
   let yearlyBilling: { label: string; total: number }[] = [];
-  if (show("chart_facturacion_anual")) {
+  if (show("chart_facturacion_anual")) tasks.push((async () => {
     const firstYear = nowParts.year - 4;
     const rangeStart = fromAppLocalInput(`${firstYear}-01-01T00:00`);
     const { data: paidLastYears } = await supabase
@@ -174,7 +176,7 @@ export default async function DashboardPage() {
       if (yearlyMap.has(y)) yearlyMap.set(y, (yearlyMap.get(y) ?? 0) + Number((inv as any).amount));
     }
     yearlyBilling = Array.from(yearlyMap.entries()).map(([year, total]) => ({ label: String(year), total }));
-  }
+  })());
 
   // "Potenciales" = presupuestos (quotes) todavía pendientes de aprobar o
   // rechazar: es el negocio que podría cerrarse pero aún no está ganado.
@@ -182,7 +184,7 @@ export default async function DashboardPage() {
   // que "servicios potenciales" agrupa esos presupuestos por su título.
   let topClients: { id: string; label: string; sublabel?: string; value: number; badge: string }[] = [];
   let topServices: { id: string; label: string; sublabel?: string; value: number; badge: string }[] = [];
-  if (show("top_clientes_potenciales") || show("top_servicios_potenciales")) {
+  if (show("top_clientes_potenciales") || show("top_servicios_potenciales")) tasks.push((async () => {
     const { data: pendingQuotes } = await supabase
       .from("quotes")
       .select("contact_id, title, amount, contacts(full_name, custom_fields)")
@@ -232,14 +234,14 @@ export default async function DashboardPage() {
         .sort((a, b) => b.value - a.value)
         .slice(0, 5);
     }
-  }
+  })());
 
   // Sectores de consulta: la agenda de hoy y lo que requiere una acción.
   let todayAppointments: any[] = [];
   let pendingInvoiceCount = 0;
   let pendingInvoiceTotal = 0;
   let unpaidCitas = 0;
-  if (consulta && !isAcademia) {
+  if (consulta && !isAcademia) tasks.push((async () => {
     const [{ data: todayData }, { data: pendingInv }, { count: unpaid }] = await Promise.all([
       supabase
         .from("appointments")
@@ -263,7 +265,9 @@ export default async function DashboardPage() {
     pendingInvoiceCount = (pendingInv ?? []).length;
     pendingInvoiceTotal = (pendingInv ?? []).reduce((sum: number, i: any) => sum + Number(i.amount), 0);
     unpaidCitas = unpaid ?? 0;
-  }
+  })());
+  const [[{ count: contactCount }, { data: paidThisMonth }, { count: supplierCount }]] = await Promise.all([basePromise, Promise.all(tasks)]);
+  const earnedThisMonth = (paidThisMonth ?? []).reduce((sum: number, i: any) => sum + Number(i.amount), 0);
   const attention = [
     pendingInvoiceCount > 0 && {
       title: pendingInvoiceCount === 1 ? "1 factura sin cobrar" : `${pendingInvoiceCount} facturas sin cobrar`,
