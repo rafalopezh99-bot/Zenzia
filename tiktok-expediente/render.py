@@ -113,7 +113,7 @@ def render(v, out):
     durs = v.get("durs") or [dur(s) for s in v["slides"]]
     T = sum(durs); nf = int(T*FPS)
     p = subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24",
-        "-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-preset","medium","-crf","19",
+        "-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-preset","slow","-crf","23","-maxrate","3500k","-bufsize","7000k",
         "-pix_fmt","yuv420p", out], stdin=subprocess.PIPE)
     starts = np.cumsum([0]+durs)
     cache = {}
