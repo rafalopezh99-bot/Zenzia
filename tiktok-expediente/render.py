@@ -169,7 +169,7 @@ def voiceover(v, out):
     k = Kokoro(TTS+"kokoro-v1.0.onnx", TTS+"voices-v1.0.bin")
     parts, durs, sr = [], [], 24000
     for i, line in enumerate(NARRACION[v["id"]]):
-        a, sr = k.create(line, voice=VOICE, speed=1.05, lang="es")
+        a, sr = k.create(line, voice=VOICE, speed=1.1, lang="es")
         lead = 0.35 if i == 0 else 0.12
         tail = GAP + (1.8 if i == len(NARRACION[v["id"]])-1 else 0)
         seg = np.concatenate([np.zeros(int(lead*sr)), a, np.zeros(int(tail*sr))])

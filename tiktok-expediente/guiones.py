@@ -101,3 +101,87 @@ NARRACION = {
   "¿Cómo nadie lo vio venir? Sígueme para más casos.",
  ],
 }
+
+# ── Serie España: dinero y corrupción ──
+VIDEOS += [
+ {"id": "04-roldan", "num": "004", "cat": "CORRUPCIÓN", "year": "1994",
+  "slides": [
+   {"t": "El jefe de la Guardia Civil que *se fugó* con el dinero", "hook": True},
+   {"t": "1986. Luis Roldán es el primer civil al frente de la *Guardia Civil*."},
+   {"t": "Durante años cobra *comisiones* por obras de cuarteles y se queda con *fondos reservados*."},
+   {"t": "1994. Cuando todo sale a la luz… *desaparece*."},
+   {"t": "Lo buscan durante *10 meses*. Reaparece detenido en *Bangkok*."},
+   {"t": "Los papeles de Laos con los que lo entregaron resultaron ser *falsos*."},
+   {"t": "El espía que le ayudó a esconderse, Francisco Paesa, llegó a *fingir su propia muerte*."},
+   {"t": "Roldán fue condenado a *31 años* de prisión."},
+   {"t": "¿Y el dinero?\nLa mayor parte *nunca apareció*.", "end": True},
+  ],
+  "caption": "El jefe de la Guardia Civil que se fugó con el dinero 💰🇪🇸 La historia de Luis Roldán parece una película… y de hecho lo es. ¿Dónde crees que está el dinero? #roldan #corrupcion #españa #guardiacivil #historia #curiosidades #truecrime #loquenotecontaron",
+ },
+ {"id": "05-malaya", "num": "005", "cat": "CORRUPCIÓN", "year": "2006",
+  "slides": [
+   {"t": "El ayuntamiento tan corrupto que el Gobierno *lo disolvió*", "hook": True},
+   {"t": "Marbella, 2006. La policía lanza la *Operación Malaya*."},
+   {"t": "En el centro de todo: Juan Antonio Roca, el asesor de *urbanismo*."},
+   {"t": "Cobraba comisiones por *recalificar terrenos* y conceder licencias."},
+   {"t": "En sus propiedades aparecen *caballos de pura raza* y obras de arte… entre ellas *un Miró*."},
+   {"t": "Por primera vez en democracia, el Gobierno *disuelve* un ayuntamiento."},
+   {"t": "El caso salpicó hasta a *Isabel Pantoja*, condenada por blanqueo de capitales."},
+   {"t": "Roca fue condenado a *11 años* de prisión."},
+   {"t": "¿Te acordabas de *la Operación Malaya*?", "end": True},
+  ],
+  "caption": "El ayuntamiento tan corrupto que el Gobierno lo disolvió 🏖️💸 La Operación Malaya destapó cómo se repartía el dinero en Marbella. ¿Te acordabas? #malaya #marbella #corrupcion #españa #pantoja #curiosidades #historia #loquenotecontaron",
+ },
+ {"id": "06-noos", "num": "006", "cat": "CORRUPCIÓN", "year": "2018",
+  "slides": [
+   {"t": "El yerno del rey que *acabó en prisión*", "hook": True},
+   {"t": "Iñaki Urdangarin: medallista olímpico, casado con la infanta Cristina y *duque de Palma*."},
+   {"t": "Con su socio crea el *Instituto Nóos*, una entidad \"sin ánimo de lucro\"."},
+   {"t": "Los gobiernos de Baleares y Valencia le pagan *millones de euros* públicos por organizar eventos."},
+   {"t": "Parte de ese dinero termina en *sociedades suyas*."},
+   {"t": "En 2016, la infanta Cristina es el primer miembro de la Familia Real *juzgado* en España."},
+   {"t": "Ella es absuelta. Él, condenado a *5 años y 10 meses*."},
+   {"t": "Cumplió condena en una cárcel donde estaba *solo en su módulo*."},
+   {"t": "¿Crees que se hizo *justicia*?", "end": True},
+  ],
+  "caption": "El yerno del rey que acabó en prisión 👑⚖️ El caso Nóos sentó por primera vez a un miembro de la Familia Real en el banquillo. ¿Se hizo justicia? #noos #urdangarin #corrupcion #españa #casareal #curiosidades #historia #loquenotecontaron",
+ },
+]
+for _v in VIDEOS[3:]:
+    _v["voz"] = ""
+
+NARRACION.update({
+ "04-roldan": [
+  "El jefe de la Guardia Civil que se fugó con el dinero.",
+  "Mil novecientos ochenta y seis. Luis Roldán es el primer civil al frente de la Guardia Civil.",
+  "Durante años cobra comisiones por obras de cuarteles y se queda con fondos reservados.",
+  "Mil novecientos noventa y cuatro. Cuando todo sale a la luz… desaparece.",
+  "Lo buscan durante diez meses. Reaparece detenido en Bangkok.",
+  "Los papeles de Laos con los que lo entregaron resultaron ser falsos.",
+  "El espía que le ayudó a esconderse, Francisco Paesa, llegó a fingir su propia muerte.",
+  "Roldán fue condenado a treinta y un años de prisión.",
+  "¿Y el dinero? La mayor parte nunca apareció.",
+ ],
+ "05-malaya": [
+  "El ayuntamiento tan corrupto que el Gobierno lo disolvió.",
+  "Marbella, dos mil seis. La policía lanza la Operación Malaya.",
+  "En el centro de todo: Juan Antonio Roca, el asesor de urbanismo.",
+  "Cobraba comisiones por recalificar terrenos y conceder licencias.",
+  "En sus propiedades aparecen caballos de pura raza y obras de arte… entre ellas, un Miró.",
+  "Por primera vez en democracia, el Gobierno disuelve un ayuntamiento.",
+  "El caso salpicó hasta a Isabel Pantoja, condenada por blanqueo de capitales.",
+  "Roca fue condenado a once años de prisión.",
+  "¿Te acordabas de la Operación Malaya?",
+ ],
+ "06-noos": [
+  "El yerno del rey que acabó en prisión.",
+  "Iñaki Urdangarin: medallista olímpico, casado con la infanta Cristina y duque de Palma.",
+  "Con su socio crea el Instituto Nóos, una entidad sin ánimo de lucro.",
+  "Los gobiernos de Baleares y Valencia le pagan millones de euros públicos por organizar eventos.",
+  "Parte de ese dinero termina en sociedades suyas.",
+  "En dos mil dieciséis, la infanta Cristina es el primer miembro de la Familia Real juzgado en España.",
+  "Ella es absuelta. Él, condenado a cinco años y diez meses.",
+  "Cumplió condena en una cárcel donde estaba solo en su módulo.",
+  "¿Crees que se hizo justicia?",
+ ],
+})
