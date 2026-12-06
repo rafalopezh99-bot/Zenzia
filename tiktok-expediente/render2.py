@@ -106,6 +106,7 @@ def render(v, segs, out):
         shake = max(0, 1 - lt/0.18)
         if shake > 0:
             ox += int(np.random.default_rng(f).integers(-14, 15)*shake); oy += int(np.random.default_rng(f+99).integers(-14,15)*shake)
+        ox = int(np.clip(ox, 0, 120)); oy = int(np.clip(oy, 0, 120))
         frame = bg[oy:oy+H, ox:ox+W].copy()
         frame = frame*(1-ch_a) + ch_rgb*ch_a
         mix = al*kp + pal*(1-kp); col = rgb*kp + prgb*(1-kp)
