@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marta Pérez · Agente de viajes especialista en parques</title>
+<meta name="description" content="Organizo tu viaje a Disneyland París y a los parques de Orlando sin coste extra: asesoría personalizada, guía de los parques e itinerario a tu medida.">
+<meta name="theme-color" content="#2B1F5C">
+<style>
+@font-face{font-family:'Fredoka';font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800.woff2) format('woff2')}
+:root{--night:#2B1F5C;--night2:#3A2B78;--pink:#FF8FB8;--pink-l:#FFE3EE;--gold:#FFD36E;--red:#E5384F;--cream:#FFF9F3;--ink:#2A2440;--soft:#6E6787;--wa:#25D366;--wa-d:#128C4A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Nunito',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--cream);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:'Fredoka','Nunito',sans-serif;font-weight:600;line-height:1.05}
+h2{font-size:clamp(2.1rem,5.5vw,3.3rem)}
+.hl{color:var(--red);position:relative;white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:96px 0;position:relative}
+.k{display:inline-block;font-weight:800;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:999px;font:800 1rem 'Nunito',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-r{background:var(--red);color:#fff;box-shadow:0 10px 0 -2px #B5233A}
+.btn-r:active{transform:translateY(3px);box-shadow:0 4px 0 -2px #B5233A}
+.btn-wa{background:var(--wa-d);color:#fff}
+.btn-g{background:#fff;color:var(--night)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(255,249,243,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 #F0E4D8}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:'Fredoka',sans-serif;font-size:1.25rem;transition:color .3s}
+header.solid .brand{color:var(--night)}
+.brand span{color:var(--gold);transition:color .3s}
+header.solid .brand span{color:var(--red)}
+.menu{display:flex;gap:26px;list-style:none;align-items:center}
+.menu a{text-decoration:none;font-weight:700;font-size:.95rem;color:#fff;transition:color .3s}
+header.solid .menu a{color:var(--night)}
+.menu .btn{padding:10px 20px;font-size:.88rem;color:#fff!important}
+
+/* hero nocturno */
+.hero{min-height:100svh;background:radial-gradient(120% 80% at 50% 110%,#7A4AA8 0%,#3A2B78 45%,#1D1545 100%);color:#fff;display:flex;align-items:center;padding:110px 0 120px;overflow:hidden}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15;transform:scale(.5)}}
+.shoot{position:absolute;top:12%;left:-10%;width:140px;height:2px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(-20deg);animation:shoot 7s ease-in 2s infinite;opacity:0}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-20deg)}6%{opacity:1}20%{opacity:0;transform:translate(70vw,-25vh) rotate(-20deg)}100%{opacity:0}}
+.castle{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);width:min(1100px,140%);opacity:.22;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;width:100%}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:7px 16px;border-radius:999px;font-weight:700;font-size:.88rem;margin-bottom:20px}
+.hero h1{font-size:clamp(2.8rem,7.5vw,5.4rem)}
+.hero h1 .g{color:var(--gold);display:inline-block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+.hero p{font-size:1.15rem;color:rgba(255,255,255,.85);max-width:470px;margin:20px 0 32px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.zero{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-weight:800;color:var(--gold)}
+.zero b{font-family:'Fredoka',sans-serif;font-size:2.2rem;line-height:1}
+.photo{position:relative;justify-self:center}
+.photo img{width:min(340px,80vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.ears{position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:76%;display:flex;justify-content:space-between;pointer-events:none}
+.ears span{width:38%;aspect-ratio:1;border-radius:50%;background:#1D1545;border:6px solid #fff}
+.sticker{position:absolute;right:-10px;bottom:22px;background:var(--gold);color:var(--night);font-weight:800;font-size:.85rem;padding:10px 16px;border-radius:16px;transform:rotate(6deg);box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:70px;color:var(--cream)}
+
+/* incluye */
+.inc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.card{background:#fff;border-radius:28px;padding:32px 26px;text-align:center;position:relative;transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s;box-shadow:0 10px 30px rgba(43,31,92,.07)}
+.card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 24px 40px rgba(43,31,92,.14)}
+.card .ic{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:2.4rem;background:var(--bg)}
+.card h3{font-size:1.45rem;margin-bottom:8px}
+.card p{color:var(--soft);font-size:.98rem}
+.card:nth-child(2){transform:translateY(24px)}
+.card:nth-child(2):hover{transform:translateY(16px) rotate(1deg)}
+
+/* parques */
+.parks{background:#fff}
+.park-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:46px}
+.park{position:relative;border-radius:30px;overflow:hidden;min-height:340px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;isolation:isolate}
+.park img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s}
+.park::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(29,21,69,.9))}
+.park:hover img{transform:scale(1.06)}
+.park h3{font-size:2rem}
+.park p{opacity:.9}
+.park.orl{background:linear-gradient(160deg,#FF9F6E,#E5384F 50%,#3A2B78)}
+.park .tag{position:absolute;top:20px;left:20px;background:var(--gold);color:var(--night);font-weight:800;font-size:.75rem;padding:5px 12px;border-radius:999px;letter-spacing:.06em}
+.park .big{position:absolute;top:30px;right:30px;font-size:4rem;opacity:.9}
+
+/* sobre */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.polas{position:relative;height:440px}
+.polas figure{position:absolute;background:#fff;padding:10px 10px 36px;border-radius:6px;box-shadow:0 20px 40px rgba(43,31,92,.18);transition:transform .4s}
+.polas figure:hover{transform:rotate(0) scale(1.04)!important;z-index:3}
+.polas img{width:100%;aspect-ratio:1;object-fit:cover}
+.polas figcaption{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:'Fredoka',sans-serif;font-size:1rem}
+.polas figure:nth-child(1){width:58%;left:0;top:30px;transform:rotate(-6deg)}
+.polas figure:nth-child(2){width:52%;right:0;top:110px;transform:rotate(5deg)}
+.about p{color:var(--soft);margin:14px 0}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.badges span{background:#fff;border:2px dashed var(--pink);border-radius:14px;padding:8px 14px;font-weight:800;font-size:.88rem}
+
+/* pasos */
+.steps{background:var(--night);color:#fff;overflow:hidden}
+.steps .row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.st{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:30px 26px;position:relative}
+.st b{position:absolute;top:-22px;left:26px;width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-size:1.4rem}
+.st h3{font-size:1.45rem;margin:14px 0 6px}
+.st p{color:rgba(255,255,255,.75);font-size:.97rem}
+.steps .k{color:var(--gold)}
+
+/* form */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+.contact p.l{color:var(--soft);margin:14px 0 24px}
+.links{display:grid;gap:12px}
+.links a{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:14px 18px;text-decoration:none;font-weight:700;transition:transform .25s}
+.links a:hover{transform:translateX(6px)}
+.links i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--pink-l);display:grid;place-items:center;font-size:1.2rem}
+form{background:#fff;border-radius:30px;padding:34px;box-shadow:0 20px 50px rgba(43,31,92,.1)}
+form h3{font-size:1.8rem;margin-bottom:16px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:800;font-size:.85rem;margin-bottom:5px}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--cream);border:2px solid #F0E4D8;border-radius:14px;padding:12px 14px;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pink)}
+textarea{min-height:90px;resize:vertical}
+form .btn{width:100%;margin-top:18px}
+.note{text-align:center;font-size:.82rem;color:var(--soft);margin-top:10px}
+
+footer{background:var(--night);color:rgba(255,255,255,.65);text-align:center;padding:36px 0 100px;font-size:.88rem}
+.legal{max-width:640px;margin:8px auto 0;font-size:.75rem;opacity:.7}
+
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.45);animation:pop .6s 1s both cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0)}}
+.wa svg{width:32px;height:32px;color:#fff}
+
+.rv{opacity:0;transform:translateY(30px) scale(.97);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.3,1.4,.5,1)}
+.rv.in{opacity:1;transform:none}
+.card.rv.in:nth-child(2){transform:translateY(24px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+@media (max-width:900px){
+  .hero .wrap,.about,.contact{grid-template-columns:1fr}
+  .photo{order:-1;margin-top:20px}
+  .inc,.steps .row{grid-template-columns:1fr}
+  .card:nth-child(2),.card.rv.in:nth-child(2){transform:none}
+  .steps .row{gap:40px}
+  .park-grid{grid-template-columns:1fr}
+  .menu li:not(:last-child){display:none}
+  .polas{max-width:440px;margin:0 auto;width:100%}
+}
+@media (max-width:560px){
+  section{padding:76px 0}
+  .wrap{padding:0 16px}
+  .hero .acts .btn{flex:1 1 100%}
+  .f{grid-template-columns:1fr}
+  form{padding:26px 18px}
+  .polas{height:360px}
+  .brand{font-size:1.05rem}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.01Zm-7.01 15.24h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.23 8.22Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+</svg>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top">Marta Pérez <span>✦</span></a>
+    <ul class="menu">
+      <li><a href="#incluye">Qué incluye</a></li>
+      <li><a href="#sobre">Sobre mí</a></li>
+      <li><a href="#como">Cómo funciona</a></li>
+      <li><a class="btn btn-r" href="#presupuesto">Pide presupuesto</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <span class="shoot" aria-hidden="true"></span>
+  <svg class="castle" viewBox="0 0 800 300" aria-hidden="true" fill="#fff"><path d="M0 300V250h90v-60h18v-40l14-30 14 30v40h18v-25h20v-30l12-26 12 26v30h20v65h40v-90h16v-50l18-40 18 40v50h16v-70h14v-60l22-50 22 50v60h14v-30l12-26 12 26v30h14v70h16v-50l18-40 18 40v50h16v90h40v-65h20v-30l12-26 12 26v30h20v25h18v-40l14-30 14 30v40h18v60h90v50z"/></svg>
+  <div class="wrap">
+    <div>
+      <span class="pill">🏰 Agente de viajes especialista en parques</span>
+      <h1>Tu viaje a los parques, <span class="g">sin estrés</span></h1>
+      <p>Te organizo el viaje de principio a fin: hotel, entradas, vuelos y un plan a tu medida para que solo te preocupes de disfrutar.</p>
+      <div class="acts">
+        <a class="btn btn-r" href="#presupuesto">Quiero mi presupuesto</a>
+        <a class="btn btn-g" data-wa href="#" target="_blank" rel="noopener"><svg style="color:var(--wa-d)"><use href="#wa"/></svg>Escríbeme</a>
+      </div>
+      <div class="zero"><b>0 €</b>de coste extra por reservar conmigo</div>
+    </div>
+    <div class="photo">
+      <div class="ears" aria-hidden="true"><span></span><span></span></div>
+      <img src="img/marta.jpg" alt="Marta Pérez, agente de viajes" width="248" height="248">
+      <span class="sticker">¡Hola, soy Marta! 👋</span>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40c180 30 360 30 540 10S900 0 1080 20s270 30 360 20v30H0z"/></svg>
+</section>
+
+<section id="incluye">
+  <div class="wrap">
+    <div class="center rv"><span class="k">Reservando conmigo</span><h2>Te llevas <span class="hl">todo esto</span> ✨</h2></div>
+    <div class="inc">
+      <div class="card rv" style="--bg:var(--pink-l)"><div class="ic">💬</div><h3>Asesoría personalizada</h3><p>Resuelvo todas tus dudas antes, durante y después del viaje.</p></div>
+      <div class="card rv" style="--bg:#FFF1C9"><div class="ic">🗺️</div><h3>Guía de los parques</h3><p>Toda la información para llegar sabiendo cómo moverte.</p></div>
+      <div class="card rv" style="--bg:#E4E0FF"><div class="ic">📅</div><h3>Itinerario a tu medida</h3><p>Según tus gustos, con trucos para aprovechar cada día.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="parks">
+  <div class="wrap">
+    <div class="center rv"><span class="k">Destinos</span><h2>¿A qué parque <span class="hl">te llevo?</span></h2></div>
+    <div class="park-grid">
+      <a class="park rv" href="#presupuesto" data-d="París" style="text-decoration:none"><img src="img/hotel.jpg" alt="Marta frente al hotel de los parques de París" loading="lazy"><span class="tag">MÁS PEDIDO</span><h3>París</h3><p>El destino perfecto para una escapada mágica en familia.</p></a>
+      <a class="park orl rv" href="#presupuesto" data-d="Orlando" style="text-decoration:none"><span class="tag">ESPECIALISTA CERTIFICADA</span><span class="big">🎢</span><h3>Orlando</h3><p>Los grandes parques de Florida, organizados al detalle.</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap about">
+    <div class="polas rv">
+      <figure><img src="img/minnie.jpg" alt="Marta en los parques con unas orejas de ratón" loading="lazy"><figcaption>¡Mi lugar favorito!</figcaption></figure>
+      <figure><img src="img/parque.jpg" alt="Marta en los parques" loading="lazy"><figcaption>Probado por mí ✓</figcaption></figure>
+    </div>
+    <div class="rv">
+      <span class="k">Sobre mí</span>
+      <h2>Tu agente <span class="hl">de confianza</span></h2>
+      <p>Soy Marta y los parques son mi pasión. Los conozco de primera mano, así que sé qué hotel te conviene, qué días ir y cómo evitar las colas.</p>
+      <p>Me formo continuamente para darte el mejor asesoramiento, y todo sin que pagues ni un euro más que reservando por tu cuenta.</p>
+      <div class="badges"><span>🎓 Especialista Universal Orlando</span><span>🎓 Especialista Universal Hollywood</span><span>🎓 Academia de Viajes Evolution</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="como" class="steps">
+  <div class="wrap">
+    <div class="center rv"><span class="k">Cómo funciona</span><h2>Así de <span style="color:var(--gold)">fácil</span></h2></div>
+    <div class="row">
+      <div class="st rv"><b>1</b><h3>Rellena el formulario</h3><p>Cuéntame fechas, quién viaja y qué os apetece.</p></div>
+      <div class="st rv"><b>2</b><h3>Te preparo la propuesta</h3><p>Hotel, entradas y transporte, con las mejores opciones.</p></div>
+      <div class="st rv"><b>3</b><h3>¡A disfrutar!</h3><p>Recibes tu guía y tu itinerario, y te acompaño hasta la vuelta.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="presupuesto">
+  <div class="wrap contact">
+    <div class="rv">
+      <span class="k">Presupuesto sin coste</span>
+      <h2>¿Lo <span class="hl">organizamos?</span></h2>
+      <p class="l">Rellena el formulario y te escribo por WhatsApp con tu propuesta personalizada.</p>
+      <div class="links">
+        <a data-wa href="#" target="_blank" rel="noopener"><i>💬</i>Escríbeme por WhatsApp</a>
+        <a href="https://www.instagram.com/martaperez.disney/" target="_blank" rel="noopener"><i>📸</i>@martaperez.disney</a>
+        <a href="https://linktr.ee/martaperez.disney" target="_blank" rel="noopener"><i>💼</i>¿Quieres ser agente de viajes?</a>
+      </div>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <h3>Tu viaje mágico ✨</h3>
+      <div class="f">
+        <div><label for="n">Nombre</label><input id="n" required autocomplete="name"></div>
+        <div><label for="t">Teléfono</label><input id="t" type="tel" required autocomplete="tel"></div>
+        <div><label for="d">Destino</label><select id="d"><option>París</option><option>Orlando</option><option>Aún no lo sé</option></select></div>
+        <div><label for="fe">Fechas aprox.</label><input id="fe" placeholder="Ej. abril 2027"></div>
+        <div><label for="a">Adultos</label><input id="a" type="number" min="1" value="2"></div>
+        <div><label for="k">Niños (y edades)</label><input id="k" placeholder="Ej. 2 (5 y 8 años)"></div>
+        <div class="full"><label for="m">Algo más que deba saber</label><textarea id="m" placeholder="Presupuesto, celebraciones, hotel que te guste…"></textarea></div>
+      </div>
+      <button class="btn btn-wa" type="submit"><svg><use href="#wa"/></svg>Enviar por WhatsApp</button>
+      <p class="note">Se abrirá WhatsApp con tu solicitud ya escrita.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© <span id="y">2026</span> Marta Pérez · Agente de viajes</p>
+  <p class="legal">Disney, Disneyland y Universal son marcas de sus respectivos propietarios. Esta web no está afiliada ni patrocinada por ellas.</p>
+</footer>
+
+<a class="wa" data-wa href="#" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+(function(){
+  /* ===== NÚMERO DE WHATSAPP DE MARTA (cambiar aquí) ===== */
+  var WA='34600000000';
+  /* ====================================================== */
+  var link=function(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)};
+  document.querySelectorAll('[data-wa]').forEach(function(a){a.href=link('¡Hola Marta! Quiero información para un viaje a los parques ✨')});
+  var st=document.getElementById('stars');
+  for(var i=0;i<70;i++){var s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*80+'%';s.style.animationDelay=(Math.random()*3)+'s';var z=Math.random()*2+1;s.style.width=s.style.height=z+'px';st.appendChild(s)}
+  var h=document.querySelector('header');
+  function sc(){h.classList.toggle('solid',scrollY>60)} addEventListener('scroll',sc,{passive:true}); sc();
+  document.querySelectorAll('[data-d]').forEach(function(p){p.addEventListener('click',function(){document.getElementById('d').value=p.dataset.d})});
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){e.style.transitionDelay=([].indexOf.call(e.parentNode.children,e)%3)*0.1+'s';io.observe(e)})}else els.forEach(function(e){e.classList.add('in')});
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(id){return document.getElementById(id).value.trim()};
+    var n=document.getElementById('n'),t=document.getElementById('t');
+    if(!v('n')){n.focus();n.reportValidity();return}
+    if(!v('t')){t.focus();t.reportValidity();return}
+    var m=['¡Hola Marta! ✨ Quiero organizar mi viaje','','• Nombre: '+v('n'),'• Teléfono: '+v('t'),'• Destino: '+v('d')];
+    if(v('fe'))m.push('• Fechas: '+v('fe'));
+    m.push('• Adultos: '+(v('a')||'—'));
+    if(v('k'))m.push('• Niños: '+v('k'));
+    if(v('m'))m.push('',v('m'));
+    window.open(link(m.join('\n')),'_blank','noopener');
+  });
+  document.getElementById('y').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
