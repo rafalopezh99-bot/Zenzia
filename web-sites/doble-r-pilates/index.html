@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doble R · Pilates Reformer Studio en Lepe</title>
+<meta name="description" content="Doble R, el primer estudio de Pilates Reformer en Lepe (Huelva). Clases reducidas, máquinas profesionales y un espacio para cuidarte. Reserva tu clase.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.png">
+<style>
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--cream:#F6F0E8;--sand:#EADCC9;--clay:#B07A4F;--brown:#5A3A22;--dark:#2A1C13;--ink:#3B2A1E;--soft:#7A6656}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Jost,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.serif{font-family:Cormorant,Georgia,serif;font-weight:500}
+.wrap{width:min(1140px,100% - 40px);margin:auto}
+.tag{font-size:.75rem;letter-spacing:.32em;text-transform:uppercase;color:var(--clay);font-weight:500}
+h2{font-family:Cormorant,Georgia,serif;font-weight:500;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;color:var(--dark);margin:.4rem 0 1rem}
+h2 em{color:var(--clay)}
+section{padding:110px 0}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:15px 30px;border-radius:40px;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;transition:.35s;cursor:pointer;border:0;font-family:inherit}
+.btn-d{background:var(--brown);color:var(--cream)}.btn-d:hover{background:var(--dark);transform:translateY(-2px)}
+.btn-l{border:1px solid currentColor;color:var(--cream)}.btn-l:hover{background:var(--cream);color:var(--dark)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header .wrap{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;height:84px;transition:.4s}
+header.s{background:rgba(246,240,232,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(90,58,34,.1)}
+header.s .wrap{height:68px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--cream);transition:.4s}
+header.s .brand,header.open .brand{color:var(--dark)}
+.brand img{width:46px;height:46px;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.brand b{display:block;font-family:Cormorant,serif;font-weight:500;font-size:1.75rem;letter-spacing:.32em;line-height:1}
+.brand small{display:block;font-size:.58rem;letter-spacing:.42em;opacity:.8;margin-top:4px}
+.burger{width:52px;height:52px;border-radius:50%;border:1px solid rgba(246,240,232,.6);background:none;cursor:pointer;display:grid;place-items:center;transition:.4s;position:relative;z-index:2}
+header.s .burger,header.open .burger{border-color:rgba(90,58,34,.35)}
+.burger span{display:block;width:20px;height:1.5px;background:var(--cream);transition:.4s;position:absolute}
+header.s .burger span,header.open .burger span{background:var(--dark)}
+.burger span:first-child{transform:translateY(-4px)}.burger span:last-child{transform:translateY(4px)}
+header.open .burger span:first-child{transform:rotate(45deg)}header.open .burger span:last-child{transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;background:var(--cream);clip-path:circle(0 at calc(100% - 46px) 42px);transition:clip-path .8s cubic-bezier(.7,0,.2,1);display:grid;place-items:center;z-index:1}
+header.open .menu{clip-path:circle(150% at calc(100% - 46px) 42px)}
+.menu nav{display:flex;flex-direction:column;align-items:center;gap:6px}
+.menu nav a{font-family:Cormorant,serif;font-size:clamp(2.2rem,6vw,3.4rem);color:var(--dark);opacity:0;transform:translateY(20px);transition:.5s;display:flex;align-items:baseline;gap:14px}
+.menu nav a i{font-family:Jost;font-style:normal;font-size:.75rem;color:var(--clay);letter-spacing:.2em}
+.menu nav a:hover{color:var(--clay);font-style:italic}
+header.open .menu nav a{opacity:1;transform:none}
+header.open .menu nav a:nth-child(1){transition-delay:.3s}header.open .menu nav a:nth-child(2){transition-delay:.36s}header.open .menu nav a:nth-child(3){transition-delay:.42s}header.open .menu nav a:nth-child(4){transition-delay:.48s}header.open .menu nav a:nth-child(5){transition-delay:.54s}header.open .menu nav a:nth-child(6){transition-delay:.6s}
+.menu .soc{position:absolute;bottom:34px;display:flex;gap:26px;font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:var(--soft)}
+
+/* hero */
+.hero{min-height:100svh;position:relative;display:flex;align-items:center;color:var(--cream);overflow:hidden;padding:120px 0 80px}
+.hero .bg{position:absolute;inset:0;background:url(img/estudio.jpg) center/cover;transform:scale(1.15);animation:zoom 2.6s cubic-bezier(.2,.7,.2,1) forwards}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(42,28,19,.88) 0%,rgba(42,28,19,.55) 50%,rgba(42,28,19,.2) 100%)}
+@keyframes zoom{to{transform:scale(1)}}
+.hero .wrap{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid rgba(246,240,232,.35);border-radius:30px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;backdrop-filter:blur(6px)}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:#E9B98C;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(233,185,140,0)}0%{box-shadow:0 0 0 0 rgba(233,185,140,.6)}}
+.hero h1{font-family:Cormorant,serif;font-weight:500;font-size:clamp(3.2rem,9vw,7.2rem);line-height:.95;margin:26px 0 24px;max-width:820px}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:block;transform:translateY(105%);animation:up 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.15s}.hero h1 .ln:nth-child(3) span{animation-delay:.3s}
+.hero h1 em{color:#E9B98C}
+@keyframes up{to{transform:none}}
+.hero p{max-width:470px;font-size:1.08rem;opacity:0;animation:fade 1s .8s forwards;color:rgba(246,240,232,.85)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;opacity:0;animation:fade 1s 1s forwards}
+.hero .cta .btn-d{background:var(--cream);color:var(--dark)}.hero .cta .btn-d:hover{background:#E9B98C}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.scroll{position:absolute;bottom:30px;left:50%;z-index:1;width:1px;height:56px;background:rgba(246,240,232,.25);overflow:hidden}
+.scroll:after{content:"";position:absolute;inset:0;background:var(--cream);animation:drop 2s infinite}
+@keyframes drop{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+
+/* marquee */
+.mq{background:var(--brown);color:var(--sand);overflow:hidden;padding:18px 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:46px;animation:mq 30s linear infinite;font-family:Cormorant,serif;font-size:1.5rem;font-style:italic}
+.mq span:nth-child(even){color:var(--clay);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* nosotros */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about .pic{position:relative}
+.about .pic .main{border-radius:300px 300px 16px 16px;overflow:hidden;aspect-ratio:4/5}
+.about .pic .main img{width:100%;height:100%;object-fit:cover;object-position:62% center}
+.about .seal{position:absolute;right:-34px;bottom:40px;width:140px;height:140px;border-radius:50%;background:var(--cream);display:grid;place-items:center;box-shadow:0 18px 40px rgba(42,28,19,.18)}
+.about .seal svg{position:absolute;inset:0;animation:spin 22s linear infinite}
+.about .seal img{width:72px;border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about p{color:var(--soft);margin-bottom:1rem;max-width:480px}
+.sign{font-family:Cormorant,serif;font-style:italic;font-size:2rem;color:var(--brown);margin-top:1.5rem}
+.facts{display:flex;gap:40px;margin-top:32px;padding-top:28px;border-top:1px solid var(--sand)}
+.facts b{display:block;font-family:Cormorant,serif;font-size:2.6rem;font-weight:500;color:var(--dark);line-height:1}
+.facts span{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+
+/* cómo trabajamos */
+.how{background:var(--dark);color:var(--cream);position:relative;overflow:hidden}
+.how h2{color:var(--cream)}
+.how .head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:60px;flex-wrap:wrap}
+.how .head p{max-width:380px;color:rgba(246,240,232,.65)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step{padding:34px 28px;border:1px solid rgba(234,220,201,.14);border-radius:20px;transition:.45s;position:relative;overflow:hidden}
+.step:before{content:"";position:absolute;inset:0;background:var(--brown);transform:translateY(101%);transition:.5s cubic-bezier(.2,.8,.2,1);z-index:0}
+.step:hover:before{transform:none}
+.step>*{position:relative;z-index:1}
+.step .n{font-family:Cormorant,serif;font-size:3.4rem;line-height:1;color:var(--clay);font-style:italic}
+.step h3{font-weight:500;font-size:1.12rem;margin:18px 0 8px;letter-spacing:.02em}
+.step p{font-size:.94rem;color:rgba(246,240,232,.65)}
+
+/* local */
+.local .top{display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:center;margin-bottom:80px}
+.local .big{border-radius:18px;overflow:hidden;position:relative}
+.local .big img{width:100%;transition:1.4s cubic-bezier(.2,.8,.2,1)}
+.local .big:hover img{transform:scale(1.05)}
+.local ul{list-style:none;margin-top:22px}
+.local li{padding:12px 0;border-bottom:1px solid var(--sand);display:flex;gap:14px;color:var(--soft)}
+.local li:before{content:"—";color:var(--clay)}
+.mach{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border-radius:18px;overflow:hidden;transition:.45s;box-shadow:0 1px 0 var(--sand)}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(90,58,34,.14)}
+.card .im{height:190px;background:var(--sand);display:grid;place-items:center;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .im svg{width:78%;height:78%;stroke:var(--brown);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:.6s}
+.card:hover .im svg{transform:scale(1.06)}
+.card .tx{padding:22px 22px 26px}
+.card h3{font-family:Cormorant,serif;font-weight:500;font-size:1.6rem;color:var(--dark)}
+.card p{font-size:.9rem;color:var(--soft);margin-top:4px}
+
+/* reserva */
+.book{background:var(--sand)}
+.book .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.book .info p{color:var(--soft);max-width:400px}
+.opts{margin-top:30px;display:grid;gap:14px}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;background:var(--cream);border-radius:14px}
+.opt b{font-weight:500}.opt span{font-size:.85rem;color:var(--soft)}
+form{background:var(--cream);padding:42px;border-radius:24px;box-shadow:0 30px 60px rgba(90,58,34,.12)}
+form h3{font-family:Cormorant,serif;font-weight:500;font-size:2rem;color:var(--dark);margin-bottom:22px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label,.lbl{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:16px}
+input,select,textarea{display:block;width:100%;margin-top:7px;padding:14px 16px;border:1px solid var(--sand);border-radius:12px;background:#fff;font:inherit;font-size:1rem;color:var(--ink);text-transform:none;letter-spacing:0;transition:.3s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--clay);box-shadow:0 0 0 4px rgba(176,122,79,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips input{display:none}
+.chips label{margin:0;padding:10px 16px;border:1px solid var(--sand);border-radius:30px;cursor:pointer;background:#fff;letter-spacing:.08em;font-size:.78rem;transition:.3s}
+.chips input:checked+label{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+form .btn{width:100%;justify-content:center;margin-top:8px}
+.note{font-size:.78rem;color:var(--soft);text-align:center;margin-top:12px}
+
+/* contacto */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center}
+.contact .it{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--sand)}
+.contact .it svg{width:22px;flex:none;stroke:var(--clay);fill:none;stroke-width:1.6;margin-top:3px}
+.contact .it small{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.contact .it a:hover{color:var(--clay)}
+.map{border-radius:20px;overflow:hidden;height:400px;filter:sepia(.35) saturate(.8)}
+.map iframe{width:100%;height:100%;border:0}
+footer{background:var(--dark);color:rgba(246,240,232,.6);padding:60px 0 30px;text-align:center;font-size:.85rem}
+footer .brand{justify-content:center;margin-bottom:22px}
+footer .soc{display:flex;justify-content:center;gap:24px;margin:18px 0 30px;letter-spacing:.2em;text-transform:uppercase;font-size:.75rem}
+footer .soc a:hover{color:var(--cream)}
+
+.wa{position:fixed;right:22px;bottom:22px;z-index:40;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:.3s}
+.wa:hover{transform:scale(1.08)}
+.wa:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ring 2.4s infinite}
+@keyframes ring{to{transform:scale(1.6);opacity:0}}
+.wa svg{width:30px;fill:#fff}
+
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media(max-width:900px){
+section{padding:80px 0}
+.about,.local .top,.book .grid,.contact{grid-template-columns:1fr;gap:44px}
+.about .seal{right:10px;width:116px;height:116px}.about .seal img{width:58px}
+.steps,.mach{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+.wrap{width:calc(100% - 32px)}
+.brand b{font-size:1.4rem}.brand img{width:40px;height:40px}
+.steps,.mach,.row{grid-template-columns:1fr}
+.row{gap:0}
+form{padding:28px 22px}
+.facts{gap:24px}.facts b{font-size:2.1rem}
+.hero:after{background:linear-gradient(180deg,rgba(42,28,19,.55),rgba(42,28,19,.85))}
+.map{height:300px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .ln span{transform:none}.hero p,.hero .cta{opacity:1}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap">
+    <a href="#inicio" class="brand"><img src="img/logo.png" alt="Logo Doble R"><span><b>DOBLE R</b><small>PILATES REFORMER STUDIO</small></span></a>
+    <button class="burger" id="bg" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </div>
+  <div class="menu">
+    <nav>
+      <a href="#inicio"><i>01</i>Inicio</a>
+      <a href="#nosotros"><i>02</i>Nosotros</a>
+      <a href="#metodo"><i>03</i>Cómo trabajamos</a>
+      <a href="#local"><i>04</i>Nuestro local</a>
+      <a href="#reserva"><i>05</i>Reserva</a>
+      <a href="#contacto"><i>06</i>Contacto</a>
+    </nav>
+    <div class="soc"><a href="https://www.instagram.com/doblerpilates" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@doblerpilates" target="_blank" rel="noopener">TikTok</a></div>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="bg"></div>
+  <div class="wrap">
+    <span class="pill">1º estudio de Pilates Reformer en Lepe</span>
+    <h1><span class="ln"><span>Muévete.</span></span><span class="ln"><span>Respira.</span></span><span class="ln"><span><em>Siéntete bien.</em></span></span></h1>
+    <p>Clases de Pilates Reformer en grupos reducidos, con máquinas profesionales y un espacio pensado para cuidarte.</p>
+    <div class="cta">
+      <a href="#reserva" class="btn btn-d">Reserva tu clase</a>
+      <a href="#local" class="btn btn-l">Ver el estudio</a>
+    </div>
+  </div>
+  <div class="scroll"></div>
+</section>
+
+<div class="mq"><div>
+  <span>Pilates Reformer</span><span>✦</span><span>Grupos reducidos</span><span>✦</span><span>Lepe · Huelva</span><span>✦</span><span>Fuerza & equilibrio</span><span>✦</span><span>Comunidad</span><span>✦</span>
+  <span>Pilates Reformer</span><span>✦</span><span>Grupos reducidos</span><span>✦</span><span>Lepe · Huelva</span><span>✦</span><span>Fuerza & equilibrio</span><span>✦</span><span>Comunidad</span><span>✦</span>
+</div></div>
+
+<section id="nosotros">
+  <div class="wrap about">
+    <div class="pic rv">
+      <div class="main"><img src="img/estudio.jpg" alt="Interior del estudio Doble R"></div>
+      <div class="seal">
+        <svg viewBox="0 0 140 140"><defs><path id="c" d="M70,70 m-54,0 a54,54 0 1,1 108,0 a54,54 0 1,1 -108,0"/></defs><text font-family="Jost" font-size="10.5" letter-spacing="3.6" fill="#5A3A22"><textPath href="#c">DOBLE R · PILATES · LEPE · HUELVA ·</textPath></text></svg>
+        <img src="img/logo.png" alt="">
+      </div>
+    </div>
+    <div>
+      <span class="tag rv">Nosotros</span>
+      <h2 class="rv d1">Un sueño que nació en Portugal y <em>vuelve a casa</em></h2>
+      <p class="rv d2">Somos Dani y Belén, una pareja que ha decidido embarcarse en su primer proyecto juntos: crear Doble R, un estudio de Pilates Reformer en nuestro pueblo.</p>
+      <p class="rv d2">Queremos que sea mucho más que un lugar donde entrenar. Un espacio para cuidarte, desconectar y formar parte de una comunidad.</p>
+      <div class="sign rv d3">Dani & Belén</div>
+      <div class="facts rv d3">
+        <div><b>1º</b><span>en Lepe</span></div>
+        <div><b>100%</b><span>Reformer</span></div>
+        <div><b>Grupos</b><span>reducidos</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="metodo">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="tag rv">Cómo trabajamos</span><h2 class="rv d1">Tu ritmo, <em>nuestra guía</em></h2></div>
+      <p class="rv d2">Da igual si nunca has hecho pilates o si ya tienes experiencia: adaptamos cada clase a ti.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="n">01</div><h3>Clase de prueba</h3><p>Conoces el estudio, las máquinas y a tu instructora sin compromiso.</p></div>
+      <div class="step rv d1"><div class="n">02</div><h3>Valoramos tu punto de partida</h3><p>Hablamos de tus objetivos, lesiones o molestias para ajustar los ejercicios.</p></div>
+      <div class="step rv d2"><div class="n">03</div><h3>Grupos reducidos</h3><p>Pocas personas por clase para corregirte de cerca y que avances seguro.</p></div>
+      <div class="step rv d3"><div class="n">04</div><h3>Notas el cambio</h3><p>Más fuerza, mejor postura y menos dolores. Constancia y buen ambiente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="local" id="local">
+  <div class="wrap">
+    <div class="top">
+      <div class="big rv"><img src="img/estudio.jpg" alt="Sala del estudio Doble R con máquinas reformer"></div>
+      <div>
+        <span class="tag rv">Nuestro local</span>
+        <h2 class="rv d1">Un espacio cálido, <em>hecho para ti</em></h2>
+        <ul class="rv d2">
+          <li>Luz cálida y ambiente tranquilo para desconectar</li>
+          <li>Máquinas profesionales de madera</li>
+          <li>Vestuario y zona de descanso</li>
+          <li>C/ César Barrios, 21 · Local 1ºA · Lepe</li>
+        </ul>
+      </div>
+    </div>
+    <span class="tag rv">Nuestras máquinas</span>
+    <h2 class="rv d1" style="margin-bottom:40px">Equipamiento <em>profesional</em></h2>
+    <div class="mach">
+      <div class="card rv"><div class="im"><img src="img/reformer.jpg" alt="Máquinas reformer"></div><div class="tx"><h3>Reformer</h3><p>La reina del estudio. Muelles y carro deslizante para trabajar todo el cuerpo.</p></div></div>
+      <div class="card rv d1"><div class="im"><svg viewBox="0 0 200 140"><rect x="40" y="20" width="120" height="96" rx="3"/><path d="M40 44h120M70 20v96M130 20v96"/><path d="M60 44v30M140 44v30M95 44l-8 26M105 44l8 26"/><circle cx="60" cy="78" r="4"/><circle cx="140" cy="78" r="4"/><rect x="36" y="100" width="128" height="14" rx="3"/><path d="M44 114v12M156 114v12"/></svg></div><div class="tx"><h3>Cadillac / Torre</h3><p>Barras y muelles para estiramientos profundos y trabajo de fuerza.</p></div></div>
+      <div class="card rv d2"><div class="im"><svg viewBox="0 0 200 140"><rect x="66" y="56" width="68" height="18" rx="4"/><path d="M72 74v46M128 74v46M66 120h68"/><path d="M78 56V22M122 56V22M74 22h8M118 22h8"/><path d="M84 112l12-14M116 112l-12-14"/><path d="M84 112h-10M116 112h10"/></svg></div><div class="tx"><h3>Wunda Chair</h3><p>Pequeña pero intensa: equilibrio, piernas y core a otro nivel.</p></div></div>
+      <div class="card rv d3"><div class="im"><svg viewBox="0 0 200 140"><path d="M44 118V92c0-34 26-58 56-58s56 24 56 58v26z"/><path d="M44 104h112"/><path d="M100 34v-8M90 28h20"/><path d="M60 118h80"/></svg></div><div class="tx"><h3>Barrel</h3><p>Ideal para movilidad de columna, apertura de pecho y flexibilidad.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="reserva">
+  <div class="wrap grid">
+    <div class="info">
+      <span class="tag rv">Reserva</span>
+      <h2 class="rv d1">Tu primera clase <em>te está esperando</em></h2>
+      <p class="rv d2">Elige qué te interesa y cuándo te viene mejor. Te confirmamos la plaza por WhatsApp.</p>
+      <div class="opts rv d3">
+        <div class="opt"><b>Clase de prueba</b><span>Para conocernos</span></div>
+        <div class="opt"><b>Bonos mensuales</b><span>1, 2 o 3 días/semana</span></div>
+        <div class="opt"><b>Clases privadas</b><span>Solo o en pareja</span></div>
+      </div>
+    </div>
+    <form id="fb" class="rv d2">
+      <h3>Reserva tu plaza</h3>
+      <div class="row">
+        <label>Nombre<input name="n" required autocomplete="name"></label>
+        <label>Teléfono<input name="t" type="tel" required autocomplete="tel" pattern="\+?[0-9 ]{9,}"></label>
+      </div>
+      <label>¿Qué te interesa?
+        <select name="c"><option>Clase de prueba</option><option>Bono mensual</option><option>Clase privada</option><option>Tengo dudas</option></select>
+      </label>
+      <label>Día preferido<input name="d" type="date"></label>
+      <div class="lbl">Horario
+        <div class="chips">
+          <input type="radio" name="h" id="h1" value="Mañana" checked><label for="h1">Mañana</label>
+          <input type="radio" name="h" id="h2" value="Mediodía"><label for="h2">Mediodía</label>
+          <input type="radio" name="h" id="h3" value="Tarde"><label for="h3">Tarde</label>
+        </div>
+      </div>
+      <label>Algo que debamos saber <textarea name="m" rows="3" placeholder="Lesiones, embarazo, experiencia previa…"></textarea></label>
+      <button class="btn btn-d" type="submit">Reservar por WhatsApp</button>
+      <p class="note">Te respondemos lo antes posible ✦</p>
+    </form>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap contact">
+    <div>
+      <span class="tag rv">Contacto</span>
+      <h2 class="rv d1">Ven a <em>conocernos</em></h2>
+      <div class="rv d2">
+        <div class="it"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small>Dirección</small><a href="https://maps.google.com/?q=Calle+César+Barrios+21+Lepe+Huelva" target="_blank" rel="noopener">C/ César Barrios, 21 · Local 1ºA, Lepe (Huelva)</a></div></div>
+        <div class="it"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><div><small>WhatsApp</small><a href="#" class="walink">Escríbenos</a></div></div>
+        <div class="it"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg><div><small>Instagram</small><a href="https://www.instagram.com/doblerpilates" target="_blank" rel="noopener">@doblerpilates</a></div></div>
+        <div class="it"><svg viewBox="0 0 24 24"><path d="M14 3v11a4 4 0 11-4-4M14 3c0 3 2 5 5 5"/></svg><div><small>TikTok</small><a href="https://www.tiktok.com/@doblerpilates" target="_blank" rel="noopener">@doblerpilates</a></div></div>
+      </div>
+    </div>
+    <div class="map rv d2"><iframe loading="lazy" title="Mapa Doble R" src="https://maps.google.com/maps?q=Calle%20C%C3%A9sar%20Barrios%2021%2C%20Lepe%2C%20Huelva&z=16&output=embed"></iframe></div>
+  </div>
+</section>
+
+<footer>
+  <a href="#inicio" class="brand"><img src="img/logo.png" alt=""><span><b style="color:var(--cream)">DOBLE R</b><small>PILATES REFORMER STUDIO</small></span></a>
+  <div class="soc"><a href="https://www.instagram.com/doblerpilates" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@doblerpilates" target="_blank" rel="noopener">TikTok</a><a href="#" class="walink">WhatsApp</a></div>
+  <p>© <span id="y"></span> Doble R Pilates Reformer Studio · Lepe, Huelva</p>
+</footer>
+
+<a href="#" class="wa walink" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.1-.4.2-.7 0a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.7 3.7 0 00-1.1 2.7 6.4 6.4 0 001.3 3.4 14.6 14.6 0 005.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 002.2-1.6 2.8 2.8 0 00.2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<script>
+var WA='34600000000';
+var hd=document.getElementById('hd'),bg=document.getElementById('bg');
+function wa(t){return'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+document.querySelectorAll('.walink').forEach(function(a){a.href=wa('¡Hola Doble R! Me gustaría información sobre las clases de pilates 🤍');a.target='_blank';a.rel='noopener'});
+bg.onclick=function(){var o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+document.querySelectorAll('.menu a[href^="#"]').forEach(function(a){a.onclick=function(){hd.classList.remove('open');document.body.style.overflow=''}});
+addEventListener('scroll',function(){hd.classList.toggle('s',scrollY>40)},{passive:true});
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+var f=document.getElementById('fb'),di=f.d;di.min=new Date().toISOString().slice(0,10);
+f.onsubmit=function(e){e.preventDefault();var d=di.value?new Date(di.value+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}):'Flexible';
+var t='¡Hola Doble R! Quiero reservar 🤍\n\n• Nombre: '+f.n.value+'\n• Teléfono: '+f.t.value+'\n• Interés: '+f.c.value+'\n• Día: '+d+'\n• Horario: '+f.h.value+(f.m.value?'\n• Nota: '+f.m.value:'');
+open(wa(t),'_blank')};
+document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
