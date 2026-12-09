@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conchi Ferreirós · Estética Avanzada Innovadora en Sevilla</title>
+<meta name="description" content="Estética avanzada en Pino Montano, Sevilla. Plasma Aurora, microblading PhiBrows, EMS Sculpt y medicina estética. Pide tu cita por WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/emblem.png">
+<style>
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--plum:#4A1B5C;--deep:#2A0E35;--vio:#7B3A93;--gold:#C9A55F;--gold2:#E6CF97;--pearl:#FAF6F2;--lila:#F1E8F1;--ink:#2E2233;--soft:#76677B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Jost,system-ui,sans-serif;color:var(--ink);background:var(--pearl);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,100% - 40px);margin:auto}
+.tag{display:inline-flex;align-items:center;gap:12px;font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--vio);font-weight:500}
+.tag:before{content:"";width:28px;height:1px;background:var(--gold)}
+h2{font-family:Cormorant,Georgia,serif;font-weight:500;font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.05;color:var(--deep);margin:.5rem 0 1rem}
+h2 em{color:var(--vio)}
+section{padding:110px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:2px;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:.35s;cursor:pointer;border:0;font-family:inherit;position:relative;overflow:hidden}
+.btn-g{background:linear-gradient(120deg,#B88F45,#E6CF97 50%,#B88F45);background-size:200% 100%;color:var(--deep)}
+.btn-g:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 12px 30px rgba(201,165,95,.35)}
+.btn-o{border:1px solid rgba(250,246,242,.5);color:var(--pearl)}.btn-o:hover{background:var(--pearl);color:var(--deep)}
+.btn-p{background:var(--plum);color:var(--pearl)}.btn-p:hover{background:var(--deep)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s;color:var(--pearl)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:86px;transition:.4s}
+header.s{background:rgba(42,14,53,.94);backdrop-filter:blur(10px)}
+header.s .wrap{height:70px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .em{width:46px;height:46px;border-radius:50%;background:var(--pearl);display:grid;place-items:center;padding:6px}
+.brand b{display:block;font-family:Cormorant,serif;font-weight:500;font-size:1.5rem;letter-spacing:.14em;line-height:1}
+.brand small{display:block;font-size:.56rem;letter-spacing:.32em;color:var(--gold2);margin-top:5px}
+nav.top{display:flex;gap:34px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+nav.top a{position:relative;padding:4px 0}
+nav.top a:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:.4s}
+nav.top a:hover:after{transform:scaleX(1);transform-origin:left}
+.hcta{padding:11px 20px;border:1px solid var(--gold);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;transition:.3s}
+.hcta:hover{background:var(--gold);color:var(--deep)}
+.burger{display:none;width:46px;height:46px;background:none;border:1px solid rgba(201,165,95,.6);border-radius:50%;cursor:pointer;position:relative}
+.burger span{position:absolute;left:13px;width:18px;height:1.5px;background:var(--pearl);transition:.4s}
+.burger span:first-child{top:18px}.burger span:last-child{top:26px}
+header.open .burger span:first-child{transform:translateY(4px) rotate(45deg)}header.open .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.drop{position:fixed;left:0;right:0;top:0;padding:110px 30px 40px;background:var(--deep);transform:translateY(-100%);transition:.6s cubic-bezier(.7,0,.2,1);z-index:-1;display:flex;flex-direction:column;gap:6px}
+header.open .drop{transform:none}
+.drop a{font-family:Cormorant,serif;font-size:2.2rem;border-bottom:1px solid rgba(201,165,95,.2);padding:8px 0}
+.drop .btn{margin-top:20px;justify-content:center;font-family:Jost;font-size:.8rem;border:0}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 20%,#6B2C83 0%,var(--plum) 40%,var(--deep) 100%);color:var(--pearl);min-height:100svh;display:flex;align-items:center;padding:130px 0 90px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:620px;height:620px;border:1px solid rgba(201,165,95,.18);border-radius:50%;right:-120px;top:-160px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative}
+.badge{display:inline-flex;gap:10px;align-items:center;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2)}
+.badge i{font-style:normal;font-size:1rem}
+.hero h1{font-family:Cormorant,serif;font-weight:500;font-size:clamp(3rem,7.4vw,6rem);line-height:.98;margin:22px 0 22px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:block;transform:translateY(110%);animation:up 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.14s}.hero h1 .ln:nth-child(3)>span{animation-delay:.28s}
+.hero h1 em{background:linear-gradient(100deg,#C9A55F,#F3E3B5,#C9A55F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:470px;color:rgba(250,246,242,.78);font-size:1.06rem;opacity:0;animation:fade 1s .7s forwards}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;opacity:0;animation:fade 1s .9s forwards}
+.hero .meta{display:flex;gap:28px;margin-top:44px;font-size:.82rem;color:rgba(250,246,242,.6);opacity:0;animation:fade 1s 1.1s forwards;flex-wrap:wrap}
+.hero .meta b{display:block;font-family:Cormorant,serif;font-size:1.9rem;color:var(--gold2);font-weight:500;line-height:1.1}
+.portrait{position:relative;justify-self:center;width:min(420px,100%);opacity:0;animation:fade 1.2s .4s forwards}
+.portrait .frame{position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--gold);border-radius:220px 220px 4px 4px}
+.portrait .ph{border-radius:220px 220px 4px 4px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.portrait .ph img{width:100%;height:100%;object-fit:cover;object-position:35% 20%;transform:scale(1.12);animation:zoom 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+.portrait .stamp{position:absolute;left:-40px;bottom:46px;background:var(--pearl);color:var(--deep);padding:16px 20px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px rgba(0,0,0,.3);animation:float 5s ease-in-out infinite}
+.portrait .stamp img{width:40px}
+.portrait .stamp b{display:block;font-family:Cormorant,serif;font-size:1.25rem;line-height:1.1}
+.portrait .stamp small{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+@keyframes up{to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes zoom{to{transform:scale(1)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* oferta */
+.offer{background:linear-gradient(110deg,#B88F45,#E9D49E 45%,#C9A55F);color:var(--deep);padding:0}
+.offer .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px 0;flex-wrap:wrap}
+.offer .l{display:flex;align-items:center;gap:22px}
+.offer .mes{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;border:1px solid rgba(42,14,53,.4);padding:8px 12px}
+.offer h3{font-family:Cormorant,serif;font-weight:500;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.1}
+.offer h3 small{display:block;font-family:Jost;font-size:.85rem;opacity:.75;letter-spacing:.04em}
+.offer .price{display:flex;align-items:baseline;gap:14px}
+.offer .price s{opacity:.55;font-size:1.1rem}
+.offer .price b{font-family:Cormorant,serif;font-size:3.4rem;line-height:1;font-weight:500}
+
+/* tratamientos */
+.treat .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.treat .head p{max-width:400px;color:var(--soft)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(123,58,147,.15);border:1px solid rgba(123,58,147,.15)}
+.t{background:var(--pearl);padding:40px 34px 38px;position:relative;overflow:hidden;transition:.5s}
+.t:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,var(--plum),var(--deep));opacity:0;transition:.5s}
+.t>*{position:relative}
+.t .n{font-family:Cormorant,serif;font-style:italic;color:var(--gold);font-size:1.1rem}
+.t svg{width:42px;height:42px;stroke:var(--vio);fill:none;stroke-width:1.3;margin:18px 0 20px;transition:.5s}
+.t h3{font-family:Cormorant,serif;font-weight:500;font-size:1.75rem;color:var(--deep);line-height:1.1;transition:.5s}
+.t p{font-size:.94rem;color:var(--soft);margin-top:10px;transition:.5s}
+.t .go{display:inline-block;margin-top:18px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--vio);transition:.5s}
+.t:hover:before{opacity:1}
+.t:hover h3{color:var(--pearl)}.t:hover p{color:rgba(250,246,242,.75)}.t:hover svg{stroke:var(--gold2);transform:rotate(-8deg) scale(1.08)}.t:hover .go{color:var(--gold2);letter-spacing:.28em}
+
+/* antes despues */
+.ba{background:var(--lila)}
+.ba .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.ba .img{position:relative;padding:18px}
+.ba .img:before{content:"";position:absolute;inset:0 40px 40px 0;border:1px solid var(--gold)}
+.ba .img img{position:relative;width:100%;box-shadow:0 30px 60px rgba(74,27,92,.18)}
+.ba ul{list-style:none;margin:24px 0 32px}
+.ba li{padding:12px 0;border-bottom:1px solid rgba(123,58,147,.15);display:flex;gap:14px;align-items:center}
+.ba li:before{content:"✦";color:var(--gold);font-size:.8rem}
+
+/* sobre */
+.about .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}
+.about .pic{position:relative}
+.about .pic img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:30% 30%;filter:contrast(1.05)}
+.about .pic .q{position:absolute;right:-30px;bottom:-30px;width:130px;height:130px;background:var(--plum);display:grid;place-items:center;border-radius:50%}
+.about .pic .q img{width:70px;aspect-ratio:auto;filter:brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(5deg)}
+.about p{color:var(--soft);margin-bottom:1rem;max-width:520px}
+.about .sig{font-family:Cormorant,serif;font-style:italic;font-size:2.1rem;color:var(--plum);margin-top:10px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pills span{padding:9px 16px;border:1px solid rgba(123,58,147,.25);font-size:.8rem;letter-spacing:.06em;border-radius:30px}
+
+/* reserva */
+.book{background:var(--deep);color:var(--pearl);position:relative;overflow:hidden}
+.book:before{content:"";position:absolute;width:560px;height:560px;border:1px solid rgba(201,165,95,.15);border-radius:50%;left:-200px;bottom:-260px}
+.book .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;position:relative}
+.book h2{color:var(--pearl)}.book h2 em{color:var(--gold2)}
+.book .tag{color:var(--gold2)}
+.book .info p{color:rgba(250,246,242,.7);max-width:400px}
+.ci{margin-top:34px}
+.ci a,.ci div{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid rgba(201,165,95,.18);align-items:flex-start}
+.ci svg{width:20px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.6;margin-top:3px}
+.ci small{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,246,242,.5)}
+.ci a:hover span{color:var(--gold2)}
+form{background:var(--pearl);color:var(--ink);padding:44px}
+form h3{font-family:Cormorant,serif;font-weight:500;font-size:2rem;color:var(--deep);margin-bottom:22px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:16px}
+input,select,textarea{display:block;width:100%;margin-top:7px;padding:14px 16px;border:1px solid #E4D8E6;background:#fff;font:inherit;font-size:1rem;color:var(--ink);letter-spacing:0;text-transform:none;transition:.3s;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--vio);box-shadow:0 0 0 4px rgba(123,58,147,.1)}
+form .btn{width:100%;justify-content:center}
+.note{font-size:.78rem;color:var(--soft);text-align:center;margin-top:12px}
+.map{height:340px;filter:grayscale(.4) sepia(.15)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+footer{background:#1C0824;color:rgba(250,246,242,.55);padding:56px 0 28px;text-align:center;font-size:.85rem}
+footer .logo{width:min(300px,80%);margin:0 auto 24px;background:var(--pearl);padding:12px 18px}
+footer .soc{display:flex;justify-content:center;gap:26px;margin-bottom:24px;letter-spacing:.2em;text-transform:uppercase;font-size:.74rem}
+footer .soc a:hover{color:var(--gold2)}
+
+.wa{position:fixed;right:22px;bottom:22px;z-index:40;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:.3s}
+.wa:hover{transform:scale(1.08)}
+.wa:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ring 2.4s infinite}
+@keyframes ring{to{transform:scale(1.6);opacity:0}}
+.wa svg{width:30px;fill:#fff}
+
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media(max-width:960px){
+nav.top,.hcta{display:none}.burger{display:block}
+section{padding:80px 0}
+.hero .wrap,.ba .wrap,.about .wrap,.book .wrap{grid-template-columns:1fr;gap:50px}
+.hero{padding-top:120px}
+.portrait{width:min(340px,86%)}
+.tgrid{grid-template-columns:1fr 1fr}
+.about .pic{max-width:440px}
+}
+@media(max-width:600px){
+.wrap{width:calc(100% - 32px)}
+.brand b{font-size:1.2rem}.brand .em{width:40px;height:40px}
+.tgrid,.row{grid-template-columns:1fr}.row{gap:0}
+.t{padding:32px 26px}
+.portrait .stamp{left:-12px;padding:12px 14px}
+form{padding:30px 22px}
+.about .pic .q{right:10px;width:100px;height:100px}.about .pic .q img{width:54px}
+.offer .l{flex-direction:column;align-items:flex-start;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hero p,.hero .cta,.hero .meta,.portrait{opacity:1;transform:none}.hero h1 .ln>span{transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap">
+    <a href="#inicio" class="brand"><span class="em"><img src="img/emblem.png" alt="Logo Conchi Ferreirós"></span><span><b>CONCHI FERREIRÓS</b><small>ESTÉTICA AVANZADA INNOVADORA</small></span></a>
+    <nav class="top"><a href="#tratamientos">Tratamientos</a><a href="#resultados">Resultados</a><a href="#conchi">Conchi</a><a href="#cita">Contacto</a></nav>
+    <a href="#cita" class="hcta">Pide tu cita</a>
+    <button class="burger" id="bg" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </div>
+  <div class="drop">
+    <a href="#inicio">Inicio</a><a href="#tratamientos">Tratamientos</a><a href="#resultados">Resultados</a><a href="#conchi">Conchi</a><a href="#cita">Contacto</a>
+    <a href="#" class="btn btn-g walink">Pedir cita por WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="badge"><i>⚜</i> Artist PhiBrows · Pino Montano, Sevilla</span>
+      <h1><span class="ln"><span>Tu belleza,</span></span><span class="ln"><span>en manos</span></span><span class="ln"><span><em>expertas.</em></span></span></h1>
+      <p>Estética avanzada y tratamientos innovadores para rejuvenecer tu piel y realzar tu mirada, con resultados naturales.</p>
+      <div class="cta">
+        <a href="#cita" class="btn btn-g">Reservar cita</a>
+        <a href="#tratamientos" class="btn btn-o">Ver tratamientos</a>
+      </div>
+      <div class="meta"><div><b>+1.500</b>seguidoras en Instagram</div><div><b>PhiBrows</b>artista certificada</div></div>
+    </div>
+    <div class="portrait">
+      <div class="frame"></div>
+      <div class="ph"><img src="img/conchi.jpg" alt="Conchi Ferreirós realizando un tratamiento"></div>
+      <div class="stamp"><img src="img/emblem.png" alt=""><div><b>Conchi Ferreirós</b><small>Estética avanzada</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="offer">
+  <div class="wrap">
+    <div class="l"><span class="mes">Oferta diciembre</span><h3>Plasma Aurora · Rejuvenecimiento de manos<small>Difumina manchas, mejora la textura y devuelve la firmeza.</small></h3></div>
+    <div class="price"><s>150 €</s><b>99 €</b><a href="#" class="btn btn-p walink" data-t="¡Hola Conchi! Me interesa la oferta de Plasma Aurora para manos a 99 € ✨">Lo quiero</a></div>
+  </div>
+</section>
+
+<section class="treat" id="tratamientos">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="tag rv">Tratamientos</span><h2 class="rv d1">Tecnología avanzada, <em>resultados reales</em></h2></div>
+      <p class="rv d2">Cada tratamiento empieza con una valoración personalizada para elegir lo que de verdad necesita tu piel.</p>
+    </div>
+    <div class="tgrid">
+      <div class="t rv"><span class="n">01</span><svg viewBox="0 0 48 48"><path d="M24 6l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M37 30l1.5 4.5L43 36l-4.5 1.5L37 42l-1.5-4.5L31 36l4.5-1.5z"/></svg><h3>Plasma Aurora</h3><p>Rejuvenecimiento de manos, reducción de párpados y lifting facial sin cirugía.</p><a href="#" class="go walink" data-t="¡Hola Conchi! Quiero información sobre Plasma Aurora ✨">Más info →</a></div>
+      <div class="t rv d1"><span class="n">02</span><svg viewBox="0 0 48 48"><path d="M6 26c8-10 28-10 36 0"/><path d="M8 22c3-6 9-9 16-9"/><path d="M14 18l-2-4M20 15l-1-4M28 15l1-4M34 18l2-4"/><circle cx="24" cy="30" r="5"/></svg><h3>Microblading PhiBrows</h3><p>Cejas pelo a pelo, diseñadas a medida para un resultado natural y duradero.</p><a href="#" class="go walink" data-t="¡Hola Conchi! Quiero información sobre microblading de cejas ✨">Más info →</a></div>
+      <div class="t rv d2"><span class="n">03</span><svg viewBox="0 0 48 48"><path d="M16 6c-4 8-4 16 0 22s4 10 0 14M32 6c4 8 4 16 0 22s-4 10 0 14"/><path d="M20 20h8M19 28h10"/></svg><h3>EMS Sculpt</h3><p>Tonifica y moldea tu figura trabajando el músculo mientras te relajas.</p><a href="#" class="go walink" data-t="¡Hola Conchi! Quiero información sobre EMS Sculpt ✨">Más info →</a></div>
+      <div class="t rv"><span class="n">04</span><svg viewBox="0 0 48 48"><path d="M24 42c-9 0-15-7-15-17 0-8 6-17 15-17s15 9 15 17c0 10-6 17-15 17z"/><path d="M18 22h.01M30 22h.01M19 31c3 3 7 3 10 0"/></svg><h3>Estética facial avanzada</h3><p>Tratamientos para manchas, flacidez y textura que devuelven luz a tu piel.</p><a href="#" class="go walink" data-t="¡Hola Conchi! Quiero información sobre tratamientos faciales ✨">Más info →</a></div>
+      <div class="t rv d1"><span class="n">05</span><svg viewBox="0 0 48 48"><path d="M30 8l10 10-20 20H10V28z"/><path d="M26 12l10 10M10 38l-4 4"/></svg><h3>Medicina estética</h3><p>Tratamientos médico-estéticos realizados con total seguridad y profesionalidad.</p><a href="#" class="go walink" data-t="¡Hola Conchi! Quiero información sobre medicina estética ✨">Más info →</a></div>
+      <div class="t rv d2"><span class="n">06</span><svg viewBox="0 0 48 48"><path d="M4 18l20-10 20 10-20 10z"/><path d="M12 22v10c0 3 6 6 12 6s12-3 12-6V22M44 18v12"/></svg><h3>Cursos de formación</h3><p>Aprende las técnicas de estética avanzada de la mano de una profesional.</p><a href="#" class="go walink" data-t="¡Hola Conchi! Quiero información sobre los cursos ✨">Más info →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="ba" id="resultados">
+  <div class="wrap">
+    <div class="img rv"><img src="img/cejas.jpg" alt="Antes y después de microblading de cejas"></div>
+    <div>
+      <span class="tag rv">Microblading de cejas</span>
+      <h2 class="rv d1">Realza tu mirada con cejas <em>perfectas y naturales</em></h2>
+      <ul class="rv d2"><li>Resultados naturales</li><li>Duración prolongada</li><li>Diseño personalizado</li><li>Aspecto impecable todos los días</li></ul>
+      <a href="#" class="btn btn-p walink rv d3" data-t="¡Hola Conchi! Me gustaría una valoración para microblading ✨">Quiero mis cejas</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="conchi">
+  <div class="wrap">
+    <div class="pic rv"><img src="img/conchi.jpg" alt="Conchi Ferreirós"><div class="q"><img src="img/emblem.png" alt=""></div></div>
+    <div>
+      <span class="tag rv">Quién está detrás</span>
+      <h2 class="rv d1">Hola, soy <em>Conchi</em></h2>
+      <p class="rv d2">Me dedico a la estética avanzada porque me encanta ver cómo cambia la cara de una clienta cuando se mira al espejo. Trabajo con aparatología de última generación y técnicas que me formo constantemente para dominar.</p>
+      <p class="rv d2">En mi centro de Pino Montano te atiendo yo personalmente, con calma y explicándote todo antes de empezar.</p>
+      <div class="sig rv d3">Conchi Ferreirós</div>
+      <div class="pills rv d3"><span>Artist PhiBrows</span><span>Plasma Aurora</span><span>EMS Sculpt</span><span>Formación continua</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="cita">
+  <div class="wrap">
+    <div class="info">
+      <span class="tag rv">Pide tu cita</span>
+      <h2 class="rv d1">Te espero en <em>Pino Montano</em></h2>
+      <p class="rv d2">Cuéntame qué te gustaría mejorar y te respondo por WhatsApp para darte cita.</p>
+      <div class="ci rv d3">
+        <a href="https://maps.google.com/?q=Conchi+Ferreirós+Estética+Avanzada+Sevilla" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>Dirección</small>C/ Estrella Acamar 2, bajo local · Pino Montano, Sevilla</span></a>
+        <a href="tel:+34676673449"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span><small>Teléfono / WhatsApp</small>676 673 449</span></a>
+        <a href="https://www.instagram.com/conchiferreiros_est.avanzada" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg><span><small>Instagram</small>@conchiferreiros_est.avanzada</span></a>
+        <a href="https://www.facebook.com/esteticaferreiros" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 00-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 011-1h2z"/></svg><span><small>Facebook</small>Estética Ferreirós</span></a>
+      </div>
+    </div>
+    <form id="fc" class="rv d2">
+      <h3>Solicita tu cita</h3>
+      <div class="row">
+        <label>Nombre<input name="n" required autocomplete="name"></label>
+        <label>Teléfono<input name="t" type="tel" required autocomplete="tel" pattern="\+?[0-9 ]{9,}"></label>
+      </div>
+      <label>Tratamiento
+        <select name="s"><option>Plasma Aurora (oferta manos 99 €)</option><option>Plasma Aurora facial / párpados</option><option>Microblading PhiBrows</option><option>EMS Sculpt</option><option>Estética facial avanzada</option><option>Medicina estética</option><option>Cursos de formación</option><option>No lo sé, quiero una valoración</option></select>
+      </label>
+      <div class="row">
+        <label>Día preferido<input name="d" type="date"></label>
+        <label>Horario<select name="h"><option>Mañana</option><option>Tarde</option><option>Me da igual</option></select></label>
+      </div>
+      <label>Comentario <textarea name="m" rows="3" placeholder="Cuéntame qué te gustaría mejorar…"></textarea></label>
+      <button class="btn btn-g" type="submit">Enviar por WhatsApp</button>
+      <p class="note">Te respondo lo antes posible ✦</p>
+    </form>
+  </div>
+</section>
+
+<div class="map"><iframe loading="lazy" title="Mapa Conchi Ferreirós" src="https://maps.google.com/maps?q=Calle%20Estrella%20Acamar%202%2C%20Sevilla&z=16&output=embed"></iframe></div>
+
+<footer>
+  <img class="logo" src="img/logo-banner.png" alt="Conchi Ferreirós Estética Avanzada Innovadora">
+  <div class="soc"><a href="https://www.instagram.com/conchiferreiros_est.avanzada" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/esteticaferreiros" target="_blank" rel="noopener">Facebook</a><a href="#" class="walink">WhatsApp</a></div>
+  <p>© <span id="y"></span> Conchi Ferreirós · Estética Avanzada Innovadora · Sevilla</p>
+</footer>
+
+<a href="#" class="wa walink" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.1-.4.2-.7 0a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.7 3.7 0 00-1.1 2.7 6.4 6.4 0 001.3 3.4 14.6 14.6 0 005.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 002.2-1.6 2.8 2.8 0 00.2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<script>
+var WA='34676673449';
+function wa(t){return'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+document.querySelectorAll('.walink').forEach(function(a){a.href=wa(a.dataset.t||'¡Hola Conchi! Me gustaría pedir información y cita ✨');a.target='_blank';a.rel='noopener'});
+var hd=document.getElementById('hd'),bg=document.getElementById('bg');
+bg.onclick=function(){var o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+document.querySelectorAll('.drop a').forEach(function(a){a.addEventListener('click',function(){hd.classList.remove('open')})});
+addEventListener('scroll',function(){hd.classList.toggle('s',scrollY>40)},{passive:true});
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+var f=document.getElementById('fc');f.d.min=new Date().toISOString().slice(0,10);
+f.onsubmit=function(e){e.preventDefault();var d=f.d.value?new Date(f.d.value+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}):'Flexible';
+open(wa('¡Hola Conchi! Quiero pedir cita ✨\n\n• Nombre: '+f.n.value+'\n• Teléfono: '+f.t.value+'\n• Tratamiento: '+f.s.value+'\n• Día: '+d+'\n• Horario: '+f.h.value+(f.m.value?'\n• Comentario: '+f.m.value:'')),'_blank')};
+document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
