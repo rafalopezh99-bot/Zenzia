@@ -1,0 +1,8 @@
+<form id="vv-form" novalidate><div class="fields">
+<div><label for="vv-n">Nombres</label><input id="vv-n" required autocomplete="name" placeholder="Ana y Martín"></div>
+<div><label for="vv-t">Teléfono</label><input id="vv-t" type="tel" required autocomplete="tel"></div>
+<div><label for="vv-d">Fecha estimada</label><input id="vv-d" placeholder="Ej. marzo 2027"></div>
+<div><label for="vv-g">Invitados</label><select id="vv-g"><option>Menos de 50</option><option selected>50 a 100</option><option>100 a 200</option><option>Más de 200</option></select></div>
+<div class="full"><label for="vv-m">¿Cómo la imaginan?</label><textarea id="vv-m" placeholder="Lugar, estilo, lo que se les ocurra…"></textarea></div>
+</div><button type="submit"><svg viewBox="0 0 24 24"><use href="#vvwa"/></svg>Enviar por WhatsApp</button><p class="note">Se abrirá WhatsApp con su mensaje ya escrito.</p></form>
+<script>(function(){var f=document.getElementById('vv-form');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var v=function(i){return document.getElementById(i).value.trim()};var n=document.getElementById('vv-n'),t=document.getElementById('vv-t');if(!v('vv-n')){n.reportValidity();return}if(!v('vv-t')){t.reportValidity();return}var m=['Hola Vivanto! Queremos info para nuestra boda 💍','','• Nombres: '+v('vv-n'),'• Teléfono: '+v('vv-t')];if(v('vv-d'))m.push('• Fecha: '+v('vv-d'));m.push('• Invitados: '+v('vv-g'));if(v('vv-m'))m.push('',v('vv-m'));window.open('https://wa.me/59895883365?text='+encodeURIComponent(m.join('\n')),'_blank','noopener')})})();</script>
