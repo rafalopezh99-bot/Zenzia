@@ -35,15 +35,18 @@
 :is(body.page-id-882, body.page-id-2714, body.single-eventos, body.post-type-archive-eventos, body.single-post, body.blog, body.archive.category) .elementor-widget-image img{ border-radius:14px; }
 
 /* ===== Encabezado nuevo (para todas las paginas) ===== */
-#masthead,#masthead .jet-sticky-section,#masthead .elementor-section,#masthead .e-con{background:#0E0D0B!important}
-#masthead .jet-sticky-section{border-bottom:1px solid rgba(201,162,75,.22);box-shadow:none}
-#masthead .jet-logo__img{content:url(https://vivanto.com.uy/wp-content/uploads/2026/12/logo-vivanto-light-v2.png);max-height:62px;width:auto}
-#masthead .menu-item-link-top{position:relative;padding:10px 14px!important;background:none!important}
-#masthead .menu-item-link-top .jet-nav-link-text,#masthead .menu-item-link-top .jet-nav-arrow{font-family:'Jost',sans-serif!important;font-size:.76rem!important;font-weight:500!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:#F8F4EC!important;fill:#F8F4EC!important}
-#masthead .menu-item-link-top:after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1px;background:#C9A24B;transform:scaleX(0);transform-origin:right;transition:transform .35s}
-#masthead .menu-item-link-top:hover:after{transform:scaleX(1);transform-origin:left}
-#masthead .menu-item-link-top:hover .jet-nav-link-text{color:#E4C77F!important}
-#masthead .jet-nav__sub{border-top:2px solid #C9A24B!important;background:#1C1A17!important}
-#masthead .menu-item-link-sub .jet-nav-link-text{font-family:'Jost',sans-serif!important;color:#F8F4EC!important}
-#masthead .menu-item-link-sub:hover .jet-nav-link-text{color:#E4C77F!important}
+:is(#masthead,#jet-theme-core-header),:is(#masthead,#jet-theme-core-header) .jet-sticky-section,:is(#masthead,#jet-theme-core-header) .elementor-section,:is(#masthead,#jet-theme-core-header) .e-con{background:#0E0D0B!important}
+:is(#masthead,#jet-theme-core-header) .jet-sticky-section{border-bottom:1px solid rgba(201,162,75,.22);box-shadow:none}
+:is(#masthead,#jet-theme-core-header) .jet-logo__img{content:url(https://vivanto.com.uy/wp-content/uploads/2026/12/logo-vivanto-light-v2.png);max-height:62px;width:auto}
+:is(#masthead,#jet-theme-core-header) .menu-item-link-top{position:relative;padding:10px 14px!important;background:none!important}
+:is(#masthead,#jet-theme-core-header) .menu-item-link-top .jet-nav-link-text,:is(#masthead,#jet-theme-core-header) .menu-item-link-top .jet-nav-arrow{font-family:'Jost',sans-serif!important;font-size:.76rem!important;font-weight:500!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:#F8F4EC!important;fill:#F8F4EC!important}
+:is(#masthead,#jet-theme-core-header) .menu-item-link-top:after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1px;background:#C9A24B;transform:scaleX(0);transform-origin:right;transition:transform .35s}
+:is(#masthead,#jet-theme-core-header) .menu-item-link-top:hover:after{transform:scaleX(1);transform-origin:left}
+:is(#masthead,#jet-theme-core-header) .menu-item-link-top:hover .jet-nav-link-text{color:#E4C77F!important}
+:is(#masthead,#jet-theme-core-header) .jet-nav__sub{border-top:2px solid #C9A24B!important;background:#1C1A17!important}
+:is(#masthead,#jet-theme-core-header) .menu-item-link-sub .jet-nav-link-text{font-family:'Jost',sans-serif!important;color:#F8F4EC!important}
+:is(#masthead,#jet-theme-core-header) .menu-item-link-sub:hover .jet-nav-link-text{color:#E4C77F!important}
 #content.site-content{margin-top:0!important}
+
+/* Icono menu movil en claro */
+:is(#masthead,#jet-theme-core-header) :is(.jet-mobile-menu__toggle,.jet-menu-toggle,.jet-mobile-menu__toggle-icon) :is(svg,i){color:#F8F4EC!important;fill:#F8F4EC!important}

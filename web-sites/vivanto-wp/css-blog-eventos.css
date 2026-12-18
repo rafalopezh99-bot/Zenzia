@@ -1,0 +1,144 @@
+/* ===== VIVANTO · Blog y Eventos (estetica de la web nueva) =====
+   Pegar en: Apariencia > Personalizar > CSS adicional, debajo de css-lanzamiento.css
+   Se puede probar en la vista previa del Personalizador sin publicar. */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap');
+
+/* ---------- Comun ---------- */
+:root :is(body.page-id-2714,:root body.post-type-archive-eventos,:root body.single-eventos,:root body.single-post){background:#F8F4EC!important}
+:root :is(body.page-id-2714,:root body.post-type-archive-eventos,:root body.single-eventos,:root body.single-post) #content :is(p,li,.elementor-text-editor,.jet-listing-dynamic-field__content){font-family:'Jost',sans-serif!important;font-weight:300!important;line-height:1.75!important}
+:root :is(body.page-id-2714,:root body.post-type-archive-eventos,:root body.single-eventos,:root body.single-post) #content :is(h1,h2,h3,h4,.elementor-heading-title){font-family:'Cormorant Garamond',serif!important;font-weight:500!important;letter-spacing:0!important;line-height:1.12!important}
+
+/* ---------- BLOG (pagina 2714) ---------- */
+/* Cabecera */
+:root body.page-id-2714 .elementor-element-20b2595 .elementor-heading-title{font-size:clamp(2.8rem,6vw,5rem)!important;color:#fff!important}
+:root body.page-id-2714 .elementor-element-20b2595 .elementor-widget-container:before{content:"Inspiración y consejos";display:block;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#C9A24B;margin-bottom:18px}
+:root body.page-id-2714 .elementor-element-980f086 :is(p,.elementor-text-editor){color:rgba(248,244,236,.82)!important;font-size:1.08rem!important;max-width:620px;margin:0 auto}
+:root body.page-id-2714 .elementor-element-63de466{display:none}
+/* Rejilla */
+:root body.page-id-2714 .elementor-element-3590676{background:#F8F4EC!important;padding:90px 4vw 30px!important}
+:root body.page-id-2714 .elementor-element-703a8cc{max-width:1320px;margin:0 auto!important;width:100%}
+:root body.page-id-2714 .elementor-element-703a8cc .jet-listing-grid__items{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin:0!important}
+:root body.page-id-2714 .elementor-element-703a8cc .jet-listing-grid__item{width:auto!important;max-width:none!important;padding:0!important;display:flex}
+:root body.page-id-2714 .elementor-element-703a8cc .jet-listing-grid__item>*{flex:1;display:flex;flex-direction:column;background:#FFFDF8;border:1px solid #E7DECF;border-radius:14px;overflow:hidden;transition:transform .45s,box-shadow .45s}
+:root body.page-id-2714 .elementor-element-703a8cc .jet-listing-grid__item>*:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(14,13,11,.09)}
+:root body.page-id-2714 .elementor-element-703a8cc :is(.e-con,.elementor-section,.elementor-container,.elementor-column,.elementor-widget-wrap){padding:0!important;margin:0!important;height:100%}
+:root body.page-id-2714 .elementor-element-e3a59b3 img{width:100%!important;aspect-ratio:4/3;height:auto!important;object-fit:cover;border-radius:0!important;transition:transform .8s}
+:root body.page-id-2714 .jet-listing-grid__item>*:hover .elementor-element-e3a59b3 img{transform:scale(1.04)}
+:root body.page-id-2714 .elementor-element-e3a59b3{margin:0!important;overflow:hidden}
+:root body.page-id-2714 .elementor-element-e3a59b3:not(:has(img)){display:block;aspect-ratio:4/3;background:#0E0D0B url(https://vivanto.com.uy/wp-content/uploads/2026/12/logo-vivanto-light-v2.png) center/52% no-repeat}
+:root body.page-id-2714 .elementor-element-94344e7{margin:0!important;padding:22px 22px 8px!important;flex:1}
+:root body.page-id-2714 .elementor-element-94344e7 .jet-listing-dynamic-field__content{font-family:'Cormorant Garamond',serif!important;font-weight:500!important;font-size:1.42rem!important;line-height:1.2!important;color:#1C1A17!important}
+:root body.page-id-2714 .elementor-element-7178b49{padding:0 22px 24px!important;margin:0!important}
+:root body.page-id-2714 .elementor-element-7178b49 a{background:none!important;padding:0!important;border-radius:0!important;font-family:'Jost',sans-serif!important;font-size:.76rem!important;font-weight:500!important;letter-spacing:.2em;text-transform:uppercase;color:#C9A24B!important;border-bottom:1px solid rgba(201,162,75,.5)!important;padding-bottom:3px!important}
+:root body.page-id-2714 .elementor-element-7178b49 a:hover{color:#1C1A17!important;border-color:#1C1A17!important}
+/* Paginacion */
+:root body.page-id-2714 .elementor-element-f7aec23{padding:20px 0 90px}
+:root body.page-id-2714 .jet-filters-pagination{gap:10px}
+:root body.page-id-2714 .jet-filters-pagination__link{font-family:'Jost',sans-serif!important;width:42px;height:42px;display:grid;place-items:center;border-radius:50%!important;border:1px solid #E7DECF!important;background:#FFFDF8!important;color:#1C1A17!important;padding:0!important}
+:root body.page-id-2714 .jet-filters-pagination__current .jet-filters-pagination__link,:root body.page-id-2714 .jet-filters-pagination__link:hover{background:#C9A24B!important;border-color:#C9A24B!important;color:#0E0D0B!important}
+
+/* ---------- ENTRADA DEL BLOG ---------- */
+:root body.single-post #content :is(h1,.entry-title){font-size:clamp(2.4rem,5vw,4rem)!important;color:#1C1A17!important}
+:root body.single-post #content :is(h2){font-size:clamp(1.8rem,3vw,2.4rem)!important;color:#1C1A17!important;margin-top:1.6em!important}
+:root body.single-post #content :is(h3){font-size:1.6rem!important;color:#1C1A17!important}
+:root body.single-post #content :is(p,li){font-size:1.08rem!important;color:#4F483F!important}
+:root body.single-post #content a:not(.elementor-button){color:#A8842F!important;text-decoration:underline;text-underline-offset:3px}
+:root body.single-post #content img{border-radius:14px}
+
+
+/* Cabecera del tema (solo en entradas) */
+:root body.single-post #masthead{background:#0E0D0B!important;border-bottom:1px solid rgba(201,162,75,.22)}
+:root body.single-post #masthead .site-header__wrap{padding-top:14px!important;padding-bottom:14px!important;max-width:1320px}
+:root body.single-post #masthead .custom-logo{content:url(https://vivanto.com.uy/wp-content/uploads/2026/12/logo-vivanto-light-v2.png);max-height:62px!important;width:auto!important}
+:root body.single-post #masthead .site-branding{text-align:left}
+/* Cuerpo de la entrada */
+:root body.single-post [data-elementor-id="2625"]>.elementor-section:first-child>.elementor-container{max-width:1240px!important}
+:root body.single-post [data-elementor-id="2625"] .elementor-section{background-color:transparent!important}
+:root body.single-post [data-elementor-id="2625"]{padding:70px 4vw 100px}
+:root body.single-post .elementor-element-cf26efb img{border-radius:16px!important;aspect-ratio:16/8;object-fit:cover;width:100%}
+:root body.single-post .elementor-element-dbbd964 .jet-listing-dynamic-field__content{font-family:'Cormorant Garamond',serif!important;font-size:clamp(2.6rem,5vw,4.2rem)!important;font-weight:500!important;color:#1C1A17!important;line-height:1.08!important;margin-top:18px}
+:root body.single-post .elementor-element-a8de5e4 :is(a,span,div){font-family:'Jost',sans-serif!important;font-size:.78rem!important;letter-spacing:.16em;text-transform:uppercase;color:#C9A24B!important;text-decoration:none!important}
+:root body.single-post .elementor-element-826c1a6 .jet-listing-dynamic-field__content{font-family:'Cormorant Garamond',serif!important;font-style:italic;font-size:1.7rem!important;color:#6F675C!important;line-height:1.3!important}
+:root body.single-post [data-elementor-id="2625"] :is(p,li){max-width:72ch}
+:root body.single-post [data-elementor-id="2625"] :is(strong,b){font-weight:500!important;color:#1C1A17}
+:root body.single-post .elementor-element-ae7f304 .elementor-divider-separator{--divider-color:#E7DECF!important;border-color:#E7DECF!important}
+:root body.single-post .elementor-element-ae7f304 .elementor-divider{--divider-pattern-url:none!important}
+:root body.single-post .elementor-element-ae7f304 .elementor-divider-separator{background:#E7DECF!important;height:1px!important;-webkit-mask:none!important;mask:none!important}
+:root body.single-post .elementor-element-92f1577 a{font-family:'Jost',sans-serif!important;text-decoration:none!important;color:#1C1A17!important;letter-spacing:.06em}
+:root body.single-post .elementor-element-92f1577 a:hover{color:#C9A24B!important}
+/* Columna lateral: otras entradas */
+:root body.single-post .elementor-element-6dc1d9d .jet-posts__inner-box{background:#FFFDF8!important;border:1px solid #E7DECF!important;border-radius:14px!important;padding:0!important;overflow:hidden;margin-bottom:18px!important}
+:root body.single-post .elementor-element-6dc1d9d .jet-posts__inner-content{padding:16px 18px 20px!important}
+:root body.single-post .elementor-element-6dc1d9d .post-thumbnail img{border-radius:0!important;aspect-ratio:4/3;object-fit:cover;width:100%}
+:root body.single-post .elementor-element-6dc1d9d :is(.entry-title,.entry-title a){font-family:'Cormorant Garamond',serif!important;font-size:1.3rem!important;font-weight:500!important;text-transform:none!important;letter-spacing:0!important;line-height:1.25!important;color:#1C1A17!important;text-decoration:none!important}
+:root body.single-post .elementor-element-6dc1d9d :is(.post__date,.post__date a,.posted-on){font-family:'Jost',sans-serif!important;font-size:.72rem!important;letter-spacing:.14em;text-transform:uppercase;color:#9A8F80!important}
+:root body.single-post .elementor-element-6dc1d9d :is(.jet-more,.btn){background:none!important;padding:0!important;border-radius:0!important;border-bottom:1px solid rgba(201,162,75,.5)!important;color:#C9A24B!important;font-family:'Jost',sans-serif!important;font-size:.72rem!important;letter-spacing:.2em;text-transform:uppercase;margin-top:10px}
+/* Ajustes */
+:root body.single-post [data-elementor-id="2625"] :is(p,li,em,span){font-style:normal!important}
+:root body.single-post [data-elementor-id="2625"] .elementor-widget-text-editor :is(h2,h3,h4,h5,h6){font-family:'Cormorant Garamond',serif!important;font-style:normal!important;font-weight:500!important;font-size:clamp(1.6rem,2.6vw,2.1rem)!important;color:#1C1A17!important;margin:1.5em 0 .5em!important;line-height:1.2!important}
+:root body.single-post .elementor-element-6dc1d9d .entry-title{margin:0 0 6px!important;line-height:1.25!important}
+:root body.single-post .elementor-element-6dc1d9d .entry-title a{display:inline!important;line-height:1.25!important}
+:root body.single-post .elementor-element-6dc1d9d .jet-posts__inner-content>*{margin-top:0!important}
+/* Pie del tema */
+:root body.single-post #colophon{background:#0E0D0B!important;border-top:1px solid rgba(201,162,75,.22)}
+:root body.single-post #colophon .footer-copyright{font-size:0!important;text-align:center;padding:10px 0}
+:root body.single-post #colophon .footer-copyright:after{content:"Vivanto Event Planner";font-family:'Jost',sans-serif;font-size:.8rem;letter-spacing:.14em;color:rgba(248,244,236,.6)}
+
+/* ---------- EVENTOS (listado) ---------- */
+:root body.post-type-archive-eventos #content>.elementor>:first-child,:root body.post-type-archive-eventos [data-elementor-id="6605"]>:first-child{background:#F8F4EC!important}
+:root body.post-type-archive-eventos [data-elementor-id="6605"] :is(.e-con,.elementor-section){background-color:transparent!important}
+:root body.post-type-archive-eventos [data-elementor-id="6605"]{background:#F8F4EC;padding:90px 4vw 110px}
+:root body.post-type-archive-eventos .elementor-element-1977943{text-align:center}
+:root body.post-type-archive-eventos .elementor-element-1977943 .elementor-heading-title{font-size:clamp(2.6rem,5.5vw,4.6rem)!important;color:#1C1A17!important;text-align:center!important}
+:root body.post-type-archive-eventos .elementor-element-1977943 .elementor-heading-title:first-letter{text-transform:uppercase}
+:root body.post-type-archive-eventos .elementor-element-1977943 .elementor-widget-container:before{content:"Eventos";display:block;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#C9A24B;margin-bottom:18px}
+:root body.post-type-archive-eventos .elementor-element-16f069d :is(p,.elementor-text-editor){text-align:center!important;color:#6F675C!important;font-size:1.1rem!important;max-width:640px;margin:0 auto!important}
+:root body.post-type-archive-eventos .elementor-element-a78138f{margin-top:60px!important;max-width:1320px;margin-left:auto!important;margin-right:auto!important;width:100%}
+:root body.post-type-archive-eventos .elementor-element-a78138f .jet-listing-grid__items{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin:0!important}
+:root body.post-type-archive-eventos .elementor-element-a78138f .jet-listing-grid__item{width:auto!important;max-width:none!important;padding:0!important;display:flex}
+:root body.post-type-archive-eventos .elementor-element-a78138f .jet-listing-grid__item>*{flex:1;display:flex;flex-direction:column;background:#FFFDF8!important;border:1px solid #E7DECF!important;border-radius:14px!important;overflow:hidden;transition:transform .45s,box-shadow .45s}
+:root body.post-type-archive-eventos .elementor-element-a78138f .jet-listing-grid__item>*:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(14,13,11,.1)}
+:root body.post-type-archive-eventos .elementor-element-a78138f :is(.e-con,.elementor-section,.elementor-container,.elementor-column,.elementor-widget-wrap){padding:0!important;margin:0!important;border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;height:100%}
+:root body.post-type-archive-eventos .elementor-element-925365e{margin:0!important;overflow:hidden}
+:root body.post-type-archive-eventos .elementor-element-925365e img{width:100%!important;aspect-ratio:4/5;height:auto!important;object-fit:cover;border-radius:0!important;transition:transform .8s}
+:root body.post-type-archive-eventos .jet-listing-grid__item>*:hover .elementor-element-925365e img{transform:scale(1.05)}
+:root body.post-type-archive-eventos .elementor-element-5b475c8{padding:22px 22px 6px!important;margin:0!important}
+:root body.post-type-archive-eventos .elementor-element-5b475c8 .jet-listing-dynamic-field__content{font-family:'Cormorant Garamond',serif!important;font-size:1.7rem!important;font-weight:500!important;line-height:1.15!important;color:#1C1A17!important;letter-spacing:0!important}
+:root body.post-type-archive-eventos .elementor-element-72384c4{padding:0 22px 26px!important;margin:0!important}
+:root body.post-type-archive-eventos .elementor-element-72384c4 .jet-listing-dynamic-field__content{color:#6F675C!important;font-size:.95rem!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+:root body.post-type-archive-eventos .jet-listing-grid__item>*:after{content:"Ver más";display:block;margin:auto 22px 24px;font-family:'Jost',sans-serif;font-size:.74rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#C9A24B}
+
+/* ---------- EVENTO (pagina de cada tipo) ---------- */
+:root body.single-eventos .elementor-element-1d556db .jet-listing-dynamic-field__content{font-family:'Cormorant Garamond',serif!important;font-size:clamp(3.2rem,8vw,6.4rem)!important;font-weight:400!important;color:#fff!important;line-height:1!important}
+:root body.single-eventos .elementor-element-1d556db .jet-listing-dynamic-field__content:before{content:"Eventos Vivanto";display:block;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#C9A24B;margin-bottom:20px}
+:root body.single-eventos .elementor-element-e7e098b .jet-listing-dynamic-field__content{color:rgba(248,244,236,.85)!important;font-size:1.1rem!important;max-width:680px;margin:0 auto}
+:root body.single-eventos .elementor-element-4af81ca .jet-button__instance{background:#C9A24B!important;border-radius:999px!important;padding:15px 34px!important}
+:root body.single-eventos .elementor-element-4af81ca .jet-button__label{font-family:'Jost',sans-serif!important;font-weight:500!important;letter-spacing:.1em;color:#0E0D0B!important;font-size:.9rem!important}
+:root body.single-eventos .elementor-element-4af81ca .jet-button__instance:hover{background:#E4C77F!important}
+/* Bloque "A su lado..." pasa a crema */
+:root body.single-eventos :is(.e-con,.elementor-section):has(.elementor-element-637c34c){background:#F8F4EC!important;padding-top:100px!important;padding-bottom:100px!important}
+:root body.single-eventos .elementor-element-637c34c .elementor-heading-title{font-size:clamp(2.4rem,4.5vw,3.6rem)!important;color:#1C1A17!important}
+:root body.single-eventos .elementor-element-637c34c .elementor-heading-title:before{content:"Cómo trabajamos";display:block;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#C9A24B;margin-bottom:16px}
+:root body.single-eventos :is(.elementor-element-5a0695a,.elementor-element-7553923,.elementor-element-a0dc410) :is(p,.elementor-text-editor){color:#6F675C!important;font-size:1.05rem!important}
+:root body.single-eventos :is(.elementor-element-f848966,.elementor-element-500495b) .elementor-heading-title{font-size:1.9rem!important;color:#1C1A17!important;font-style:italic}
+/* Parejas */
+:root body.single-eventos :is(.e-con,.elementor-section):has(.elementor-element-6481e9a){background:#FFFDF8!important;padding-top:100px!important;padding-bottom:110px!important}
+:root body.single-eventos .elementor-element-6481e9a .elementor-heading-title{font-size:clamp(2.4rem,4.5vw,3.6rem)!important;color:#1C1A17!important}
+:root body.single-eventos .elementor-element-6481e9a .elementor-heading-title:before{content:"Historias reales";display:block;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#C9A24B;margin-bottom:16px}
+:root body.single-eventos .elementor-element-c3f9aa5 :is(p,.elementor-text-editor){color:#6F675C!important;font-size:1.05rem!important}
+:root body.single-eventos .elementor-element-30dda32 .gallery{gap:22px 18px}
+:root body.single-eventos .elementor-element-30dda32 .gallery-icon{overflow:hidden;border-radius:12px}
+:root body.single-eventos .elementor-element-30dda32 .gallery-icon img{border-radius:12px;transition:transform .8s}
+:root body.single-eventos .elementor-element-30dda32 .gallery-item:hover img{transform:scale(1.05)}
+:root body.single-eventos .elementor-element-30dda32 .gallery-caption{font-family:'Cormorant Garamond',serif!important;font-style:italic;font-size:1.25rem!important;color:#1C1A17!important;margin-top:10px!important}
+
+/* ---------- Movil ---------- */
+@media (max-width:1024px){
+  :root body.page-id-2714 .elementor-element-703a8cc .jet-listing-grid__items,
+  :root body.post-type-archive-eventos .elementor-element-a78138f .jet-listing-grid__items{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  :root body.page-id-2714 .elementor-element-703a8cc .jet-listing-grid__items,
+  :root body.post-type-archive-eventos .elementor-element-a78138f .jet-listing-grid__items{grid-template-columns:1fr;gap:22px}
+  :root body.post-type-archive-eventos [data-elementor-id="6605"]{padding:60px 18px 80px}
+}
