@@ -229,6 +229,26 @@
 :root body.single-eventos .elementor-element-30dda32 .gallery-item{width:calc(25% - 14px)!important;max-width:none!important;margin:0!important;padding:0!important}
 @media (max-width:767px){:root body.single-eventos .elementor-element-30dda32 .gallery-item{width:calc(50% - 9px)!important}}
 
+
+/* ===== Centrado ===== */
+:root body.single-eventos :is(.elementor-element-1d556db,.elementor-element-e7e098b) .jet-listing-dynamic-field{display:flex!important;justify-content:center!important;text-align:center!important}
+:root body.single-eventos :is(.elementor-element-1d556db,.elementor-element-e7e098b) .jet-listing-dynamic-field__content{display:block!important;width:100%;text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+:root body.single-eventos :is(.elementor-element-6481e9a,.elementor-element-c3f9aa5){text-align:center!important}
+:root body.single-eventos .elementor-element-6481e9a .elementor-heading-title{text-align:center!important}
+:root body.single-eventos .elementor-element-c3f9aa5 :is(p,.elementor-widget-container){text-align:center!important;max-width:620px;margin-left:auto!important;margin-right:auto!important}
+:root body.single-eventos .elementor-element-c3f9aa5{margin-bottom:36px!important}
+:root body.page-id-2714 .elementor-element-703a8cc:before{text-align:center}
+:root body.post-type-archive-eventos .elementor-element-1977943 .elementor-widget-container{text-align:center}
+
+
+:root body.single-eventos .elementor-inner-section:has(.elementor-element-5a0695a){max-width:1000px;margin:34px auto 0!important}
+:root body.single-eventos :is(.e-con,.elementor-section):has(.elementor-element-637c34c){min-height:0!important;padding-bottom:90px!important}
+:root body.single-eventos :is(.e-con,.elementor-section):has(.elementor-element-637c34c) .elementor-container{min-height:0!important}
+
+
+:root body.single-eventos .elementor-element-95755ac .elementor-heading-title{font-family:'Cormorant Garamond',serif!important;font-size:1.9rem!important;font-weight:500!important;font-style:italic;color:#1C1A17!important;line-height:1.12!important}
+:root body.single-eventos .elementor-element-3049040 :is(p,.elementor-text-editor){color:#6F675C!important;font-size:1.05rem!important}
+
 /* ---------- Movil ---------- */
 @media (max-width:1024px){
   :root body.page-id-2714 .elementor-element-703a8cc .jet-listing-grid__items,
