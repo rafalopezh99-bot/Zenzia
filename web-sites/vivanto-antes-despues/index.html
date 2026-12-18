@@ -23,14 +23,14 @@ main{max-width:1100px;margin:0 auto;padding:28px 16px 80px}
 .lab span:last-child{background:#C9A24B;color:#0E0D0B}
 .sec{display:none}.sec.on{display:block}
 </style></head><body>
-<header><div class="k">Vivanto · Propuesta</div><h1>Antes <em>y</em> después</h1><p>Arrastrá la línea dorada para comparar cómo se ve hoy y cómo quedaría con el nuevo diseño.</p></header>
-<nav><button data-s="blog" class="on">Blog</button><button data-s="articulo">Artículo</button><button data-s="eventos">Eventos</button><button data-s="bodas">Bodas</button></nav>
+<header><div class="k">Vivanto · Propuesta</div><h1>Antes <em>y</em> después</h1><p>Arrastrá la línea dorada para comparar cómo se ve hoy la web y cómo quedaría con el nuevo diseño.</p></header>
+<nav><button data-s="home" class="on">Inicio</button><button data-s="nosotros">Nosotros</button><button data-s="contacto">Contacto</button><button data-s="blog">Blog</button><button data-s="articulo">Artículo</button><button data-s="eventos">Eventos</button><button data-s="bodas">Bodas</button></nav>
 <main>
 <p class="tip">← Antes · Después →</p>
 <div id="secs"></div>
 </main>
 <script>
-const S=['blog','articulo','eventos','bodas'];
+const S=['home','nosotros','contacto','blog','articulo','eventos','bodas'];
 document.getElementById('secs').innerHTML=S.map((s,i)=>`<div class="sec${i?'':' on'}" id="s-${s}"><div class="lab"><span>Antes</span><span>Después</span></div><div class="cmp"><img src="img/${s}-antes.jpg" alt="Antes"><div class="after"><img src="img/${s}-despues.jpg" alt="Después"></div><div class="bar"><div class="knob">⇆</div></div></div></div>`).join('');
 document.querySelectorAll('.cmp').forEach(c=>{const a=c.querySelector('.after'),b=c.querySelector('.bar');let d=false;
 const set=x=>{const r=c.getBoundingClientRect();let p=Math.min(100,Math.max(0,(x-r.left)/r.width*100));a.style.clipPath=`inset(0 0 0 ${p}%)`;b.style.left=p+'%'};
