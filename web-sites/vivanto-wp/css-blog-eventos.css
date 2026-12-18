@@ -175,6 +175,19 @@
 :root body.single-post .elementor-element-43436ed{flex:0 0 100%!important;border-top:1px solid #E7DECF;margin-top:90px!important}
 @media (max-width:900px){:root body.single-post .elementor-element-6dc1d9d .jet-posts{grid-template-columns:1fr}}
 
+
+/* Articulo: bloques escalonados texto/foto */
+:root body.single-post .wp-block-media-text.vv-zz{display:grid!important;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin:56px 0!important}
+:root body.single-post .wp-block-media-text.vv-zz .wp-block-media-text__media{grid-column:1;grid-row:1;margin:0!important}
+:root body.single-post .wp-block-media-text.vv-zz .wp-block-media-text__content{grid-column:2;grid-row:1;padding:0!important}
+:root body.single-post .wp-block-media-text.vv-zz.has-media-on-the-right .wp-block-media-text__media{grid-column:2}
+:root body.single-post .wp-block-media-text.vv-zz.has-media-on-the-right .wp-block-media-text__content{grid-column:1}
+:root body.single-post .wp-block-media-text.vv-zz img{width:100%!important;aspect-ratio:4/5;object-fit:cover;border-radius:16px!important;display:block}
+:root body.single-post .wp-block-media-text.vv-zz :is(h4){margin-top:0!important}
+@media (max-width:767px){:root body.single-post .wp-block-media-text.vv-zz{grid-template-columns:1fr;gap:22px}
+:root body.single-post .wp-block-media-text.vv-zz :is(.wp-block-media-text__media,.wp-block-media-text__content){grid-column:1!important}
+:root body.single-post .wp-block-media-text.vv-zz .wp-block-media-text__content{grid-row:2!important}}
+
 /* ---------- EVENTOS (listado) ---------- */
 :root body.post-type-archive-eventos #content>.elementor>:first-child,:root body.post-type-archive-eventos [data-elementor-id="6605"]>:first-child{background:#F8F4EC!important}
 :root body.post-type-archive-eventos [data-elementor-id="6605"] :is(.e-con,.elementor-section){background-color:transparent!important}
