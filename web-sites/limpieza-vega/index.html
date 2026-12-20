@@ -17,34 +17,47 @@ a{color:inherit;text-decoration:none}
 h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.08;letter-spacing:-.02em}
 .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
 .tag{font:600 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);display:block;margin-bottom:14px}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 24px;border-radius:8px;font-weight:600;font-size:15px;transition:transform .15s,background .15s}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:9px;padding:15px 24px;border-radius:8px;font-weight:600;font-size:15px;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:#18964d}
 .btn-line{border:1.5px solid currentColor}
 .btn svg{width:19px;height:19px;fill:currentColor}
 
 /* header */
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;position:relative}
 .brand{display:flex;align-items:center;gap:11px;font:800 17px/1.05 Archivo;color:var(--navy)}
 .brand small{display:block;font:500 11px Inter;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
 .brand svg{width:46px;height:46px;flex:none}
-.nav ul{display:flex;gap:28px;list-style:none;font-size:14.5px;font-weight:500;color:var(--mut)}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:14.5px;font-weight:500;color:var(--mut);align-items:center}
 .nav ul a:hover{color:var(--navy)}
-.nav .btn{padding:11px 18px;font-size:14px}
+.nav ul .cta a{color:#fff;background:var(--navy);padding:10px 18px;border-radius:6px}
+.burger{display:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;place-items:center}
+.burger span,.burger span:before,.burger span:after{display:block;width:20px;height:2px;background:var(--navy);position:relative;transition:.25s}
+.burger span:before,.burger span:after{content:"";position:absolute;left:0}
+.burger span:before{top:-6px}.burger span:after{top:6px}
+.open .burger span{background:transparent}
+.open .burger span:before{top:0;transform:rotate(45deg)}
+.open .burger span:after{top:0;transform:rotate(-45deg)}
 
 /* hero */
-.hero{background:var(--navy);color:#fff;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:72px}
-.hero h1{font-size:clamp(38px,5.2vw,64px);font-weight:800}
-.hero h1 em{font-style:normal;color:#7cc4f2}
-.hero p{margin:22px 0 32px;font-size:18px;color:#c4d3e6;max-width:470px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hero .btn-line{color:#fff}
-.hero-img{position:relative}
-.hero-img img{border-radius:6px;aspect-ratio:4/3.4;object-fit:cover;width:100%}
-.hero-img figcaption{position:absolute;left:-18px;bottom:26px;background:#fff;color:var(--navy);padding:13px 17px;border-radius:6px;font-size:13.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.hero-img figcaption span{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.hero{background:var(--ice);overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding-top:80px;padding-bottom:88px}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:8px 13px;border-radius:30px;color:var(--navy);letter-spacing:.08em;font-size:11px}
+.hero .tag i{width:7px;height:7px;border-radius:50%;background:var(--wa)}
+.hero h1{font-size:clamp(40px,5.4vw,70px);font-weight:800;color:var(--navy);margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--sky);display:block}
+.hero p{margin:22px 0 32px;font-size:18px;color:var(--mut);max-width:440px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero .btn-line{color:var(--navy)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+.pair figure{position:relative;align-self:start}
+.pair img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.pair figure:last-child{margin-top:48px}
+.pair figcaption{position:absolute;left:12px;top:12px;padding:5px 11px;font:700 11px Inter;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;background:rgba(13,34,64,.88);color:#fff}
+.pair figure:last-child figcaption{background:var(--sky)}
+.stamp{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);background:#fff;border-radius:8px;padding:12px 18px;box-shadow:0 14px 34px rgba(13,34,64,.16);white-space:nowrap;font-size:13.5px;color:var(--mut)}
+.stamp b{color:var(--navy);font:800 15px Archivo;margin-right:6px}
 
 /* strip */
 .strip{border-bottom:1px solid var(--line)}
@@ -129,10 +142,14 @@ footer a:hover{color:#fff}
 .fwa svg{width:30px;height:30px;fill:#fff}
 
 @media(max-width:900px){
- .nav ul{display:none}
+ .burger{display:grid}
+ .nav ul{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(13,34,64,.1);padding:8px 22px 20px}
+ .open ul{display:flex}
+ .nav ul li a{display:block;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--navy)}
+ .nav ul .cta a{margin-top:16px;text-align:center;border:0}
  .hero .wrap,.ad-grid,.com .wrap,.ct .wrap{grid-template-columns:1fr;gap:40px}
- .hero .wrap{padding-top:44px;padding-bottom:56px}
- .hero-img figcaption{left:12px}
+ .hero .wrap{padding-top:40px;padding-bottom:72px;gap:36px}
+ .pair figure:last-child{margin-top:28px}
  .strip ul{grid-template-columns:1fr 1fr}
  .strip li{border-left:0;padding:18px 0;border-top:1px solid var(--line)}
  .strip li:nth-child(-n+2){border-top:0}
@@ -144,7 +161,6 @@ footer a:hover{color:#fff}
  .com figure img{aspect-ratio:4/3}
 }
 @media(max-width:520px){
- .nav .btn span{display:none}
  .brand{font-size:15px}
  form{padding:22px}
  form .two{grid-template-columns:1fr}
@@ -170,33 +186,34 @@ footer a:hover{color:#fff}
 </svg>
 
 <header>
- <div class="wrap nav">
+ <div class="wrap nav" id="nav">
   <a href="#" class="brand"><svg><use href="#logo"/></svg><div>Limpieza Vega<small>Ciudad Real</small></div></a>
-  <ul>
+  <ul id="menu">
    <li><a href="#servicios">Servicios</a></li>
    <li><a href="#resultados">Resultados</a></li>
    <li><a href="#comunidades">Comunidades</a></li>
-   <li><a href="#contacto">Contacto</a></li>
+   <li class="cta"><a href="#contacto">Pedir presupuesto</a></li>
   </ul>
-  <a class="btn btn-wa" href="https://wa.me/34676509883?text=Hola%2C%20quiero%20pedir%20presupuesto" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>676 50 98 83</span></a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
  </div>
 </header>
 
 <section class="hero" style="padding:0">
  <div class="wrap">
   <div>
-   <span class="tag" style="color:#7cc4f2">Limpieza y mantenimiento · Ciudad Real</span>
-   <h1>No trabajamos por horas.<br><em>Trabajamos por objetivos.</em></h1>
-   <p>Comunidades, garajes, oficinas y locales. No buscamos terminar rápido: buscamos terminar bien.</p>
+   <span class="tag"><i></i>Presupuesto en 1 hora · Ciudad Real</span>
+   <h1>No trabajamos por horas. <em>Trabajamos por objetivos.</em></h1>
+   <p>Limpieza y mantenimiento de comunidades, garajes, oficinas y locales. Sin prisas: hasta que quede bien.</p>
    <div class="ctas">
-    <a class="btn btn-wa" href="https://wa.me/34676509883?text=Hola%2C%20quiero%20pedir%20presupuesto" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Presupuesto en 1 hora</a>
-    <a class="btn btn-line" href="tel:+34676509883"><svg><use href="#tel"/></svg>Llamar</a>
+    <a class="btn btn-wa" href="https://wa.me/34676509883?text=Hola%2C%20quiero%20pedir%20presupuesto" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir presupuesto</a>
+    <a class="btn btn-line" href="#resultados">Ver trabajos</a>
    </div>
   </div>
-  <figure class="hero-img">
-   <img src="img/garaje.jpg" alt="Garaje de comunidad tras limpieza profunda y señalización pintada">
-   <figcaption>Garaje completo<span>Limpieza profunda + líneas pintadas</span></figcaption>
-  </figure>
+  <div class="pair">
+   <figure><img src="img/pollete-antes.jpg" alt="Pollete de granito antes de limpiar"><figcaption>Antes</figcaption></figure>
+   <figure><img src="img/pollete-despues.jpg" alt="Pollete de granito después de limpiar"><figcaption>Después</figcaption></figure>
+   <div class="stamp"><b>+5 años</b>limpiando en Ciudad Real</div>
+  </div>
  </div>
 </section>
 
@@ -327,6 +344,9 @@ footer a:hover{color:#fff}
 <a class="fwa" href="https://wa.me/34676509883?text=Hola%2C%20quiero%20pedir%20presupuesto" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <script>
+const nav=document.getElementById('nav'),bg=document.getElementById('burger');
+bg.onclick=()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>{nav.classList.remove('open');bg.setAttribute('aria-expanded',false)});
 const c=document.getElementById('cmp'),bef=document.getElementById('bef'),bar=document.getElementById('bar');
 function set(x){const r=c.getBoundingClientRect();let p=Math.min(100,Math.max(0,(x-r.left)/r.width*100));bef.style.clipPath=`inset(0 ${100-p}% 0 0)`;bar.style.left=p+'%'}
 let d=false;
