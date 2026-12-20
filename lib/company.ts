@@ -7,7 +7,7 @@ import { toPlanKey } from "@/lib/plans";
 // puede ver /solicitudes (las peticiones de gente que quiere registrarse) —
 // mismo id que ya usan las políticas de Supabase para el formulario público
 // de contacto y el de notificaciones.
-export const ZENZIA_ADMIN_COMPANY_ID = "5a279e59-d107-4341-80a2-f33bb5f71b24";
+export const ZENZIA_ADMIN_COMPANY_ID = "fc72a15f-58ba-4159-b8a1-706fe5f54de4";
 
 // Toda pantalla del panel cuelga de la empresa (tenant) del usuario logueado,
 // así que esto se acaba pidiendo varias veces en la misma carga de página

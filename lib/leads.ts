@@ -10,7 +10,7 @@ import { createClient } from "@/lib/supabase/server";
 //   un sitio estático aparte y solo puede llamar a una API pública.
 // La política RLS que permite este insert sin sesión (solo insert, solo
 // en esta empresa) vive en supabase/migrations/2026-08-31-notifications.sql.
-const RL_DIGITAL_STUDIOS_COMPANY_ID = "5a279e59-d107-4341-80a2-f33bb5f71b24";
+const RL_DIGITAL_STUDIOS_COMPANY_ID = "fc72a15f-58ba-4159-b8a1-706fe5f54de4";
 
 export type LeadOrigin = "landing_zenzia" | "rldigitalstudios";
 
