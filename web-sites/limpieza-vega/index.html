@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limpieza y Mantenimiento Vega · Ciudad Real</title>
+<meta name="description" content="Limpieza de comunidades, portales, garajes, oficinas y locales en Ciudad Real. Presupuesto sin compromiso en 1 hora.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d2240;--navy2:#16345e;--sky:#2f9be0;--ice:#eef5fb;--ink:#14202e;--mut:#5b6b7d;--line:#dbe4ee;--wa:#1fae5b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:16px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.08;letter-spacing:-.02em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.tag{font:600 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);display:block;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 24px;border-radius:8px;font-weight:600;font-size:15px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:#18964d}
+.btn-line{border:1.5px solid currentColor}
+.btn svg{width:19px;height:19px;fill:currentColor}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:11px;font:800 17px/1.05 Archivo;color:var(--navy)}
+.brand small{display:block;font:500 11px Inter;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.brand svg{width:46px;height:46px;flex:none}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:14.5px;font-weight:500;color:var(--mut)}
+.nav ul a:hover{color:var(--navy)}
+.nav .btn{padding:11px 18px;font-size:14px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:72px}
+.hero h1{font-size:clamp(38px,5.2vw,64px);font-weight:800}
+.hero h1 em{font-style:normal;color:#7cc4f2}
+.hero p{margin:22px 0 32px;font-size:18px;color:#c4d3e6;max-width:470px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn-line{color:#fff}
+.hero-img{position:relative}
+.hero-img img{border-radius:6px;aspect-ratio:4/3.4;object-fit:cover;width:100%}
+.hero-img figcaption{position:absolute;left:-18px;bottom:26px;background:#fff;color:var(--navy);padding:13px 17px;border-radius:6px;font-size:13.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero-img figcaption span{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+
+/* strip */
+.strip{border-bottom:1px solid var(--line)}
+.strip ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.strip li{padding:24px 20px;border-left:1px solid var(--line);font-size:14px;color:var(--mut)}
+.strip li:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font:700 19px Archivo;color:var(--navy);margin-bottom:2px}
+
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
+.head h2{font-size:clamp(30px,3.6vw,44px);color:var(--navy);max-width:560px}
+.head p{color:var(--mut);max-width:360px}
+
+/* servicios */
+.serv{display:grid;grid-template-columns:repeat(2,1fr);column-gap:64px;border-top:1px solid var(--line)}
+.serv>div{display:grid;grid-template-columns:42px 1fr;padding:22px 0;border-bottom:1px solid var(--line)}
+.serv i{font:700 13px Archivo;color:var(--sky);font-style:normal;padding-top:4px}
+.serv h3{font-size:19px;color:var(--navy);margin-bottom:3px}
+.serv p{font-size:14.5px;color:var(--mut)}
+
+/* antes despues */
+.ad{background:var(--ice)}
+.tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.tabs button{font:600 14px Inter;padding:10px 18px;border-radius:30px;border:1.5px solid var(--line);background:#fff;color:var(--mut);cursor:pointer}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.ad-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center}
+.cmp{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;user-select:none;touch-action:none;cursor:ew-resize;background:#ccc}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:inset(0 50% 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%)}
+.cmp .bar:after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.cmp .l{position:absolute;top:14px;padding:5px 11px;font:700 11px Inter;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;background:rgba(13,34,64,.85);color:#fff}
+.cmp .l1{left:14px}.cmp .l2{right:14px;background:var(--sky)}
+.ad-txt h3{font-size:28px;color:var(--navy);margin-bottom:12px}
+.ad-txt p{color:var(--mut);margin-bottom:22px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini img{aspect-ratio:1;object-fit:cover;border-radius:4px}
+
+/* comunidades */
+.com .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.com h2{font-size:clamp(30px,3.6vw,44px);color:var(--navy);margin-bottom:18px}
+.com > .wrap > div > p{color:var(--mut);margin-bottom:26px}
+.freq{display:flex;gap:10px;margin-bottom:30px}
+.freq span{flex:1;text-align:center;padding:16px 8px;border:1.5px solid var(--line);border-radius:6px;font:700 16px Archivo;color:var(--navy)}
+.freq span small{display:block;font:400 12.5px Inter;color:var(--mut);margin-top:2px}
+.chk{list-style:none;display:grid;gap:12px}
+.chk li{padding-left:30px;position:relative}
+.chk li:before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:var(--ice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%232f9be0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.com figure img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.com figure figcaption{font-size:13px;color:var(--mut);margin-top:10px}
+
+/* eco */
+.eco{background:var(--navy);color:#fff;padding:64px 0}
+.eco .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center}
+.eco svg{width:58px;height:58px}
+.eco h2{font-size:28px;margin-bottom:6px}
+.eco p{color:#c4d3e6;max-width:620px}
+.eco .btn-line{color:#fff}
+
+/* contacto */
+.ct .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
+.ct h2{font-size:clamp(30px,3.6vw,44px);color:var(--navy);margin-bottom:16px}
+.ct .lead{color:var(--mut);margin-bottom:30px}
+.dat{list-style:none;display:grid;gap:16px}
+.dat li{display:flex;gap:14px;align-items:center}
+.dat svg{width:20px;height:20px;fill:var(--sky);flex:none}
+.dat a{font-weight:600;color:var(--navy)}
+form{background:var(--ice);padding:34px;border-radius:8px;display:grid;gap:14px}
+form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:13px;font-weight:600;color:var(--navy);display:grid;gap:6px}
+input,select,textarea{font:15px Inter;padding:13px 14px;border:1.5px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky)}
+textarea{min-height:96px;resize:vertical}
+form .btn{justify-content:center;border:0;cursor:pointer;font-family:Inter}
+form small{font-size:12px;color:var(--mut);text-align:center}
+
+footer{background:#081629;color:#8ea2bb;font-size:13.5px;padding:34px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a:hover{color:#fff}
+
+.fwa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.fwa svg{width:30px;height:30px;fill:#fff}
+
+@media(max-width:900px){
+ .nav ul{display:none}
+ .hero .wrap,.ad-grid,.com .wrap,.ct .wrap{grid-template-columns:1fr;gap:40px}
+ .hero .wrap{padding-top:44px;padding-bottom:56px}
+ .hero-img figcaption{left:12px}
+ .strip ul{grid-template-columns:1fr 1fr}
+ .strip li{border-left:0;padding:18px 0;border-top:1px solid var(--line)}
+ .strip li:nth-child(-n+2){border-top:0}
+ section{padding:68px 0}
+ .head{flex-direction:column;align-items:start;gap:14px;margin-bottom:34px}
+ .serv{grid-template-columns:1fr}
+ .eco .wrap{grid-template-columns:1fr;gap:20px}
+ .com figure{order:-1}
+ .com figure img{aspect-ratio:4/3}
+}
+@media(max-width:520px){
+ .nav .btn span{display:none}
+ .brand{font-size:15px}
+ form{padding:22px}
+ form .two{grid-template-columns:1fr}
+ .hero .ctas .btn{flex:1;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+ <symbol id="tel" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.3 1z"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3z"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+ <symbol id="ig" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.9c-.1-1.6-.4-3-1.6-4.2S17.7 2.2 16.1 2.1C14.5 2 9.5 2 7.9 2.1 6.3 2.2 4.9 2.5 3.7 3.7S2.2 6.3 2.1 7.9C2 9.5 2 14.5 2.1 16.1c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.6.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.6 0-8.2zM19.8 18a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4A3.3 3.3 0 0 1 4.2 18c-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9A3.3 3.3 0 0 1 6.1 4.2c1.3-.5 4.4-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.9s.1 4.6-.4 5.9z"/></symbol>
+ <symbol id="logo" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="48" fill="#fff" stroke="#0d2240" stroke-width="3"/>
+  <circle cx="50" cy="50" r="40" fill="none" stroke="#2f9be0" stroke-width="1.5"/>
+  <path d="M34 30l16 40 16-40" fill="none" stroke="#0d2240" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28 76c7-4 14-4 22 0s15 4 22 0" fill="none" stroke="#2f9be0" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="70" cy="24" r="3" fill="#2f9be0"/><circle cx="77" cy="32" r="2" fill="#2f9be0"/>
+ </symbol>
+</svg>
+
+<header>
+ <div class="wrap nav">
+  <a href="#" class="brand"><svg><use href="#logo"/></svg><div>Limpieza Vega<small>Ciudad Real</small></div></a>
+  <ul>
+   <li><a href="#servicios">Servicios</a></li>
+   <li><a href="#resultados">Resultados</a></li>
+   <li><a href="#comunidades">Comunidades</a></li>
+   <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a class="btn btn-wa" href="https://wa.me/34676509883?text=Hola%2C%20quiero%20pedir%20presupuesto" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>676 50 98 83</span></a>
+ </div>
+</header>
+
+<section class="hero" style="padding:0">
+ <div class="wrap">
+  <div>
+   <span class="tag" style="color:#7cc4f2">Limpieza y mantenimiento · Ciudad Real</span>
+   <h1>No trabajamos por horas.<br><em>Trabajamos por objetivos.</em></h1>
+   <p>Comunidades, garajes, oficinas y locales. No buscamos terminar rápido: buscamos terminar bien.</p>
+   <div class="ctas">
+    <a class="btn btn-wa" href="https://wa.me/34676509883?text=Hola%2C%20quiero%20pedir%20presupuesto" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Presupuesto en 1 hora</a>
+    <a class="btn btn-line" href="tel:+34676509883"><svg><use href="#tel"/></svg>Llamar</a>
+   </div>
+  </div>
+  <figure class="hero-img">
+   <img src="img/garaje.jpg" alt="Garaje de comunidad tras limpieza profunda y señalización pintada">
+   <figcaption>Garaje completo<span>Limpieza profunda + líneas pintadas</span></figcaption>
+  </figure>
+ </div>
+</section>
+
+<div class="strip"><div class="wrap"><ul>
+ <li><b>+5 años</b>limpiando en Ciudad Real</li>
+ <li><b>1 hora</b>para tener tu presupuesto</li>
+ <li><b>Sin compromiso</b>vamos, vemos y te decimos</li>
+ <li><b>24/7</b>para urgencias</li>
+</ul></div></div>
+
+<section id="servicios">
+ <div class="wrap">
+  <div class="head">
+   <div><span class="tag">Servicios</span><h2>Todo lo que necesita tu edificio, en una sola empresa</h2></div>
+   <p>Un único contacto para la limpieza y el mantenimiento. Sin ir buscando a uno para cada cosa.</p>
+  </div>
+  <div class="serv">
+   <div><i>01</i><div><h3>Portales y comunidades</h3><p>Escaleras, rellanos, cristales y ascensor.</p></div></div>
+   <div><i>02</i><div><h3>Garajes</h3><p>Fregado a máquina, manchas de aceite y líneas de parking pintadas.</p></div></div>
+   <div><i>03</i><div><h3>Oficinas</h3><p>Puestos, baños y zonas comunes. Fuera de tu horario.</p></div></div>
+   <div><i>04</i><div><h3>Bares y restaurantes</h3><p>Campanas, fogones, hornos, azulejos y cámaras.</p></div></div>
+   <div><i>05</i><div><h3>Abrillantado y pulido</h3><p>Suelos de terrazo y mármol que vuelven a brillar.</p></div></div>
+   <div><i>06</i><div><h3>Hidrolimpieza</h3><p>Patios, terrazas, escaleras exteriores y fachadas.</p></div></div>
+   <div><i>07</i><div><h3>Piscinas</h3><p>Puesta a punto y mantenimiento durante la temporada.</p></div></div>
+   <div><i>08</i><div><h3>Jardines y césped</h3><p>Corte, poda y limpieza de zonas verdes.</p></div></div>
+   <div><i>09</i><div><h3>Sacado de cubos</h3><p>Sacamos y recogemos los contenedores cada día.</p></div></div>
+   <div><i>10</i><div><h3>Conserjería</h3><p>Caldera, pequeñas reparaciones y pintura de paredes.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="ad" id="resultados">
+ <div class="wrap">
+  <div class="head">
+   <div><span class="tag">Resultados</span><h2>Desliza y compara</h2></div>
+   <p>Trabajos reales en comunidades de Ciudad Real. Sin filtros.</p>
+  </div>
+  <div class="tabs" role="tablist">
+   <button class="on" data-k="escalera" data-t="Escaleras exteriores" data-d="Hidrolimpiadora a presión: fuera el verdín y la suciedad incrustada de años.">Escaleras</button>
+   <button data-k="patio" data-t="Patio de comunidad" data-d="Del gris al color original de la baldosa en una sola jornada.">Patio</button>
+   <button data-k="pollete" data-t="Pollete de granito" data-d="Moho y líquenes fuera. El granito vuelve a verse como el primer día.">Pollete</button>
+  </div>
+  <div class="ad-grid">
+   <div class="cmp" id="cmp">
+    <img id="aft" src="img/escalera-despues.jpg" alt="Después">
+    <img id="bef" class="top" src="img/escalera-antes.jpg" alt="Antes">
+    <span class="l l1">Antes</span><span class="l l2">Después</span>
+    <div class="bar" id="bar"></div>
+   </div>
+   <div class="ad-txt">
+    <h3 id="adt">Escaleras exteriores</h3>
+    <p id="add">Hidrolimpiadora a presión: fuera el verdín y la suciedad incrustada de años.</p>
+    <div class="mini"><img src="img/terraza-antes.jpg" alt="Terraza antes de limpiar"><img src="img/terraza-despues.jpg" alt="Terraza después de limpiar"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="com" id="comunidades">
+ <div class="wrap">
+  <div>
+   <span class="tag">Para administradores y presidentes</span>
+   <h2>Tu comunidad, siempre a punto</h2>
+   <p>Elige cada cuánto pasamos. El mismo equipo, los mismos días, y un solo teléfono si surge algo.</p>
+   <div class="freq"><span>Diario<small>edificios grandes</small></span><span>Semanal<small>lo más pedido</small></span><span>Quincenal<small>bloques pequeños</small></span></div>
+   <ul class="chk">
+    <li>Portal, escaleras y ascensor</li>
+    <li>Cochera y zonas comunes</li>
+    <li>Revisión de caldera</li>
+    <li>Pintura de cochera, paredes y líneas de parking</li>
+    <li>Jardinería y patios</li>
+    <li>Entrada y sacada de cubos</li>
+   </ul>
+  </div>
+  <figure>
+   <img src="img/patio-despues.jpg" alt="Patio de comunidad limpio">
+   <figcaption>Patio de una comunidad en Ciudad Real, recién limpiado.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<div class="eco">
+ <div class="wrap">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#7cc4f2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg>
+  <div><h2>Limpio y seguro para niños y mascotas</h2><p>Trabajamos con productos biodegradables y sin lejía. Igual de eficaces, sin olores fuertes en el portal.</p></div>
+  <a class="btn btn-line" href="#contacto">Pedir presupuesto</a>
+ </div>
+</div>
+
+<section class="ct" id="contacto">
+ <div class="wrap">
+  <div>
+   <span class="tag">Contacto</span>
+   <h2>Cuéntanos qué necesitas</h2>
+   <p class="lead">Te respondemos con el presupuesto en menos de una hora. Si hace falta, vamos a verlo sin compromiso.</p>
+   <ul class="dat">
+    <li><svg><use href="#wa"/></svg><a href="https://wa.me/34676509883" target="_blank" rel="noopener">676 50 98 83</a></li>
+    <li><svg><use href="#mail"/></svg><a href="mailto:info@limpiezavega.es">info@limpiezavega.es</a></li>
+    <li><svg><use href="#ig"/></svg><a href="https://instagram.com/limpiezavegacr" target="_blank" rel="noopener">@limpiezavegacr</a></li>
+    <li><svg><use href="#pin"/></svg>Ciudad Real y alrededores</li>
+   </ul>
+  </div>
+  <form id="f">
+   <div class="two">
+    <label>Nombre<input name="n" required></label>
+    <label>Teléfono<input name="t" type="tel" required></label>
+   </div>
+   <label>¿Qué necesitas?
+    <select name="s">
+     <option>Limpieza de comunidad</option><option>Garaje</option><option>Oficina</option><option>Bar o restaurante</option>
+     <option>Abrillantado</option><option>Hidrolimpieza</option><option>Piscina</option><option>Jardín</option><option>Conserjería</option><option>Otro</option>
+    </select>
+   </label>
+   <label>Detalles<textarea name="m" placeholder="Dirección, tamaño, cada cuánto…"></textarea></label>
+   <button class="btn btn-wa" type="submit"><svg><use href="#wa"/></svg>Enviar por WhatsApp</button>
+   <small>Se abrirá WhatsApp con tu mensaje listo para enviar.</small>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <span>© 2026 Limpieza y Mantenimiento Vega · Ciudad Real</span>
+  <span><a href="tel:+34676509883">676 50 98 83</a> · <a href="mailto:info@limpiezavega.es">info@limpiezavega.es</a></span>
+ </div>
+</footer>
+
+<a class="fwa" href="https://wa.me/34676509883?text=Hola%2C%20quiero%20pedir%20presupuesto" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+const c=document.getElementById('cmp'),bef=document.getElementById('bef'),bar=document.getElementById('bar');
+function set(x){const r=c.getBoundingClientRect();let p=Math.min(100,Math.max(0,(x-r.left)/r.width*100));bef.style.clipPath=`inset(0 ${100-p}% 0 0)`;bar.style.left=p+'%'}
+let d=false;
+c.addEventListener('pointerdown',e=>{d=true;c.setPointerCapture(e.pointerId);set(e.clientX)});
+c.addEventListener('pointermove',e=>{if(d)set(e.clientX)});
+c.addEventListener('pointerup',()=>d=false);
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelector('.tabs .on').classList.remove('on');b.classList.add('on');
+ const k=b.dataset.k;bef.src=`img/${k}-antes.jpg`;document.getElementById('aft').src=`img/${k}-despues.jpg`;
+ document.getElementById('adt').textContent=b.dataset.t;document.getElementById('add').textContent=b.dataset.d;
+ bef.style.clipPath='inset(0 50% 0 0)';bar.style.left='50%';
+});
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const f=e.target;
+ const t=`Hola, soy ${f.n.value} (${f.t.value}).\nNecesito: ${f.s.value}\n${f.m.value}`;
+ window.open('https://wa.me/34676509883?text='+encodeURIComponent(t),'_blank');};
+</script>
+</body>
+</html>
