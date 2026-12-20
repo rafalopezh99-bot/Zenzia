@@ -1,0 +1,79 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--navy:#163e6e;--sky:#2f9ce0;--ink:#13233a;--mut:#5d6b7e;--line:#dfe6ef;--ice:#f2f7fc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:210mm;height:297mm;font:400 11.5px/1.5 Inter,sans-serif;color:var(--ink);position:relative;padding:13mm 15mm}
+header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--navy);padding-bottom:5mm}
+header img{height:13mm}
+.meta{text-align:right;font-size:11px;color:var(--mut)}
+.meta b{display:block;font-size:19px;color:var(--navy)}
+.to{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin:5mm 0 4mm}
+.lab{display:block;font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:.5mm}
+.to b{font-size:13.5px;color:var(--ink)}
+.intro{color:var(--mut);margin-bottom:4mm}
+.ph{border:1.5px solid var(--line);border-radius:3mm;padding:4.5mm 5mm;margin-bottom:3.5mm}
+.ph.main{border-color:var(--sky);background:var(--ice)}
+.ph .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2.5mm}
+.ph h3{font-size:14.5px;color:var(--navy)}
+.ph h3 small{font-size:10.5px;font-weight:600;color:var(--sky);margin-left:2mm;letter-spacing:.06em;text-transform:uppercase}
+.ph .p{font-size:20px;font-weight:700;color:var(--navy);white-space:nowrap}
+.ph .p small{font-size:11px;font-weight:500;color:var(--mut)}
+ul{list-style:none;columns:2;column-gap:7mm}
+li{padding:.9mm 0 .9mm 4.5mm;position:relative;break-inside:avoid}
+li:before{content:"✓";position:absolute;left:0;color:var(--sky);font-weight:700}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+.row .ph{margin:0}
+.row ul{columns:1}
+table{width:100%;border-collapse:collapse;margin-top:4mm;font-size:12px}
+td{padding:2mm 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;white-space:nowrap}
+td small{color:var(--mut)}
+tr.tot td{border-bottom:0;border-top:2px solid var(--navy);font-size:15px;font-weight:700;color:var(--navy);padding-top:3mm}
+.cond{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:4mm;font-size:10.5px;color:var(--mut)}
+.cond b{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:.8mm}
+footer{position:absolute;left:15mm;right:15mm;bottom:9mm;display:flex;justify-content:space-between;font-size:10px;color:var(--mut);border-top:1px solid var(--line);padding-top:2.5mm}
+</style></head><body>
+<header><img src="logo.png" alt="Zenzia"><div class="meta"><b>PRESUPUESTO</b>Nº 2026-12-02<br>Fecha: 21/12/2026</div></header>
+<div class="to">
+ <div><span class="lab">Cliente</span><b>Oposiciones GARO</b><br><span style="color:var(--mut)">Pedagogía Terapéutica · Andalucía</span></div>
+ <div><span class="lab">Proyecto</span><b>Web + plataforma de alumnos</b><br><span style="color:var(--mut)">Demo: garo-oposiciones.netlify.app</span></div>
+</div>
+<p class="intro">Su propia plataforma, con su marca, para sustituir a Google Classroom: una web para captar alumnos y un aula privada donde cada alumno tiene sus clases, materiales, simulacros y seguimiento.</p>
+
+<div class="ph main">
+ <div class="hd"><h3>Fase 1 · Web y aula <small>Lista para el inicio del curso</small></h3><div class="p">790 €</div></div>
+ <ul>
+  <li>Web de la academia con su marca, adaptada a móvil</li>
+  <li>Formulario "Reserva tu plaza" y botón de WhatsApp</li>
+  <li>Acceso privado para cada alumno</li>
+  <li>Materiales por bloques: temario, supuestos, programación y UD, defensas</li>
+  <li>Grabaciones de las clases (enlace a YouTube oculto o Vimeo)</li>
+  <li>Calendario de clases con enlace a Meet o Zoom</li>
+  <li>Avisos a los alumnos al subir material</li>
+  <li>Panel del profesor: alta de alumnos y subida de materiales</li>
+ </ul>
+</div>
+
+<div class="row">
+ <div class="ph"><div class="hd"><h3>Fase 2 · Simulacros y PAP</h3><div class="p">350 €</div></div>
+  <ul><li>Simulacros tipo test con cronómetro y nota automática</li><li>Resultados del alumno y media del grupo</li><li>Plan de apoyo individualizado: objetivos y notas del tutor</li><li>Progreso de cada alumno en el panel del profesor</li></ul></div>
+ <div class="ph"><div class="hd"><h3>Plataforma</h3><div class="p">45 € <small>/mes</small></div></div>
+  <ul><li>Alojamiento de la web y del aula</li><li>Almacenamiento de materiales</li><li>Copias de seguridad</li><li>Soporte y pequeños cambios</li><li>Hasta 100 alumnos activos</li></ul></div>
+</div>
+
+<table>
+ <tr><td>Fase 1 · Web y aula de alumnos</td><td>790 €</td></tr>
+ <tr><td>Fase 2 · Simulacros y plan de apoyo individualizado <small>(opcional)</small></td><td>350 €</td></tr>
+ <tr class="tot"><td>Total puesta en marcha</td><td>1.140 €</td></tr>
+ <tr><td>Cuota mensual de la plataforma <small>(desde el primer mes de uso)</small></td><td>45 €/mes</td></tr>
+</table>
+
+<div class="cond">
+ <div><b>Plazo</b>Fase 1: 10 días hábiles desde la aceptación. Fase 2: durante el primer trimestre del curso.</div>
+ <div><b>Pago</b>Cada fase: 50 % al aceptar y 50 % a la entrega, por transferencia. Cuota mensual por transferencia, a principio de mes.</div>
+ <div><b>Incluye</b>2 rondas de cambios por fase. Ayuda para pasar los materiales desde Google Classroom. Dominio aparte.</div>
+</div>
+<footer><span>Presupuesto válido durante 15 días · Precio final</span><span>zenzia.es · zenzia.co@gmail.com</span></footer>
+</body></html>
