@@ -30,7 +30,7 @@ header.on{background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-ba
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:flex;align-items:center;gap:11px;font:800 17px/1.05 Archivo}
 .brand small{display:block;font:500 10.5px Inter;letter-spacing:.16em;text-transform:uppercase;margin-top:4px;opacity:.75}
-.brand svg{width:44px;height:44px;flex:none}
+.brand img{width:50px;height:50px;flex:none}
 nav.desk{display:flex;align-items:center;gap:30px}
 nav.desk a.l{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;position:relative;padding:4px 0}
 nav.desk a.l:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s}
@@ -58,9 +58,9 @@ section.hero{position:relative;min-height:100svh;display:grid;place-items:center
 @keyframes zo{to{transform:scale(1)}}
 @keyframes up{from{opacity:0;transform:translateY(22px)}}
 .hero .in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
-.hero .mark{width:clamp(96px,13vw,130px);height:clamp(96px,13vw,130px);animation:up 1.4s cubic-bezier(.2,.7,.2,1) both .1s}
+.hero .mark{width:clamp(130px,16vw,170px);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35));animation:up 1.4s cubic-bezier(.2,.7,.2,1) both .1s}
 .hero .kick{font:600 12px Inter;letter-spacing:.3em;text-transform:uppercase;color:#9fd2f5;margin:26px 0 14px;animation:up 1.4s cubic-bezier(.2,.7,.2,1) both .25s}
-.hero h1{font-size:clamp(38px,6.4vw,80px);font-weight:800;max-width:900px;animation:up 1.4s cubic-bezier(.2,.7,.2,1) both .4s}
+.hero h1{margin-top:26px;font-size:clamp(38px,6.4vw,80px);font-weight:800;max-width:900px;animation:up 1.4s cubic-bezier(.2,.7,.2,1) both .4s}
 .hero h1 em{font-style:normal;color:#7cc4f2}
 .hero p{font-size:clamp(16px,1.6vw,19px);color:#d3deeb;max-width:520px;margin:22px 0 34px;animation:up 1.4s cubic-bezier(.2,.7,.2,1) both .55s}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:up 1.4s cubic-bezier(.2,.7,.2,1) both .7s}
@@ -191,7 +191,7 @@ footer a:hover{color:#fff}
 
 <header id="hd">
  <div class="wrap nav">
-  <a href="#inicio" class="brand"><svg><use href="#logo"/></svg><div>Limpieza Vega<small>Ciudad Real</small></div></a>
+  <a href="#inicio" class="brand"><img src="img/logo.svg" alt="Limpieza y Mantenimiento Vega"><div>Limpieza Vega<small>Ciudad Real</small></div></a>
   <nav class="desk">
    <a class="l" href="#servicios">Servicios</a><a class="l" href="#resultados">Resultados</a><a class="l" href="#comunidades">Comunidades</a><a class="l" href="#contacto">Contacto</a>
    <a class="btn btn-w" href="#contacto">Pedir presupuesto</a>
@@ -213,10 +213,9 @@ footer a:hover{color:#fff}
 </header>
 
 <section class="hero" id="inicio">
- <img src="img/garaje.jpg" alt="Garaje de comunidad tras limpieza profunda">
+ <img src="img/terraza-despues.jpg" alt="Terraza de comunidad recién limpiada en Ciudad Real">
  <div class="in">
-  <svg class="mark"><use href="#logo"/></svg>
-  <span class="kick">Limpieza y mantenimiento</span>
+  <img class="mark" src="img/logo.svg" alt="Limpieza y Mantenimiento Vega · Ciudad Real">
   <h1>No trabajamos por horas. <em>Trabajamos por objetivos.</em></h1>
   <p>No buscamos terminar rápido. Buscamos terminar bien.</p>
   <div class="ctas">
