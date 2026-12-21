@@ -177,6 +177,7 @@ footer a:hover{color:#fff}
 .zonas svg{width:16px;height:16px;fill:#7cc4f2}
 .dat a,.dat b{font-size:17px}
 @media(max-width:420px){.brand small{font-size:9px;letter-spacing:.08em}}
+.cmp img{transition:opacity .25s}.cmp.ld img{opacity:.55}
 </style>
 </head>
 <body>
@@ -277,8 +278,8 @@ footer a:hover{color:#fff}
   </div>
   <div class="ad-grid">
    <div class="cmp" id="cmp">
-    <img id="aft" src="img/azotea-despues.jpg" alt="Después">
-    <img id="bef" class="top" src="img/azotea-antes.jpg" alt="Antes">
+    <img id="aft" src="img/azotea-despues.webp" alt="Después">
+    <img id="bef" class="top" src="img/azotea-antes.webp" alt="Antes">
     <span class="l l1">Antes</span><span class="l l2">Después</span>
     <div class="bar" id="bar"></div>
    </div>
@@ -308,7 +309,7 @@ footer a:hover{color:#fff}
    </ul>
   </div>
   <figure>
-   <img src="img/rampa-despues.jpg" alt="Rampa de garaje de comunidad limpia">
+   <img loading="lazy" decoding="async" src="img/rampa-despues.webp" alt="Rampa de garaje de comunidad limpia">
    <figcaption>Rampa de garaje de una comunidad, recién limpiada.</figcaption>
   </figure>
  </div>
@@ -316,7 +317,7 @@ footer a:hover{color:#fff}
 
 <div class="eco">
  <div class="wrap">
-  <img class="eco-img" src="img/amway.jpg" alt="Productos Amway Home que usamos en nuestras limpiezas">
+  <img class="eco-img" loading="lazy" decoding="async" src="img/amway.webp" alt="Productos Amway Home que usamos en nuestras limpiezas">
   <div><h2>Limpio y seguro para niños y mascotas</h2><p>Trabajamos con productos Amway Home: biodegradables y sin lejía. Igual de eficaces, seguros para niños y mascotas y sin olores fuertes en el portal.</p></div>
   <a class="btn btn-line" href="#contacto">Pedir presupuesto</a>
  </div>
@@ -376,10 +377,11 @@ c.addEventListener('pointermove',e=>{if(d)set(e.clientX)});
 c.addEventListener('pointerup',()=>d=false);
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
  document.querySelector('.tabs .on').classList.remove('on');b.classList.add('on');
- const k=b.dataset.k;bef.src=`img/${k}-antes.jpg`;document.getElementById('aft').src=`img/${k}-despues.jpg`;
+ const k=b.dataset.k;c.classList.add('ld');let n=0;const done=()=>{if(++n>=2)c.classList.remove('ld')};bef.onload=done;document.getElementById('aft').onload=done;bef.src=`img/${k}-antes.webp`;document.getElementById('aft').src=`img/${k}-despues.webp`;
  document.getElementById('adt').textContent=b.dataset.t;document.getElementById('add').textContent=b.dataset.d;
  bef.style.clipPath='inset(0 50% 0 0)';bar.style.left='50%';
 });
+window.addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.tabs button').forEach(b=>['antes','despues'].forEach(t=>{const i=new Image();i.src=`img/${b.dataset.k}-${t}.webp`})),300));
 document.getElementById('f').onsubmit=e=>{e.preventDefault();const f=e.target;
  const t=`Hola, soy ${f.n.value} (${f.t.value}).\nNecesito: ${f.s.value}\n${f.m.value}`;
  window.open('https://wa.me/34676509883?text='+encodeURIComponent(t),'_blank');};
