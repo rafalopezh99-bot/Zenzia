@@ -92,7 +92,7 @@ section{padding:96px 0}
 .tabs button{font:600 14px Inter;padding:10px 18px;border-radius:30px;border:1.5px solid var(--line);background:#fff;color:var(--mut);cursor:pointer}
 .tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .ad-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center}
-.cmp{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;user-select:none;touch-action:none;cursor:ew-resize;background:#ccc}
+.cmp{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;user-select:none;touch-action:none;cursor:ew-resize;background:#ccc}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cmp .top{clip-path:inset(0 50% 0 0)}
 .cmp .bar{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%)}
@@ -120,7 +120,8 @@ section{padding:96px 0}
 /* eco */
 .eco{background:var(--navy);color:#fff;padding:64px 0}
 .eco .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center}
-.eco svg{width:58px;height:58px}
+.eco-img{width:190px;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.hint{font-size:13px;color:var(--mut);font-weight:600}
 .eco h2{font-size:28px;margin-bottom:6px}
 .eco p{color:#c4d3e6;max-width:620px}
 .eco .btn-line{color:#fff}
@@ -161,6 +162,7 @@ footer a:hover{color:#fff}
  .head{flex-direction:column;align-items:start;gap:14px;margin-bottom:34px}
  .serv{grid-template-columns:1fr}
  .eco .wrap{grid-template-columns:1fr;gap:20px}
+ .eco-img{width:100%;aspect-ratio:16/9}
  .com figure{order:-1}
  .com figure img{aspect-ratio:4/3}
 }
@@ -215,7 +217,7 @@ footer a:hover{color:#fff}
 </header>
 
 <section class="hero" id="inicio">
- <img src="img/terraza-despues.jpg" alt="Terraza de comunidad recién limpiada en Ciudad Real">
+ <img src="img/garaje-hd.jpg" alt="Garaje de comunidad limpio y con las líneas de parking pintadas">
  <div class="in">
   <img class="mark" src="img/logo.svg" alt="Limpieza y Mantenimiento Vega · Ciudad Real">
   <h1>No trabajamos por horas. <em>Trabajamos por objetivos.</em></h1>
@@ -263,21 +265,25 @@ footer a:hover{color:#fff}
    <p>Trabajos reales en comunidades de Ciudad Real y alrededores. Sin filtros.</p>
   </div>
   <div class="tabs" role="tablist">
-   <button class="on" data-k="escalera" data-t="Escaleras exteriores" data-d="Hidrolimpiadora a presión: fuera el verdín y la suciedad incrustada de años.">Escaleras</button>
-   <button data-k="patio" data-t="Patio de comunidad" data-d="Del gris al color original de la baldosa en una sola jornada.">Patio</button>
-   <button data-k="pollete" data-t="Pollete de granito" data-d="Moho y líquenes fuera. El granito vuelve a verse como el primer día.">Pollete</button>
+   <button class="on" data-k="azotea" data-t="Azotea" data-d="Suciedad y verdín de años fuera. El suelo recupera su color.">Azotea</button>
+   <button data-k="pilar" data-t="Pilares del garaje" data-d="Lijado, reparación y pintura nueva. El garaje cambia por completo.">Pilares</button>
+   <button data-k="pollete2" data-t="Pollete de granito" data-d="Moho y líquenes fuera. El granito vuelve a verse como el primer día.">Pollete</button>
+   <button data-k="setos" data-t="Hiedra y setos" data-d="Poda y recogida de restos. Paso libre y zona verde cuidada.">Setos</button>
+   <button data-k="rampa" data-t="Rampa de garaje" data-d="Barrido, fregado y retirada de hojas y suciedad acumulada.">Rampa</button>
+   <button data-k="sumidero" data-t="Sumidero del patio" data-d="Limpieza a fondo de la rejilla para que el agua vuelva a correr.">Sumidero</button>
+   <button data-k="escalera" data-t="Escaleras exteriores" data-d="Hidrolimpiadora a presión: fuera el verdín y la suciedad incrustada.">Escaleras</button>
   </div>
   <div class="ad-grid">
    <div class="cmp" id="cmp">
-    <img id="aft" src="img/escalera-despues.jpg" alt="Después">
-    <img id="bef" class="top" src="img/escalera-antes.jpg" alt="Antes">
+    <img id="aft" src="img/azotea-despues.jpg" alt="Después">
+    <img id="bef" class="top" src="img/azotea-antes.jpg" alt="Antes">
     <span class="l l1">Antes</span><span class="l l2">Después</span>
     <div class="bar" id="bar"></div>
    </div>
    <div class="ad-txt">
-    <h3 id="adt">Escaleras exteriores</h3>
-    <p id="add">Hidrolimpiadora a presión: fuera el verdín y la suciedad incrustada de años.</p>
-    <div class="mini"><img src="img/terraza-antes.jpg" alt="Terraza antes de limpiar"><img src="img/terraza-despues.jpg" alt="Terraza después de limpiar"></div>
+    <h3 id="adt">Azotea</h3>
+    <p id="add">Suciedad y verdín de años fuera. El suelo recupera su color.</p>
+    <p class="hint">← Arrastra la barra para comparar →</p>
    </div>
   </div>
  </div>
@@ -300,15 +306,15 @@ footer a:hover{color:#fff}
    </ul>
   </div>
   <figure>
-   <img src="img/patio-despues.jpg" alt="Patio de comunidad limpio">
-   <figcaption>Patio de una comunidad en Ciudad Real, recién limpiado.</figcaption>
+   <img src="img/rampa-despues.jpg" alt="Rampa de garaje de comunidad limpia">
+   <figcaption>Rampa de garaje de una comunidad, recién limpiada.</figcaption>
   </figure>
  </div>
 </section>
 
 <div class="eco">
  <div class="wrap">
-  <svg viewBox="0 0 24 24" fill="none" stroke="#7cc4f2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg>
+  <img class="eco-img" src="img/amway.jpg" alt="Productos Amway Home que usamos en nuestras limpiezas">
   <div><h2>Limpio y seguro para niños y mascotas</h2><p>Trabajamos con productos Amway Home: biodegradables y sin lejía. Igual de eficaces, seguros para niños y mascotas y sin olores fuertes en el portal.</p></div>
   <a class="btn btn-line" href="#contacto">Pedir presupuesto</a>
  </div>
