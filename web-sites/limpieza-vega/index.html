@@ -145,9 +145,15 @@ textarea{min-height:96px;resize:vertical}
 form .btn{justify-content:center;border:0;cursor:pointer;font-family:Inter}
 form small{font-size:12px;color:var(--mut);text-align:center}
 
-footer{background:#081629;color:#8ea2bb;font-size:13.5px;padding:34px 0}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer a:hover{color:#fff}
+footer{background:#081629;color:#8ea2bb;font-size:14px;padding:56px 0 26px}
+footer a{color:#c9d6e6}footer a:hover{color:#fff}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr .8fr 1fr;gap:36px}
+.fb .brand{color:#fff;margin-bottom:14px}.fb .brand small{color:#8ea2bb}
+.fb p{max-width:320px;margin:0 0 18px;line-height:1.6}
+footer h4{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:6px 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.fbot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #1b2c45;margin-top:40px;padding-top:20px;font-size:12.5px}
+@media(max-width:820px){.fgrid{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
 
 .fwa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .fwa svg{width:30px;height:30px;fill:#fff}
@@ -355,9 +361,23 @@ footer a:hover{color:#fff}
 </section>
 
 <footer>
- <div class="wrap">
-  <span>© 2026 Limpieza y Mantenimiento Vega · Ciudad Real, Miguelturra y Poblete</span>
-  <span><a href="tel:+34676509883">676 50 98 83</a> · <a href="mailto:info@limpiezavega.es">info@limpiezavega.es</a> · <a href="https://instagram.com/limpiezavegacr" target="_blank" rel="noopener">@limpiezavegacr</a></span>
+ <div class="wrap fgrid">
+  <div class="fb">
+   <a href="#inicio" class="brand"><img src="img/logo.svg" alt="Limpieza y Mantenimiento Vega" loading="lazy"><div>Limpieza Vega<small>Limpieza y mantenimiento</small></div></a>
+   <p>Comunidades, garajes, oficinas y locales. Lo dejamos limpio y cuidado, sin que tengas que estar encima.</p>
+   <a class="btn btn-wa" href="https://wa.me/34676509883?text=Hola%2C%20quiero%20pedir%20presupuesto" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir presupuesto</a>
+  </div>
+  <div><h4>Servicios</h4><ul><li>Portales y comunidades</li><li>Garajes</li><li>Oficinas y locales</li><li>Hidrolimpieza</li><li>Piscinas y jardín</li><li>Conserjería</li></ul></div>
+  <div><h4>Zona</h4><ul><li>Ciudad Real</li><li>Miguelturra</li><li>Poblete</li></ul></div>
+  <div><h4>Contacto</h4><ul>
+   <li><a href="tel:+34676509883">676 50 98 83</a></li>
+   <li><a href="mailto:info@limpiezavega.es">info@limpiezavega.es</a></li>
+   <li><a href="https://instagram.com/limpiezavegacr" target="_blank" rel="noopener">@limpiezavegacr</a></li>
+  </ul></div>
+ </div>
+ <div class="wrap fbot">
+  <span>© 2026 Limpieza y Mantenimiento Vega</span>
+  <span><a href="legal.html#aviso">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#cookies">Cookies</a></span>
  </div>
 </footer>
 
