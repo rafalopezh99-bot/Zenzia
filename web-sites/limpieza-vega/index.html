@@ -90,7 +90,11 @@ section{padding:96px 0}
 
 /* antes despues */
 .ad{background:var(--ice)}
-.pg{display:grid;grid-template-columns:1fr 1fr;gap:34px 28px}
+.tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.tabs button{font:600 14px Inter;padding:10px 18px;border-radius:30px;border:1.5px solid var(--line);background:#fff;color:var(--mut);cursor:pointer}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.pg{max-width:860px}.pc{display:none}.pc.on{display:block;animation:fin .3s ease}
+@keyframes fin{from{opacity:0}to{opacity:1}}
 .pr{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-radius:6px;overflow:hidden}
 .pr figure{margin:0;position:relative;aspect-ratio:3/4;background:#dde5ee}
 .pr img{width:100%;height:100%;object-fit:cover;display:block}
@@ -98,7 +102,6 @@ section{padding:96px 0}
 .pc .l2{background:var(--sky)}
 .pc h3{font-size:20px;color:var(--navy);margin:14px 0 4px}
 .pc p{color:var(--mut);font-size:15px;margin:0}
-@media(max-width:760px){.pg{grid-template-columns:1fr}}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mini img{aspect-ratio:1;object-fit:cover;border-radius:4px}
 
@@ -268,13 +271,14 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
    <div><span class="tag">Resultados</span><h2>Antes y después</h2></div>
    <p>Trabajos reales en comunidades de Ciudad Real y alrededores. Sin filtros.</p>
   </div>
+  <div class="tabs" role="tablist"><button class="on" data-i="0">Patio</button><button data-i="1">Pilares</button><button data-i="2">Pollete</button><button data-i="3">Setos</button><button data-i="4">Sumidero</button><button data-i="5">Escaleras</button></div>
   <div class="pg">
-   <article class="pc"><div class="pr"><figure><img loading="lazy" decoding="async" src="img/azotea-antes.webp" alt="Patio, antes"><span class="l l1">Antes</span></figure><figure><img loading="lazy" decoding="async" src="img/azotea-despues.webp" alt="Patio, después"><span class="l l2">Después</span></figure></div><h3>Patio</h3><p>Suciedad y verdín de años fuera. El suelo recupera su color.</p></article>
-   <article class="pc"><div class="pr"><figure><img loading="lazy" decoding="async" src="img/pilar-antes.webp" alt="Pilares del garaje, antes"><span class="l l1">Antes</span></figure><figure><img loading="lazy" decoding="async" src="img/pilar-despues.webp" alt="Pilares del garaje, después"><span class="l l2">Después</span></figure></div><h3>Pilares del garaje</h3><p>Lijado, reparación y pintura nueva. El garaje cambia por completo.</p></article>
-   <article class="pc"><div class="pr"><figure><img loading="lazy" decoding="async" src="img/pollete2-antes.webp" alt="Pollete de granito, antes"><span class="l l1">Antes</span></figure><figure><img loading="lazy" decoding="async" src="img/pollete2-despues.webp" alt="Pollete de granito, después"><span class="l l2">Después</span></figure></div><h3>Pollete de granito</h3><p>Moho y líquenes fuera. El granito vuelve a verse como el primer día.</p></article>
-   <article class="pc"><div class="pr"><figure><img loading="lazy" decoding="async" src="img/setos-antes.webp" alt="Hiedra y setos, antes"><span class="l l1">Antes</span></figure><figure><img loading="lazy" decoding="async" src="img/setos-despues.webp" alt="Hiedra y setos, después"><span class="l l2">Después</span></figure></div><h3>Hiedra y setos</h3><p>Poda y recogida de restos. Paso libre y zona verde cuidada.</p></article>
-   <article class="pc"><div class="pr"><figure><img loading="lazy" decoding="async" src="img/sumidero-antes.webp" alt="Sumidero del patio, antes"><span class="l l1">Antes</span></figure><figure><img loading="lazy" decoding="async" src="img/sumidero-despues.webp" alt="Sumidero del patio, después"><span class="l l2">Después</span></figure></div><h3>Sumidero del patio</h3><p>Limpieza a fondo de la rejilla para que el agua vuelva a correr.</p></article>
-   <article class="pc"><div class="pr"><figure><img loading="lazy" decoding="async" src="img/escalera-antes.webp" alt="Escaleras exteriores, antes"><span class="l l1">Antes</span></figure><figure><img loading="lazy" decoding="async" src="img/escalera-despues.webp" alt="Escaleras exteriores, después"><span class="l l2">Después</span></figure></div><h3>Escaleras exteriores</h3><p>Hidrolimpiadora a presión: fuera el verdín y la suciedad incrustada.</p></article>
+   <article class="pc on"><div class="pr"><figure><img decoding="async" src="img/azotea-antes.webp" alt="Patio, antes"><span class="l l1">Antes</span></figure><figure><img decoding="async" src="img/azotea-despues.webp" alt="Patio, después"><span class="l l2">Después</span></figure></div><h3>Patio</h3><p>Suciedad y verdín de años fuera. El suelo recupera su color.</p></article>
+   <article class="pc"><div class="pr"><figure><img decoding="async" src="img/pilar-antes.webp" alt="Pilares del garaje, antes"><span class="l l1">Antes</span></figure><figure><img decoding="async" src="img/pilar-despues.webp" alt="Pilares del garaje, después"><span class="l l2">Después</span></figure></div><h3>Pilares del garaje</h3><p>Lijado, reparación y pintura nueva. El garaje cambia por completo.</p></article>
+   <article class="pc"><div class="pr"><figure><img decoding="async" src="img/pollete2-antes.webp" alt="Pollete de granito, antes"><span class="l l1">Antes</span></figure><figure><img decoding="async" src="img/pollete2-despues.webp" alt="Pollete de granito, después"><span class="l l2">Después</span></figure></div><h3>Pollete de granito</h3><p>Moho y líquenes fuera. El granito vuelve a verse como el primer día.</p></article>
+   <article class="pc"><div class="pr"><figure><img decoding="async" src="img/setos-antes.webp" alt="Hiedra y setos, antes"><span class="l l1">Antes</span></figure><figure><img decoding="async" src="img/setos-despues.webp" alt="Hiedra y setos, después"><span class="l l2">Después</span></figure></div><h3>Hiedra y setos</h3><p>Poda y recogida de restos. Paso libre y zona verde cuidada.</p></article>
+   <article class="pc"><div class="pr"><figure><img decoding="async" src="img/sumidero-antes.webp" alt="Sumidero del patio, antes"><span class="l l1">Antes</span></figure><figure><img decoding="async" src="img/sumidero-despues.webp" alt="Sumidero del patio, después"><span class="l l2">Después</span></figure></div><h3>Sumidero del patio</h3><p>Limpieza a fondo de la rejilla para que el agua vuelva a correr.</p></article>
+   <article class="pc"><div class="pr"><figure><img decoding="async" src="img/escalera-antes.webp" alt="Escaleras exteriores, antes"><span class="l l1">Antes</span></figure><figure><img decoding="async" src="img/escalera-despues.webp" alt="Escaleras exteriores, después"><span class="l l2">Después</span></figure></div><h3>Escaleras exteriores</h3><p>Hidrolimpiadora a presión: fuera el verdín y la suciedad incrustada.</p></article>
   </div>
  </div>
 </section>
@@ -370,6 +374,7 @@ const sc=()=>hd.classList.toggle('on',scrollY>40||hd.classList.contains('open'))
 addEventListener('scroll',sc,{passive:true});sc();
 bg.onclick=()=>{const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o);sc()};
 document.querySelectorAll('.drop a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');bg.setAttribute('aria-expanded',false);sc()}));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs .on,.pg .on').forEach(e=>e.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pc')[b.dataset.i].classList.add('on')});
 document.getElementById('f').onsubmit=e=>{e.preventDefault();const f=e.target;
  const t=`Hola, soy ${f.n.value} (${f.t.value}).\nNecesito: ${f.s.value}\n${f.m.value}`;
  window.open('https://wa.me/34676509883?text='+encodeURIComponent(t),'_blank');};
