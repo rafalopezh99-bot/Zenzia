@@ -117,6 +117,11 @@ section{padding:96px 0}
 .chk li{padding-left:30px;position:relative}
 .chk li:before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:var(--ice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%232f9be0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
 .com figure img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.com .lg{margin:0;position:relative;overflow:hidden;border-radius:10px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px;color:#fff;background:radial-gradient(circle at 80% 15%,rgba(47,155,224,.45),transparent 55%),radial-gradient(circle at 10% 90%,rgba(47,155,224,.3),transparent 50%),linear-gradient(160deg,#16467e,#0d2240 75%)}
+.com .lg img{width:min(62%,280px);aspect-ratio:1;object-fit:contain;border-radius:50%;background:#fff;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:flt 6s ease-in-out infinite}
+.com .lg b{font:800 clamp(20px,2.2vw,26px)/1.15 Archivo;margin-top:14px}
+.com .lg span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9fc6ea}
+@keyframes flt{50%{transform:translateY(-8px)}}
 .com figure figcaption{font-size:13px;color:var(--mut);margin-top:10px}
 
 /* eco */
@@ -171,7 +176,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
  .eco .wrap{grid-template-columns:1fr;gap:20px}
  .eco-img{width:100%;aspect-ratio:16/9}
  .com figure{order:-1}
- .com figure img{aspect-ratio:4/3}
+ .com .lg{aspect-ratio:auto;padding:44px 24px}.com .lg img{width:150px}
 }
 @media(max-width:520px){
  .brand{font-size:15px}
@@ -299,9 +304,10 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
     <li>Entrada y sacada de cubos</li>
    </ul>
   </div>
-  <figure>
-   <img loading="lazy" decoding="async" src="img/escalera-despues.webp" alt="Escaleras exteriores de una comunidad limpias">
-   <figcaption>Escaleras de una comunidad, recién limpiadas.</figcaption>
+  <figure class="lg">
+   <img src="img/logo.svg" alt="Logo de Limpieza y Mantenimiento Vega" loading="lazy">
+   <b>Limpieza y Mantenimiento Vega</b>
+   <span>Ciudad Real · Miguelturra · Poblete</span>
   </figure>
  </div>
 </section>
