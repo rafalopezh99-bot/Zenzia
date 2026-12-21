@@ -7,12 +7,12 @@
 :root{--navy:#163e6e;--sky:#2f9ce0;--ink:#13233a;--mut:#5d6b7e;--line:#dfe6ef;--ice:#f2f7fc}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font:400 13px/1.5 Inter,sans-serif;color:var(--ink);background:#e9eef4}
-.page{width:210mm;min-height:297mm;margin:20px auto;background:#fff;padding:11mm 15mm 10mm;position:relative}
+.page{width:210mm;min-height:297mm;margin:20px auto;background:#fff;padding:9mm 15mm 8mm;position:relative}
 .bar{position:fixed;top:0;left:0;right:0;background:var(--navy);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;font-size:13px;z-index:5;flex-wrap:wrap}
 .bar button{background:var(--sky);color:#fff;border:0;padding:8px 16px;border-radius:6px;font:600 13px Inter;cursor:pointer}
 body{padding-top:44px}
 header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--navy);padding-bottom:6mm}
-header img{height:15mm}
+header img{height:12mm}
 .meta{text-align:right;font-size:12px;color:var(--mut)}
 .meta b{display:block;font-size:20px;color:var(--navy);letter-spacing:.02em}
 .ed{border-bottom:1px dashed var(--sky);min-width:40mm;display:inline-block;outline:none;color:var(--ink)}
@@ -20,18 +20,18 @@ header img{height:15mm}
 .to span{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:1mm}
 h2{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:2mm 0 3.5mm}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
-.plan{border:1.5px solid var(--line);border-radius:3mm;padding:5mm 4.5mm;cursor:pointer;position:relative;display:flex;flex-direction:column}
+.plan{border:1.5px solid var(--line);border-radius:3mm;padding:4mm 4.5mm;cursor:pointer;position:relative;display:flex;flex-direction:column}
 .plan.sel{border-color:var(--sky);background:var(--ice)}
 .plan.sel:after{content:"Seleccionado";position:absolute;top:-3mm;right:4mm;background:var(--sky);color:#fff;font-size:9.5px;font-weight:600;padding:1px 8px;border-radius:10px}
 .plan .n{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
 .plan h3{font-size:15px;color:var(--navy);margin:1mm 0 2mm;line-height:1.25}
-.plan .p{font-size:26px;font-weight:700;color:var(--navy);margin-bottom:3mm}
+.plan .p{font-size:24px;font-weight:700;color:var(--navy);margin-bottom:2mm}
 .plan .p small{font-size:12px;font-weight:500;color:var(--mut)}
 .plan ul{list-style:none;font-size:11.5px}
-.plan li{padding:.8mm 0 .8mm 5mm;position:relative;border-top:1px solid var(--line)}
+.plan li{padding:.55mm 0 .55mm 5mm;position:relative;border-top:1px solid var(--line)}
 .plan li:before{content:"✓";position:absolute;left:0;color:var(--sky);font-weight:700}
 .plan li.no{color:#9aa6b5}.plan li.no:before{content:"–";color:#b8c2ce}
-.add{margin-top:4mm;border:1.5px solid var(--line);border-radius:3mm;padding:4mm 5mm;display:grid;grid-template-columns:auto 1fr auto;gap:4mm;align-items:center;cursor:pointer}
+.add{margin-top:4mm;border:1.5px solid var(--line);border-radius:3mm;padding:3.5mm 5mm;display:grid;grid-template-columns:auto 1fr auto;gap:4mm;align-items:center;cursor:pointer}
 .add.sel{border-color:var(--sky);background:var(--ice)}
 .chk{width:5mm;height:5mm;border:1.5px solid var(--sky);border-radius:1.2mm;display:grid;place-items:center;color:#fff;font-size:11px}
 .add.sel .chk{background:var(--sky)}
@@ -43,11 +43,11 @@ td{padding:2mm 0;border-bottom:1px solid var(--line)}
 td:last-child{text-align:right;white-space:nowrap}
 tr.extra td:first-child{color:var(--mut)}
 tr.tot td{border-bottom:0;border-top:2px solid var(--navy);font-size:17px;font-weight:700;color:var(--navy);padding-top:3.5mm}
-.cond{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:4mm;font-size:11px;color:var(--mut)}
+.cond{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:5mm;font-size:11px;color:var(--mut)}
 .cond b{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:1mm}
 .notes{margin-top:4mm;font-size:11.5px;color:var(--mut)}
 .notes .ed{display:block;min-height:8mm;border:1px dashed var(--line);padding:2mm 3mm;border-radius:2mm}
-footer{margin-top:6mm;display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:3mm}
+footer{margin-top:4mm;display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:3mm}
 @media print{
  body{background:#fff;padding:0}.bar{display:none}.page{margin:0;width:210mm;height:296mm;overflow:hidden}
  .ed{border-bottom-color:transparent}.notes .ed{border-color:transparent;padding:0}
@@ -57,7 +57,7 @@ footer{margin-top:6mm;display:flex;justify-content:space-between;font-size:10.5p
 tr.hide{opacity:.35}
 </style></head>
 <body>
-<div class="bar">Rellena los datos, elige el plan y los extras. Luego <button onclick="print()">Guardar como PDF</button></div>
+<div class="bar">Rellena los datos, marca el plan recomendado y los extras. Luego <button onclick="print()">Guardar como PDF</button></div>
 <div class="page">
  <header>
   <img src="logo.png" alt="Zenzia">
@@ -91,11 +91,6 @@ tr.hide{opacity:.35}
   <div class="p">+80 €</div>
  </div>
 
- <table>
-  <tr><td id="tPlan"></td><td id="pPlan"></td></tr>
-  <tr id="rG" class="extra"><td>Perfil de Google Business</td><td>80 €</td></tr>
-  <tr class="tot"><td>Total</td><td id="tot"></td></tr>
- </table>
 
  <div class="cond">
   <div><b>Plazo</b>5 a 7 días hábiles desde que recibimos logo, textos y fotos.</div>
@@ -109,10 +104,7 @@ tr.hide{opacity:.35}
 </div>
 <script>
 const plans=[...document.querySelectorAll('.plan')],g=document.getElementById('gbp');
-function upd(){const s=document.querySelector('.plan.sel');const gp=g.classList.contains('sel');
- document.getElementById('tPlan').textContent=s.dataset.n;document.getElementById('pPlan').textContent=s.dataset.p+' €';
- document.getElementById('rG').classList.toggle('hide',!gp);
- document.getElementById('tot').textContent=(+s.dataset.p+(gp?80:0))+' €';}
+function upd(){}
 plans.forEach(p=>p.onclick=()=>{plans.forEach(x=>x.classList.remove('sel'));p.classList.add('sel');upd()});
 g.onclick=()=>{g.classList.toggle('sel');upd()};
 const d=new Date();document.getElementById('fecha').textContent=d.toLocaleDateString('es-ES');
