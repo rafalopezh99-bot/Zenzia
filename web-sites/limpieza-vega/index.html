@@ -53,8 +53,10 @@ header:not(.on) .nav .btn-w{background:#fff;color:var(--navy)}
 
 /* hero */
 section.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;padding:120px 20px 80px}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:zo 2.4s cubic-bezier(.2,.7,.2,1) forwards}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,41,.72),rgba(8,22,41,.6) 50%,rgba(8,22,41,.9))}
+section.hero{background:radial-gradient(60% 55% at 15% 20%,#2f9be0 0%,transparent 70%),radial-gradient(55% 50% at 90% 85%,#3fc1e8 0%,transparent 70%),radial-gradient(45% 40% at 85% 10%,#5b8def 0%,transparent 70%),linear-gradient(160deg,#16467e,#0d2240 70%)}
+.hero:before{content:"";position:absolute;inset:-20%;background:radial-gradient(30% 30% at 30% 70%,rgba(124,196,242,.35),transparent 70%),radial-gradient(25% 25% at 75% 35%,rgba(255,255,255,.12),transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%) scale(1.05)}}
+
 @keyframes zo{to{transform:scale(1)}}
 @keyframes up{from{opacity:0;transform:translateY(22px)}}
 .hero .in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
@@ -174,6 +176,7 @@ footer a:hover{color:#fff}
 .zonas{display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:9px 16px;border-radius:30px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-size:14.5px;font-weight:600;letter-spacing:.02em;animation:up 1.4s cubic-bezier(.2,.7,.2,1) both .85s}
 .zonas svg{width:16px;height:16px;fill:#7cc4f2}
 .dat a,.dat b{font-size:17px}
+@media(max-width:420px){.brand small{font-size:9px;letter-spacing:.08em}}
 </style>
 </head>
 <body>
@@ -195,7 +198,7 @@ footer a:hover{color:#fff}
 
 <header id="hd">
  <div class="wrap nav">
-  <a href="#inicio" class="brand"><img src="img/logo.svg" alt="Limpieza y Mantenimiento Vega"><div>Limpieza Vega<small>Ciudad Real</small></div></a>
+  <a href="#inicio" class="brand"><img src="img/logo.svg" alt="Limpieza y Mantenimiento Vega"><div>Limpieza Vega<small>Ciudad Real · Miguelturra · Poblete</small></div></a>
   <nav class="desk">
    <a class="l" href="#servicios">Servicios</a><a class="l" href="#resultados">Resultados</a><a class="l" href="#comunidades">Comunidades</a><a class="l" href="#contacto">Contacto</a>
    <a class="btn btn-w" href="#contacto">Pedir presupuesto</a>
@@ -217,7 +220,6 @@ footer a:hover{color:#fff}
 </header>
 
 <section class="hero" id="inicio">
- <img src="img/garaje-hd.jpg" alt="Garaje de comunidad limpio y con las líneas de parking pintadas">
  <div class="in">
   <img class="mark" src="img/logo.svg" alt="Limpieza y Mantenimiento Vega · Ciudad Real">
   <h1>No trabajamos por horas. <em>Trabajamos por objetivos.</em></h1>
