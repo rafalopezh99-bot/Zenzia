@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noticias · Oposiciones GARO</title>
+<meta name="description" content="Novedades, avisos y noticias de Oposiciones GARO y de la oposición de Pedagogía Terapéutica en Andalucía.">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="pub" id="hd">
+ <div class="wrap nav">
+  <a href="index.html" class="brand"><img src="logo.svg" alt="Oposiciones GARO"><div>Oposiciones GARO<small>PEDAGOGÍA TERAPÉUTICA</small></div></a>
+  <nav class="links">
+   <a href="index.html#curso">El curso</a><a href="index.html#modalidad">Modalidad</a><a href="noticias.html" class="cur">Noticias</a><a href="index.html#faq">Dudas</a>
+   <a class="btn b-ghost" href="https://classroom.google.com" target="_blank" rel="noopener">Aula virtual</a>
+   <a class="btn b-gold" href="index.html#reserva">Reserva tu plaza</a>
+  </nav>
+  <button class="burger" id="bg" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button>
+ </div>
+</header>
+
+<section class="phead">
+ <div class="wrap">
+  <span class="tag">Noticias</span>
+  <h1>Novedades de la academia <span class="hand">y de tu oposición</span></h1>
+  <p>Avisos del curso, fechas importantes y todo lo que publique la convocatoria.</p>
+ </div>
+</section>
+
+<section style="padding:0 0 90px">
+ <div class="wrap"><div class="grid-n" id="lista"></div></div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div><a href="index.html" class="brand"><img src="logo.svg" alt=""><div>Oposiciones GARO<small>PT ANDALUCÍA</small></div></a><p style="max-width:320px">Preparación de oposiciones de Pedagogía Terapéutica en Andalucía, online y semipresencial.</p></div>
+   <div><h4>Academia</h4><ul><li><a href="index.html#curso">El curso</a></li><li><a href="index.html#metodo">Método</a></li><li><a href="index.html#modalidad">Modalidad</a></li><li><a href="noticias.html">Noticias</a></li></ul></div>
+   <div><h4>Alumnas</h4><ul><li><a href="https://classroom.google.com" target="_blank" rel="noopener">Aula virtual</a></li><li><a href="index.html#faq">Dudas frecuentes</a></li><li><a href="index.html#reserva">Reserva tu plaza</a></li></ul></div>
+  </div>
+  <div class="fb"><span>© 2026 Oposiciones GARO</span><span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span></div>
+ </div>
+</footer>
+
+<script src="js/noticias.js"></script>
+<script src="js/site.js"></script>
+<script>listado(document.getElementById('lista'))</script>
+</body>
+</html>

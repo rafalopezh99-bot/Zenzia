@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oposiciones GARO · Intensivo PT Andalucía 2027</title>
+<meta name="description" content="Preparación de oposiciones de Pedagogía Terapéutica en Andalucía. Intensivo enero–junio 2027, online y semipresencial.">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--pet:#0e4a5c;--pet2:#0b3a48;--gold:#f0b429;--teal:#2bb3a8;--cream:#faf6ef;--paper:#fffdf8;--ink:#17262c;--mut:#5f6e73;--line:#e6e0d4;--rose:#e9c9c9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;font-size:16px}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.hand{font-family:Caveat,cursive;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:10px;font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.b-gold{background:var(--gold);color:var(--pet2);box-shadow:0 6px 0 #c98f10}
+.b-gold:hover{box-shadow:0 8px 0 #c98f10}
+.b-ghost{border:2px solid currentColor;color:var(--pet)}
+.view{display:none}.view.on{display:block}
+
+/* ===== WEB PÚBLICA ===== */
+header.pub{position:sticky;top:0;z-index:20;background:rgba(250,246,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--pet);font-size:17px;line-height:1.1}
+.brand img{width:46px;height:46px}
+.brand small{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--mut)}
+.links{display:flex;align-items:center;gap:28px;font-size:14.5px;font-weight:600;color:var(--mut)}
+.links a:hover{color:var(--pet)}
+.links .acc{background:var(--pet);color:#fff;padding:10px 18px;border-radius:9px}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;position:relative}
+.burger i{position:absolute;left:13px;right:13px;height:2px;background:var(--pet);transition:transform .35s}
+.burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:27px}
+.open .burger i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.open .burger i:nth-child(2){transform:translateY(-5px) rotate(-45deg)}
+
+.hero{padding:70px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:30px;padding:7px 14px;font-size:12.5px;font-weight:700;color:var(--pet);letter-spacing:.04em}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(43,179,168,.2)}
+.hero h1{font-size:clamp(42px,6vw,74px);line-height:1;letter-spacing:-.03em;color:var(--pet);margin:20px 0 6px;font-weight:800}
+.hero h1 .hand{display:block;color:var(--teal);font-size:.82em;letter-spacing:0;margin-top:6px;transform:rotate(-2deg);transform-origin:left}
+.hero p{font-size:18px;color:var(--mut);max-width:470px;margin:18px 0 30px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.note{background:var(--paper);border-radius:6px;padding:30px 28px 26px;box-shadow:0 22px 50px rgba(14,74,92,.14);position:relative;transform:rotate(1.5deg)}
+.note:before{content:"";position:absolute;top:-14px;left:50%;width:70px;height:26px;background:rgba(240,180,41,.55);transform:translateX(-50%) rotate(-3deg)}
+.note h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.note ul{list-style:none}
+.note li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.note li:last-child{border:0}
+.note li b{color:var(--pet)}
+.tick{flex:none;width:22px;height:22px;border:2px solid var(--pet);border-radius:4px;display:grid;place-items:center;color:var(--pet);font-weight:800;font-size:14px;margin-top:1px}
+.sticky{position:absolute;right:-22px;bottom:-58px;background:#fde9a8;padding:14px 18px;transform:rotate(-5deg);box-shadow:0 10px 24px rgba(0,0,0,.12);font-size:26px;line-height:1;color:var(--pet2);text-align:center}
+
+section.s{padding:90px 0}
+.tag{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.s h2{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.02em;color:var(--pet);margin:10px 0 14px;font-weight:800}
+.s .lead{color:var(--mut);max-width:560px}
+
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:46px;position:relative}
+.road:before{content:"";position:absolute;left:0;right:0;top:22px;border-top:3px dashed var(--teal)}
+.st{position:relative;padding-right:20px}
+.st span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--pet);color:#fff;font-weight:800;position:relative;margin-bottom:16px}
+.st:last-child span{background:var(--gold);color:var(--pet2)}
+.st h3{font-size:18px;color:var(--pet)}
+.st p{font-size:14.5px;color:var(--mut)}
+
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.mod{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px}
+.mod .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(43,179,168,.14);margin-bottom:16px}
+.mod .ic svg{width:26px;height:26px;stroke:var(--pet);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mod h3{font-size:21px;color:var(--pet);margin-bottom:6px}
+.mod p{color:var(--mut);font-size:15px}
+
+.plat{background:var(--pet);color:#fff;border-radius:0}
+.plat .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.plat h2{color:#fff}.plat .lead{color:#bcd6dc}
+.plat ul{list-style:none;margin:22px 0 30px;display:grid;gap:10px}
+.plat li{display:flex;gap:10px;color:#dbe9ec}
+.plat li:before{content:"✓";color:var(--gold);font-weight:800}
+.shot{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);color:var(--ink)}
+.shot .top{background:#eef2f2;padding:10px 14px;display:flex;gap:6px}
+.shot .top i{width:10px;height:10px;border-radius:50%;background:#d3dbdc}
+.shot .in{display:grid;grid-template-columns:130px 1fr;min-height:250px}
+.shot aside{background:var(--pet2);padding:14px 10px;display:grid;gap:6px;align-content:start}
+.shot aside b{height:9px;border-radius:5px;background:rgba(255,255,255,.18)}
+.shot aside b.on{background:var(--gold)}
+.shot main{padding:18px}
+.shot .c{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;font-size:12.5px}
+.shot .c b{color:var(--pet)}
+.bar2{height:7px;background:#e8eeee;border-radius:4px;margin-top:8px;overflow:hidden}.bar2 i{display:block;height:100%;width:62%;background:var(--teal)}
+
+.form{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+form.res{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--pet)}
+input,select,textarea{font:15px 'Plus Jakarta Sans',sans-serif;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--cream);width:100%;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--teal)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ok{display:none;background:rgba(43,179,168,.12);color:var(--pet);padding:12px 14px;border-radius:10px;font-weight:600;font-size:14px}
+footer{background:var(--pet2);color:#9fbcc3;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .brand{color:#fff}footer .brand small{color:#9fbcc3}
+
+/* ===== LOGIN ===== */
+.login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.login .l{background:var(--pet);color:#fff;padding:50px;display:flex;flex-direction:column;justify-content:space-between}
+.login .l h2{font-size:40px;line-height:1.1;font-weight:800;max-width:380px}
+.login .l h2 .hand{color:var(--gold);font-size:1.1em}
+.login .r{display:grid;place-items:center;padding:30px}
+.login form{width:100%;max-width:380px;display:grid;gap:16px}
+.login form h3{font-size:26px;color:var(--pet)}
+.login form p{color:var(--mut);font-size:14px;margin-top:-8px}
+.demo-hint{font-size:12.5px;color:var(--mut);background:#fff;border:1px dashed var(--teal);padding:10px 12px;border-radius:10px}
+.back{font-size:14px;color:var(--mut);font-weight:600}
+
+/* ===== AULA ===== */
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:var(--pet2);color:#cfe1e5;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.side .brand{color:#fff;margin:0 8px 22px}.side .brand small{color:#9fbcc3}
+.side button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:inherit;font:600 14.5px 'Plus Jakarta Sans';padding:11px 12px;border-radius:10px;cursor:pointer;text-align:left}
+.side button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.side button:hover{background:rgba(255,255,255,.07)}
+.side button.on{background:var(--gold);color:var(--pet2)}
+.side .sep{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7fa1a9;margin:16px 12px 6px}
+.side .out{margin-top:auto;opacity:.75}
+.main{padding:30px 34px 60px;max-width:1100px}
+.topb{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.topb h1{font-size:26px;color:var(--pet);letter-spacing:-.01em}
+.topb p{color:var(--mut);font-size:14.5px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.av{width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800}
+.role{font:600 12.5px 'Plus Jakarta Sans';border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:7px 12px;cursor:pointer;color:var(--pet)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:15px;color:var(--pet);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.card h3 small{font-size:12px;color:var(--mut);font-weight:600}
+.span2{grid-column:span 2}.span3{grid-column:1/-1}
+.live{background:var(--pet);color:#fff;border:0}
+.live h3{color:var(--gold)}
+.live .big{font-size:22px;font-weight:800;margin:4px 0 2px}
+.live p{color:#bcd6dc;font-size:14px;margin-bottom:16px}
+.kpi{font-size:34px;font-weight:800;color:var(--pet);line-height:1}
+.kpi+p{color:var(--mut);font-size:13.5px;margin-top:6px}
+.prog{height:9px;background:#edf0ee;border-radius:6px;overflow:hidden;margin-top:12px}.prog i{display:block;height:100%;background:var(--teal);border-radius:6px}
+.list{list-style:none}
+.list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
+.list li:first-child{border-top:0}
+.fi{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:11px;font-weight:800}
+.fi.pdf{background:#fde8e4;color:#c44b33}.fi.vid{background:#e2f4f2;color:#16857c}.fi.doc{background:#e6eef9;color:#2f5fa8}.fi.cal{background:#fdf0cf;color:#9a6c00}
+.list .t{flex:1;min-width:0}
+.list .t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .t small{color:var(--mut);font-size:12.5px}
+.chip{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:20px;background:#eef3f3;color:var(--pet);white-space:nowrap}
+.chip.new{background:var(--gold);color:var(--pet2)}
+.lnk{font-size:13px;font-weight:700;color:var(--teal);background:none;border:0;cursor:pointer;font-family:inherit}
+.blocks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.blk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:border-color .2s}
+.blk:hover,.blk.on{border-color:var(--teal)}
+.blk b{display:block;color:var(--pet);font-size:15px}.blk small{color:var(--mut);font-size:12.5px}
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vid{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.th{aspect-ratio:16/9;background:linear-gradient(135deg,var(--pet),var(--pet2));display:grid;place-items:center;position:relative}
+.th:before{content:"";width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92)}
+.th:after{content:"";position:absolute;border-left:16px solid var(--pet);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.th span{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:11.5px;padding:2px 7px;border-radius:5px}
+.vid div.i{padding:14px}.vid b{display:block;color:var(--pet);font-size:14.5px}.vid small{color:var(--mut);font-size:12.5px}
+.quiz{max-width:720px}
+.qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.timer{font-size:22px;font-weight:800;color:var(--pet);background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-variant-numeric:tabular-nums}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:14px}
+.q p{font-weight:700;color:var(--pet);margin-bottom:14px}
+.q label{display:flex;gap:10px;align-items:center;font-weight:500;color:var(--ink);font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer}
+.q label.right{border-color:var(--teal);background:rgba(43,179,168,.1)}
+.q label.wrong{border-color:#d9785f;background:#fdeee9}
+.q input{width:auto}
+.res{display:none;background:var(--pet);color:#fff;border-radius:16px;padding:22px;margin-top:6px}
+.res b{font-size:30px;color:var(--gold)}
+.goal{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.goal:first-of-type{border:0}
+.goal input{width:20px;height:20px;accent-color:var(--teal);margin-top:2px}
+.goal small{display:block;color:var(--mut);font-size:12.5px}
+.memo{background:#fde9a8;padding:18px 20px;border-radius:4px;transform:rotate(-1deg);font-size:24px;line-height:1.2;color:var(--pet2)}
+.memo small{display:block;font-family:'Plus Jakarta Sans';font-size:12px;margin-top:8px;color:#7d6514}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:0 0 10px}
+td{padding:12px 0;border-top:1px solid var(--line)}
+.up{border:2px dashed var(--teal);border-radius:14px;padding:26px;text-align:center;color:var(--mut);background:rgba(43,179,168,.05)}
+.up b{color:var(--pet);display:block;font-size:16px;margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--pet2);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;transition:transform .35s,opacity .35s;z-index:50;opacity:0}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.mtabs{display:none}
+
+@media(max-width:960px){
+ .links{display:none;position:absolute;top:72px;left:-22px;right:-22px;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);padding:6px 22px 20px;border-bottom:1px solid var(--line);box-shadow:0 20px 30px rgba(14,74,92,.12)}
+ .open .links{display:flex}
+ .links a{padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--pet)}
+ .links .acc{margin-top:14px;text-align:center;border:0}
+ .burger{display:block}
+ .hero .wrap,.plat .wrap,.form,.mods{grid-template-columns:1fr}
+ .hero{padding:44px 0 80px}
+ .road{grid-template-columns:1fr 1fr;gap:30px 0}.road:before{display:none}
+ .login{grid-template-columns:1fr}.login .l{padding:30px 22px;gap:20px}.login .l h2{font-size:30px}
+ .app{grid-template-columns:1fr}
+ .side{display:none}
+ .mtabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:var(--pet2);position:sticky;top:0;z-index:10;scrollbar-width:none}
+ .mtabs button{flex:none;background:rgba(255,255,255,.08);color:#dbe9ec;border:0;border-radius:20px;padding:9px 14px;font:600 13.5px 'Plus Jakarta Sans';cursor:pointer}
+ .mtabs button.on{background:var(--gold);color:var(--pet2)}
+ .main{padding:22px 16px 60px}
+ .grid,.vids{grid-template-columns:1fr}.span2{grid-column:auto}
+ .blocks{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){.two{grid-template-columns:1fr}.sticky{right:6px}.note{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M19 19v2H6"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 12l2 2 4-4"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h11"/></symbol>
+ <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+ <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20l4-4 4 4M7 9h6M7 12h9"/></symbol>
+</svg>
+
+<!-- ============ WEB PÚBLICA ============ -->
+<div class="view on" id="v-web">
+<header class="pub" id="hd">
+ <div class="wrap nav">
+  <a href="#" class="brand"><img src="logo.svg" alt="Oposiciones GARO"><div>Oposiciones GARO<small>PEDAGOGÍA TERAPÉUTICA</small></div></a>
+  <nav class="links">
+   <a href="#curso">El curso</a><a href="#modalidad">Modalidad</a><a href="#plataforma">Plataforma</a><a href="#reserva">Reserva</a>
+   <a href="#login" class="acc">Acceso alumnos</a>
+  </nav>
+  <button class="burger" id="bg" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="pill"><i></i>Plazas abiertas · Enero – Junio 2027</span>
+   <h1>Intensivo PT Andalucía <span class="hand">hasta el día de la prueba</span></h1>
+   <p>Preparación de oposiciones de Pedagogía Terapéutica con un acompañamiento real, riguroso y cercano.</p>
+   <div class="ctas"><a class="btn b-gold" href="#reserva">Reserva tu plaza</a><a class="btn b-ghost" href="#curso">Ver el curso</a></div>
+  </div>
+  <div class="note">
+   <h3>Qué incluye</h3>
+   <ul>
+    <li><span class="tick">✓</span><span><b>Clases online</b> entre semana</span></li>
+    <li><span class="tick">✓</span><span><b>Grabación</b> de todas las clases</span></li>
+    <li><span class="tick">✓</span><span><b>Materiales</b> en la plataforma</span></li>
+    <li><span class="tick">✓</span><span><b>Simulacros</b> online y presenciales</span></li>
+    <li><span class="tick">✓</span><span><b>Plan de apoyo individualizado</b> (PAP)</span></li>
+    <li><span class="tick">✓</span><span><b>Programación</b>, unidades didácticas y defensas</span></li>
+   </ul>
+   <div class="sticky hand">¡Reserva<br>tu plaza!</div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="curso" style="background:#fff">
+ <div class="wrap">
+  <span class="tag">El curso</span>
+  <h2>Seis meses con un plan claro</h2>
+  <p class="lead">Sabrás en cada momento qué toca estudiar y cómo vas.</p>
+  <div class="road">
+   <div class="st"><span>1</span><h3>Enero</h3><p>Arranque, calendario y diagnóstico inicial.</p></div>
+   <div class="st"><span>2</span><h3>Temario</h3><p>Clases semanales y materiales de cada tema.</p></div>
+   <div class="st"><span>3</span><h3>Práctica</h3><p>Supuestos prácticos, programación y unidades didácticas.</p></div>
+   <div class="st"><span>★</span><h3>Junio</h3><p>Simulacros a tiempo real y defensas.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="modalidad">
+ <div class="wrap">
+  <span class="tag">Modalidad flexible</span>
+  <h2>Como mejor te encaje</h2>
+  <div class="mods">
+   <div class="mod"><div class="ic"><svg><use href="#i-laptop"/></svg></div><h3>Online</h3><p>Clases en directo entre semana y grabadas en la plataforma para verlas cuando quieras.</p></div>
+   <div class="mod"><div class="ic"><svg><use href="#i-board"/></svg></div><h3>Semipresencial</h3><p>Un día a la semana: por la tarde o los sábados por la mañana.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s plat" id="plataforma">
+ <div class="wrap">
+  <div>
+   <span class="tag" style="color:var(--gold)">Plataforma GARO</span>
+   <h2>Todo tu curso en un solo sitio</h2>
+   <p class="lead">Con tu usuario accedes desde el móvil o el ordenador.</p>
+   <ul><li>Temario y materiales por bloques</li><li>Grabaciones de cada clase</li><li>Simulacros con nota al momento</li><li>Tu plan de apoyo y seguimiento</li><li>Calendario y avisos de clase</li></ul>
+   <a class="btn b-gold" href="#login">Entrar al aula</a>
+  </div>
+  <div class="shot" aria-hidden="true">
+   <div class="top"><i></i><i></i><i></i></div>
+   <div class="in">
+    <aside><b class="on"></b><b></b><b></b><b></b><b></b><b></b></aside>
+    <main>
+     <div class="c"><b>Próxima clase · Jueves 18:00</b><br>Tema 4 · Trastorno del espectro autista</div>
+     <div class="c"><b>Tu progreso</b><div class="bar2"><i></i></div></div>
+     <div class="c"><b>Nuevo material</b><br>Supuesto práctico 3 · PDF</div>
+    </main>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="reserva">
+ <div class="wrap form">
+  <div>
+   <span class="tag">Reserva</span>
+   <h2>Reserva tu plaza</h2>
+   <p class="lead">Déjanos tus datos y te contamos precio, horarios y cómo empezar.</p>
+  </div>
+  <form class="res" id="fres">
+   <div class="two"><label>Nombre<input required></label><label>Teléfono<input type="tel" required></label></div>
+   <label>Email<input type="email" required></label>
+   <label>Modalidad<select><option>Online</option><option>Semipresencial · tarde</option><option>Semipresencial · sábado</option></select></label>
+   <button class="btn b-gold" type="submit">Quiero mi plaza</button>
+   <div class="ok" id="okres">¡Recibido! Te escribimos en breve.</div>
+  </form>
+ </div>
+</section>
+
+<footer><div class="wrap"><a href="#" class="brand"><img src="logo.svg" alt=""><div>Oposiciones GARO<small>PT ANDALUCÍA</small></div></a><span>© 2026 Oposiciones GARO · <a href="#login" style="color:#fff">Acceso alumnos</a></span></div></footer>
+</div>
+
+<!-- ============ LOGIN ============ -->
+<div class="view" id="v-login">
+ <div class="login">
+  <div class="l">
+   <a href="#" class="brand" style="color:#fff"><img src="logo.svg" alt=""><div>Oposiciones GARO<small style="color:#9fbcc3">PLATAFORMA</small></div></a>
+   <h2>Tu plaza empieza <span class="hand">aquí.</span></h2>
+   <a href="#" class="back" style="color:#bcd6dc">← Volver a la web</a>
+  </div>
+  <div class="r">
+   <form id="flog">
+    <h3>Acceso alumnos</h3>
+    <p>Entra con el usuario que te ha dado la academia.</p>
+    <label>Email<input type="email" value="laura@ejemplo.com" required></label>
+    <label>Contraseña<input type="password" value="demo1234" required></label>
+    <button class="btn b-gold" type="submit">Entrar</button>
+    <div class="demo-hint">Demo: pulsa "Entrar" para ver el aula como alumna. Dentro puedes cambiar a la vista del profesor.</div>
+   </form>
+  </div>
+ </div>
+</div>
+
+<!-- ============ AULA ============ -->
+<div class="view" id="v-aula">
+ <div class="app">
+  <aside class="side" id="side">
+   <a href="#" class="brand"><img src="logo.svg" alt=""><div>GARO<small>PT ANDALUCÍA 2027</small></div></a>
+   <div id="navA">
+    <button data-p="inicio" class="on"><svg><use href="#i-home"/></svg>Inicio</button>
+    <button data-p="materiales"><svg><use href="#i-book"/></svg>Materiales</button>
+    <button data-p="grabaciones"><svg><use href="#i-play"/></svg>Grabaciones</button>
+    <button data-p="simulacros"><svg><use href="#i-target"/></svg>Simulacros</button>
+    <button data-p="plan"><svg><use href="#i-check"/></svg>Mi plan (PAP)</button>
+    <button data-p="calendario"><svg><use href="#i-cal"/></svg>Calendario</button>
+   </div>
+   <div id="navP" style="display:none">
+    <button data-p="alumnos" class="on"><svg><use href="#i-users"/></svg>Alumnos</button>
+    <button data-p="subir"><svg><use href="#i-up"/></svg>Subir material</button>
+    <button data-p="calendario"><svg><use href="#i-cal"/></svg>Calendario</button>
+   </div>
+   <button class="out" onclick="location.hash=''"><svg><use href="#i-out"/></svg>Salir</button>
+  </aside>
+  <div>
+   <div class="mtabs" id="mtabs"></div>
+   <div class="main">
+    <div class="topb">
+     <div><h1 id="ttl">Hola, Laura 👋</h1><p id="sub">Intensivo PT Andalucía · Semana 3 de 24</p></div>
+     <div class="who"><button class="role" id="role">Ver como profesor</button><span class="av" id="av">L</span></div>
+    </div>
+
+    <!-- inicio -->
+    <div class="pane" id="p-inicio">
+     <div class="grid">
+      <div class="card live span2"><h3>Próxima clase en directo</h3><div class="big">Jueves 8 de enero · 18:00</div><p>Tema 4 · Trastorno del espectro autista</p><button class="btn b-gold" onclick="toast('Se abriría Google Meet / Zoom')">Unirme a la clase</button></div>
+      <div class="card"><h3>Tu progreso</h3><div class="kpi">38%</div><p>9 de 24 temas trabajados</p><div class="prog"><i style="width:38%"></i></div></div>
+      <div class="card span2"><h3>Últimos materiales <button class="lnk" data-go="materiales">Ver todo →</button></h3>
+       <ul class="list">
+        <li><span class="fi pdf">PDF</span><span class="t"><b>Tema 4 · Trastorno del espectro autista</b><small>Temario · subido hoy</small></span><span class="chip new">Nuevo</span></li>
+        <li><span class="fi doc">DOC</span><span class="t"><b>Supuesto práctico 3 · Alumno con TDAH en 2º de Primaria</b><small>Supuestos · hace 2 días</small></span><span class="chip">Supuestos</span></li>
+        <li><span class="fi vid">VÍD</span><span class="t"><b>Clase grabada · Tema 3</b><small>Grabaciones · 1 h 32 min</small></span><span class="chip">Grabación</span></li>
+       </ul></div>
+      <div class="card"><h3>Avisos</h3>
+       <ul class="list">
+        <li><span class="fi cal">!</span><span class="t"><b>Simulacro sábado 17</b><small>Presencial · 10:00</small></span></li>
+        <li><span class="fi cal">!</span><span class="t"><b>Entrega programación</b><small>Hasta el 20 de enero</small></span></li>
+       </ul></div>
+      <div class="card span3"><h3>Simulacros <small>Último resultado</small></h3>
+       <div style="display:flex;gap:30px;flex-wrap:wrap;align-items:center"><div><div class="kpi">7,6</div><p>Simulacro 2 · test teórico</p></div><div style="flex:1;min-width:200px"><div class="prog"><i style="width:76%"></i></div><p style="color:var(--mut);font-size:13.5px;margin-top:8px">Media del grupo: 6,9</p></div><button class="btn b-ghost" data-go="simulacros">Hacer un simulacro</button></div></div>
+     </div>
+    </div>
+
+    <!-- materiales -->
+    <div class="pane" id="p-materiales" hidden>
+     <div class="blocks" id="blocks">
+      <div class="blk on" data-b="t"><b>Temario</b><small>24 temas</small></div>
+      <div class="blk" data-b="s"><b>Supuestos prácticos</b><small>12 supuestos</small></div>
+      <div class="blk" data-b="p"><b>Programación y UD</b><small>Plantillas y ejemplos</small></div>
+      <div class="blk" data-b="d"><b>Defensas</b><small>Guiones y consejos</small></div>
+     </div>
+     <div class="card"><ul class="list" id="mlist"></ul></div>
+    </div>
+
+    <!-- grabaciones -->
+    <div class="pane" id="p-grabaciones" hidden>
+     <div class="vids">
+      <div class="vid" onclick="toast('Se reproduciría el vídeo de la clase')"><div class="th"><span>1:32:10</span></div><div class="i"><b>Tema 3 · Discapacidad intelectual</b><small>Clase del 1 de enero</small></div></div>
+      <div class="vid" onclick="toast('Se reproduciría el vídeo de la clase')"><div class="th"><span>1:24:45</span></div><div class="i"><b>Tema 2 · Necesidades específicas de apoyo educativo</b><small>Clase del 29 de diciembre</small></div></div>
+      <div class="vid" onclick="toast('Se reproduciría el vídeo de la clase')"><div class="th"><span>1:18:02</span></div><div class="i"><b>Presentación del curso y calendario</b><small>Clase del 22 de diciembre</small></div></div>
+      <div class="vid" onclick="toast('Se reproduciría el vídeo de la clase')"><div class="th"><span>58:30</span></div><div class="i"><b>Cómo plantear un supuesto práctico</b><small>Taller práctico</small></div></div>
+      <div class="vid" onclick="toast('Se reproduciría el vídeo de la clase')"><div class="th"><span>47:12</span></div><div class="i"><b>La programación didáctica paso a paso</b><small>Taller práctico</small></div></div>
+      <div class="vid" onclick="toast('Se reproduciría el vídeo de la clase')"><div class="th"><span>35:40</span></div><div class="i"><b>Defensa oral: errores frecuentes</b><small>Taller práctico</small></div></div>
+     </div>
+    </div>
+
+    <!-- simulacros -->
+    <div class="pane" id="p-simulacros" hidden>
+     <div class="quiz">
+      <div class="qtop"><div><b style="color:var(--pet);font-size:18px">Simulacro rápido · 3 preguntas</b><br><small style="color:var(--mut)">Nota automática al terminar</small></div><div class="timer" id="timer">05:00</div></div>
+      <form id="fq">
+       <div class="q"><p>1. ¿Qué significan las siglas NEAE?</p>
+        <label><input type="radio" name="a" value="0"> Necesidades Educativas de Atención Especial</label>
+        <label><input type="radio" name="a" value="1"> Necesidades Específicas de Apoyo Educativo</label>
+        <label><input type="radio" name="a" value="0"> Normas de Evaluación del Alumnado Escolar</label></div>
+       <div class="q"><p>2. ¿Qué documento recoge la planificación anual del maestro de PT?</p>
+        <label><input type="radio" name="b" value="0"> El expediente académico</label>
+        <label><input type="radio" name="b" value="1"> La programación didáctica</label>
+        <label><input type="radio" name="b" value="0"> El boletín de notas</label></div>
+       <div class="q"><p>3. En la defensa oral de una unidad didáctica, ¿qué conviene dejar claro desde el principio?</p>
+        <label><input type="radio" name="c" value="1"> Los objetivos y a qué alumnado va dirigida</label>
+        <label><input type="radio" name="c" value="0"> Solo la bibliografía utilizada</label>
+        <label><input type="radio" name="c" value="0"> El número de páginas del documento</label></div>
+       <button class="btn b-gold" type="submit">Corregir</button>
+      </form>
+      <div class="res" id="qres"></div>
+     </div>
+    </div>
+
+    <!-- plan -->
+    <div class="pane" id="p-plan" hidden>
+     <div class="grid">
+      <div class="card span2"><h3>Objetivos de esta semana <small id="gcount">1 de 4</small></h3>
+       <label class="goal"><input type="checkbox" checked><span>Leer y resumir el Tema 4<small>Temario</small></span></label>
+       <label class="goal"><input type="checkbox"><span>Resolver el Supuesto práctico 3<small>Entregar antes del domingo</small></span></label>
+       <label class="goal"><input type="checkbox"><span>Ver la grabación de la clase del jueves<small>Grabaciones</small></span></label>
+       <label class="goal"><input type="checkbox"><span>Hacer el simulacro de la semana<small>Simulacros</small></span></label>
+       <div class="prog"><i id="gbar" style="width:25%"></i></div>
+      </div>
+      <div class="card"><h3>Nota de tu tutora</h3><div class="memo hand">Muy bien el supuesto 2. Esta semana céntrate en la justificación normativa 💪<small>Tutora GARO · lunes</small></div></div>
+     </div>
+    </div>
+
+    <!-- calendario -->
+    <div class="pane" id="p-calendario" hidden>
+     <div class="card"><ul class="list">
+      <li><span class="fi cal">JUE</span><span class="t"><b>Clase online · Tema 4</b><small>8 de enero · 18:00 – 19:30</small></span><span class="chip">Online</span></li>
+      <li><span class="fi cal">SÁB</span><span class="t"><b>Sesión semipresencial · Supuestos</b><small>10 de enero · 10:00 – 13:00</small></span><span class="chip">Presencial</span></li>
+      <li><span class="fi cal">MAR</span><span class="t"><b>Clase online · Tema 5</b><small>13 de enero · 18:00 – 19:30</small></span><span class="chip">Online</span></li>
+      <li><span class="fi cal">SÁB</span><span class="t"><b>Simulacro presencial</b><small>17 de enero · 10:00</small></span><span class="chip new">Simulacro</span></li>
+      <li><span class="fi cal">MAR</span><span class="t"><b>Fecha límite · Programación</b><small>20 de enero</small></span><span class="chip">Entrega</span></li>
+     </ul></div>
+    </div>
+
+    <!-- profesor: alumnos -->
+    <div class="pane" id="p-alumnos" hidden>
+     <div class="grid" style="margin-bottom:18px">
+      <div class="card"><h3>Alumnos activos</h3><div class="kpi">18</div><p>Intensivo PT 2027</p></div>
+      <div class="card"><h3>Media simulacros</h3><div class="kpi">6,9</div><p>Último simulacro</p></div>
+      <div class="card"><h3>Entregas pendientes</h3><div class="kpi">5</div><p>Supuesto práctico 3</p></div>
+     </div>
+     <div class="card"><h3>Alumnos <button class="lnk" onclick="toast('Se abriría el formulario de alta')">+ Añadir alumno</button></h3>
+      <table><tr><th>Alumno</th><th>Modalidad</th><th>Progreso</th><th>Último simulacro</th></tr>
+       <tr><td>Laura M.</td><td>Online</td><td>38%</td><td>7,6</td></tr>
+       <tr><td>Carmen R.</td><td>Semipresencial</td><td>42%</td><td>8,1</td></tr>
+       <tr><td>Javier P.</td><td>Online</td><td>25%</td><td>6,2</td></tr>
+       <tr><td>Marta G.</td><td>Semipresencial</td><td>33%</td><td>7,0</td></tr>
+      </table></div>
+    </div>
+
+    <!-- profesor: subir -->
+    <div class="pane" id="p-subir" hidden>
+     <div class="card" style="max-width:640px">
+      <form id="fup" style="display:grid;gap:14px">
+       <label>Título<input value="Tema 5 · Altas capacidades" required></label>
+       <div class="two"><label>Bloque<select><option>Temario</option><option>Supuestos prácticos</option><option>Programación y UD</option><option>Defensas</option><option>Grabación (enlace de vídeo)</option></select></label>
+       <label>Visible para<select><option>Todo el grupo</option><option>Solo online</option><option>Solo semipresencial</option></select></label></div>
+       <div class="up"><b>Arrastra aquí el PDF</b>o pega el enlace del vídeo</div>
+       <label style="flex-direction:row;display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" checked style="width:auto"> Avisar a los alumnos</label>
+       <button class="btn b-gold" type="submit">Publicar material</button>
+      </form>
+     </div>
+    </div>
+
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+// rutas
+function route(){const h=location.hash;
+ const v=h==='#login'?'login':h==='#aula'?'aula':'web';
+ $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+ if(v!=='web')scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+// menu
+const hd=$('#hd'),bg=$('#bg');
+bg.onclick=()=>{const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+$$('.links a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');bg.setAttribute('aria-expanded',false)}));
+// formularios
+$('#fres').onsubmit=e=>{e.preventDefault();$('#okres').style.display='block'};
+$('#flog').onsubmit=e=>{e.preventDefault();location.hash='#aula'};
+// aula
+let prof=false;
+const titles={inicio:['Hola, Laura 👋','Intensivo PT Andalucía · Semana 3 de 24'],materiales:['Materiales','Todo el contenido del curso por bloques'],grabaciones:['Grabaciones','Todas las clases, para verlas cuando quieras'],simulacros:['Simulacros','Practica con tiempo real y nota al momento'],plan:['Mi plan de apoyo','Tus objetivos y el seguimiento de tu tutora'],calendario:['Calendario','Clases, simulacros y entregas'],alumnos:['Panel del profesor','Intensivo PT Andalucía 2027'],subir:['Subir material','Se publica al momento en el aula']};
+function go(p){$$('.pane').forEach(x=>x.hidden=x.id!=='p-'+p);
+ $$('#side button[data-p],#mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+ $('#ttl').textContent=titles[p][0];$('#sub').textContent=titles[p][1];scrollTo(0,0);if(p==='simulacros')startT();}
+function buildTabs(){const src=prof?'#navP':'#navA';$('#mtabs').innerHTML=$$(src+' button').map(b=>`<button data-p="${b.dataset.p}">${b.textContent}</button>`).join('');
+ $$('#mtabs button').forEach(b=>b.onclick=()=>go(b.dataset.p));}
+$$('#side button[data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+$('#role').onclick=()=>{prof=!prof;$('#navA').style.display=prof?'none':'';$('#navP').style.display=prof?'':'none';
+ $('#role').textContent=prof?'Ver como alumna':'Ver como profesor';$('#av').textContent=prof?'G':'L';$('#av').style.background=prof?'var(--gold)':'var(--teal)';
+ buildTabs();go(prof?'alumnos':'inicio')};
+buildTabs();go('inicio');
+// materiales
+const M={t:[['PDF','pdf','Tema 1 · Marco normativo de la atención a la diversidad en Andalucía','24 págs.'],['PDF','pdf','Tema 2 · Necesidades específicas de apoyo educativo','31 págs.'],['PDF','pdf','Tema 3 · Discapacidad intelectual','28 págs.'],['PDF','pdf','Tema 4 · Trastorno del espectro autista','26 págs. · Nuevo']],
+ s:[['DOC','doc','Supuesto 1 · Adaptación curricular en 4º de Primaria','Con solución comentada'],['DOC','doc','Supuesto 2 · Coordinación con el equipo docente','Con solución comentada'],['DOC','doc','Supuesto 3 · Alumno con TDAH en 2º de Primaria','Entrega: domingo']],
+ p:[['DOC','doc','Plantilla de programación didáctica','Editable'],['PDF','pdf','Ejemplo de unidad didáctica completa','18 págs.'],['VÍD','vid','Cómo estructurar tu programación','Vídeo · 47 min']],
+ d:[['PDF','pdf','Guion para la defensa de la programación','6 págs.'],['VÍD','vid','Defensa oral: errores frecuentes','Vídeo · 35 min']]};
+function ml(k){$('#mlist').innerHTML=M[k].map(m=>`<li><span class="fi ${m[1]}">${m[0]}</span><span class="t"><b>${m[2]}</b><small>${m[3]}</small></span><button class="lnk" onclick="toast('Se abriría el archivo')">Abrir</button></li>`).join('')}
+$$('.blk').forEach(b=>b.onclick=()=>{$$('.blk').forEach(x=>x.classList.remove('on'));b.classList.add('on');ml(b.dataset.b)});ml('t');
+// simulacro
+let tI,left=300;function startT(){if(tI)return;tI=setInterval(()=>{left=Math.max(0,left-1);$('#timer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(!left)clearInterval(tI)},1000)}
+$('#fq').onsubmit=e=>{e.preventDefault();clearInterval(tI);let ok=0;
+ ['a','b','c'].forEach(n=>{document.querySelectorAll(`input[name=${n}]`).forEach(i=>{const l=i.parentElement;l.classList.remove('right','wrong');if(i.value==='1')l.classList.add('right');else if(i.checked)l.classList.add('wrong');if(i.checked&&i.value==='1')ok++})});
+ const r=$('#qres');r.style.display='block';r.innerHTML=`<b>${(ok/3*10).toFixed(1).replace('.',',')}</b> &nbsp;sobre 10 · ${ok} de 3 correctas. Tu tutora verá el resultado en tu plan.`};
+// plan
+$$('.goal input').forEach(i=>i.onchange=()=>{const t=$$('.goal input'),d=t.filter(x=>x.checked).length;$('#gcount').textContent=`${d} de ${t.length}`;$('#gbar').style.width=d/t.length*100+'%'});
+$('#fup').onsubmit=e=>{e.preventDefault();toast('Material publicado y alumnos avisados')};
+</script>
+</body>
+</html>
