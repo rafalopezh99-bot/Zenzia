@@ -26,8 +26,9 @@ def opt(doc):
     body=re.sub(r'<img (?![^>]*loading=)',r'<img loading="lazy" ',body)
     css='<style>[style*="--bg:"]{background-image:var(--bg)!important;background-size:cover;background-position:center}@media(max-width:767px){[style*="--bgm:"]{background-image:var(--bgm)!important}}</style>'
     return head+css+body
+SPC='''<style>.elementor-top-section:not(.vv-hero){padding-top:60px!important;padding-bottom:60px!important}.vv-stats{padding-top:34px!important;padding-bottom:34px!important}@media(max-width:767px){.elementor-top-section:not(.vv-hero){padding-top:44px!important;padding-bottom:44px!important}.vv-stats{padding-top:26px!important;padding-bottom:26px!important}.vv-stats .elementor-column{width:33.33%!important}.vv-stats .elementor-heading-title{font-size:1.9rem!important}.vv-stats .elementor-widget-text-editor,.vv-stats p{font-size:.6rem!important;letter-spacing:.08em!important;line-height:1.3!important}}</style>'''
 def wrap(fn,body,title):
-    doc=f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{title} · Vivanto</title>{sh["head"]}<link rel="stylesheet" href="fa/css/all.min.css">{FIX}</head><body class="{sh["bodyc"]}">{NAV}<main class="elementor">{body}</main>{sh["ftr"]}</body></html>'
+    doc=f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{title} · Vivanto</title>{sh["head"]}<link rel="stylesheet" href="fa/css/all.min.css">{FIX}{SPC}</head><body class="{sh["bodyc"]}">{NAV}<main class="elementor">{body}</main>{sh["ftr"]}</body></html>'
     doc=doc.replace('href="https://vivanto.com.uy/"','href="index.html"').replace('href="/contacto/"','href="contacto.html"').replace('href="/nosotros/"','href="nosotros.html"')
     doc=opt(doc)
     open(OUT+fn,'w').write(doc)
