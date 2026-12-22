@@ -32,9 +32,9 @@ dec=[hero('Diseño y decoración','Espacios que <em>emocionan</em>','Conceptos �
  fsec('Cada detalle con su sello','Del concepto <em>al último rincón</em>',[('Concepto','Desarrollamos una idea propia para su boda.'),('Mobiliario y flores','Seleccionamos y coordinamos cada pieza y composición.'),('Piezas únicas','Papelería y elementos diseñados especialmente para ustedes.')]),ctab()]
 ALL=[118,114,81,89,105,109,124,107,72,119,117,116,111,110,90,113,125,78,121,93,120,76,95,123,77]+CAR
 assert len(ALL)==len(set(ALL)),[n for n in ALL if ALL.count(n)>1]
-G=''.join(f'<a href="{UR(n)}" target="_blank"><img src="{UR(n)}" alt="Boda Vivanto"></a>' for n in ALL)
+G=''.join(f'<a href="{UR(n)}" target="_blank"><img src="{UR(n)}" alt="Boda Vivanto"></a>' for n in ALL if n!=81)
 GH=f'<div class="vvm">{G}</div><style>.vvm{{columns:4 260px;column-gap:14px;max-width:1300px;margin:30px auto 0}}.vvm a{{display:block;margin:0 0 14px;break-inside:avoid}}.vvm img{{width:100%;height:auto;display:block;border-radius:12px;transition:opacity .3s}}.vvm a:hover img{{opacity:.85}}</style>'
-gall=[sec([col([CSSW(),H('Galería','span','vv-kicker'),H('Bodas <em>que vivimos</em>'),T('<p>Momentos reales de nuestras parejas.</p>','vv-text'),HT(GH,'vv-mas')],align='center')],'vv-galsec',(140,80),bgc('#FFFDF8')),ctab()]
+gall=[hero('Galería','Bodas <em>que vivimos</em>','Momentos reales de nuestras parejas.',81),sec([col([HT(GH,'vv-mas')],align='center')],'vv-galsec',(70,80),bgc('#FFFDF8')),ctab()]
 for k,v in (('home',home),('nos',nos),('con',con),('serv',serv),('bod',bod),('des',des),('air',air),('dec',dec),('gal',gall)):
     json.dump(v,open(SP+k+'5.json','w'))
 print('ok6',len(ALL))
