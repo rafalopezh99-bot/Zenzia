@@ -1,9 +1,9 @@
 exec(open('build5.py').read())
 def remap(p,m):
     s=json.dumps(p);s=re.sub(r'vivanto-f(\d+)\.jpg',lambda x:f'vivanto-f{m.get(int(x.group(1)),int(x.group(1)))}.jpg',s);return json.loads(s)
-CARDS=[('ev-bodas-tradicionales.html','Bodas',89),('ev-bodas-destino.html','Bodas destino',105),('ev-matrimonio-igualitario.html','Bodas al aire libre',109),('ev-cumpleanos-de-15.html','Diseño y decoración',124)]
+CARDS=[('ev-bodas-tradicionales.html','Bodas',118),('ev-bodas-destino.html','Bodas destino',105),('ev-matrimonio-igualitario.html','Bodas al aire libre',109),('ev-cumpleanos-de-15.html','Diseño y decoración',124)]
 EVC3='<div class="vv-evs">'+''.join(f'<a href="{h}" style="background-image:url({UR(n)})"><span>{t}</span></a>' for h,t,n in CARDS)+'</div>'+EVC[EVC.index('<style>'):]
-home=remap(home,{78:118,76:114,118:81})
+home=remap(home,{76:114,118:81})
 s=json.dumps(home);s=s.replace(json.dumps(EVC2)[1:-1],json.dumps(EVC3)[1:-1]);home=json.loads(s)
 nos=remap(nos,{109:117});con=remap(con,{81:116})
 def feats(lst):
@@ -15,7 +15,7 @@ serv=[hero('Servicios','Tú lo sueñas, <em>nosotros lo hacemos</em>','Planifica
  row('Aire libre','La naturaleza <em>como escenario</em>','Bodegas, chacras, hoteles y playas, con plan B incluido.',113,'ev-matrimonio-igualitario.html',False),
  row('Diseño y deco','Espacios <em>que emocionan</em>','Concepto, flores, luces y mobiliario a medida.',125,'ev-cumpleanos-de-15.html',True),
  serv[5],ctab()]
-bod=[hero('Bodas','Una boda que <em>los represente</em>','El comienzo de una historia que merece ser inolvidable.',78),
+bod=[hero('Bodas','Una boda que <em>los represente</em>','El comienzo de una historia que merece ser inolvidable.',89),
  duo('A su lado','Desde el primer día <em>hasta el gran día</em>','<p>Una boda inolvidable no es solo el resultado, también es cómo viven el camino.</p><p>Los acompañamos en cada etapa, transformando sus ideas en un proyecto con identidad, planificación y diseño, para que se sientan seguros, escuchados y libres de disfrutar.</p>',121),
  fsec('Nuestra forma de trabajar','Ustedes ponen el sueño, <em>nosotros la experiencia</em>',[('Una boda que habla de ustedes','Cada elección, detalle y espacio refleja su historia y sus gustos.'),('Un día para disfrutar','Nos ocupamos de cada detalle para que vivan la experiencia sin perderse nada.'),('Sin perder tiempo ni dinero','Orden, herramientas y proveedores de confianza para hacerlo realidad.')]),ctab()]
 des=[hero('Bodas destino','Casarse en <em>Uruguay</em>','Para parejas de todo el mundo, en destinos extraordinarios.',93),
