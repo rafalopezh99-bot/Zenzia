@@ -22,7 +22,7 @@ def overlay(s):
 def cards():
     h='<div class="vv-evs" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px">'
     for p in sorted(ev,key=lambda x:x['id'],reverse=True):
-        h+=f"<a href='https://vivanto.com.uy/eventos/{p['slug']}/' style='position:relative;display:block;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:url({evm.get(p['featured_media'],'')}) center/cover'><span style='position:absolute;inset:auto 0 0 0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-family:Cormorant Garamond,serif;font-size:1.5rem'>{p['title']['raw']}</span></a>"
+        h+=f"<a href='ev-{p['slug']}.html' style='position:relative;display:block;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:url({evm.get(p['featured_media'],'')}) center/cover'><span style='position:absolute;inset:auto 0 0 0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-family:Cormorant Garamond,serif;font-size:1.5rem'>{p['title']['raw']}</span></a>"
     return h+'</div><style>@media(max-width:767px){.vv-evs{grid-template-columns:1fr 1fr!important}}</style>'
 def widget(w):
     t=w['widgetType'];s=w['settings'];cls=s.get('_css_classes','');al=s.get('align','')
@@ -60,4 +60,16 @@ def page(fn,data,title):
 page('index.html',json.load(open(SP+'home3.json')),'Inicio')
 page('nosotros.html',json.load(open(SP+'nos3.json')),'Nosotros')
 page('contacto.html',json.load(open(SP+'con3.json')),'Contacto')
+for k,fn,t in (('serv','servicios.html','Servicios'),('bod','ev-bodas-tradicionales.html','Bodas'),('des','ev-bodas-destino.html','Bodas destino'),('air','ev-matrimonio-igualitario.html','Bodas al aire libre'),('dec','ev-cumpleanos-de-15.html','Diseño y decoración')):
+    page(fn,json.load(open(SP+k+'4.json')),t)
+import re,glob
+MAP={'https://vivanto.com.uy/servicios/':'servicios.html','https://vivanto.com.uy/blog/':'blog.html','https://vivanto.com.uy/nosotros/':'nosotros.html','https://vivanto.com.uy/contacto/':'contacto.html','https://vivanto.com.uy/':'index.html'}
+for sl in ('bodas-tradicionales','bodas-destino','matrimonio-igualitario','cumpleanos-de-15'):MAP[f'https://vivanto.com.uy/eventos/{sl}/']=f'ev-{sl}.html'
+b=open(SP+'snap-blog.html').read()
+b=b.replace('<head>','<head><meta name="robots" content="noindex">',1)
+open(OUT+'blog.html','w').write(b)
+for f in glob.glob(OUT+'*.html'):
+    h=open(f).read()
+    for a,c in MAP.items():h=h.replace(f'href="{a}"',f'href="{c}"').replace(f"href='{a}'",f"href='{c}'")
+    open(f,'w').write(h)
 print('ok')
