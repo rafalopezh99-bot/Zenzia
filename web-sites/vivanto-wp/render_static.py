@@ -52,10 +52,12 @@ def node(n):
     mw='' if n.get('isInner') else 'max-width:1140px;'
     return f'<section{cid} class="elementor-section {"elementor-inner-section" if n.get("isInner") else "elementor-top-section"} {s.get("css_classes","")}" style="position:relative;{bgstyle(s)}">{overlay(s)}<div class="elementor-container elementor-column-gap-default" style="{mw}margin:0 auto;width:100%;position:relative;display:flex;flex-wrap:wrap">{inner}</div></section>'
 FIX='<style>@media(max-width:767px){.elementor-column{width:100%!important}}.elementor-column{box-sizing:border-box}.vv-values .elementor-column,.vv-stats .elementor-column{min-width:0}</style>'
+NAV='''<header class="vvn"><a href="index.html" class="vvn-l"><img src="https://vivanto.com.uy/wp-content/uploads/2022/01/logo-vivanto-full.png" alt="Vivanto"></a><button class="vvn-b" onclick="this.parentNode.classList.toggle('o')" aria-label="Menú">☰</button><nav><a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="ev-bodas-tradicionales.html">Bodas</a><a href="ev-bodas-destino.html">Destino</a><a href="ev-matrimonio-igualitario.html">Aire libre</a><a href="ev-cumpleanos-de-15.html">Diseño y deco</a><a href="nosotros.html">Nosotros</a><a href="blog.html">Blog</a><a href="contacto.html" class="c">Contacto</a></nav></header>
+<style>[data-elementor-type="jet_header"]{display:none!important}.vvn{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:12px 4%;background:rgba(255,253,248,.96);backdrop-filter:blur(8px);border-bottom:1px solid #E7DECF;font-family:Jost,sans-serif}.vvn-l img{height:44px;width:auto}.vvn nav{display:flex;gap:22px;align-items:center}.vvn nav a{color:#1C1A17;text-decoration:none;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}.vvn nav a:hover{color:#C9A24B}.vvn nav a.c{background:#C9A24B;color:#fff;padding:10px 18px;border-radius:999px}.vvn-b{display:none;background:none;border:0;font-size:28px;color:#1C1A17}@media(max-width:1024px){.vvn-b{display:block}.vvn nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#FFFDF8;border-bottom:1px solid #E7DECF}.vvn.o nav{display:flex}.vvn nav a{padding:16px;width:100%;text-align:center}.vvn nav a.c{border-radius:0}}</style>'''
 def page(fn,data,title):
     body=''.join(node(n) for n in data)
     hdr=sh['hdr'].replace('href="https://vivanto.com.uy/nosotros/"','href="nosotros.html"').replace('href="https://vivanto.com.uy/contacto/"','href="contacto.html"').replace('href="https://vivanto.com.uy/"','href="index.html"')
-    doc=f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{title} · Vivanto (propuesta)</title>{sh["head"]}<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">{FIX}</head><body class="{sh["bodyc"]}">{hdr}<main class="elementor">{body}</main>{sh["ftr"]}</body></html>'
+    doc=f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{title} · Vivanto (propuesta)</title>{sh["head"]}<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">{FIX}</head><body class="{sh["bodyc"]}">{NAV}<main class="elementor">{body}</main>{sh["ftr"]}</body></html>'
     open(OUT+fn,'w').write(doc)
 page('index.html',json.load(open(SP+'home3.json')),'Inicio')
 page('nosotros.html',json.load(open(SP+'nos3.json')),'Nosotros')
@@ -66,7 +68,7 @@ import re,glob
 MAP={'https://vivanto.com.uy/servicios/':'servicios.html','https://vivanto.com.uy/blog/':'blog.html','https://vivanto.com.uy/nosotros/':'nosotros.html','https://vivanto.com.uy/contacto/':'contacto.html','https://vivanto.com.uy/':'index.html'}
 for sl in ('bodas-tradicionales','bodas-destino','matrimonio-igualitario','cumpleanos-de-15'):MAP[f'https://vivanto.com.uy/eventos/{sl}/']=f'ev-{sl}.html'
 b=open(SP+'snap-blog.html').read()
-b=b.replace('<head>','<head><meta name="robots" content="noindex">',1)
+b=b.replace('<head>','<head><meta name="robots" content="noindex">',1);b=re.sub(r'(<body[^>]*>)',lambda m:m.group(1)+NAV,b,count=1)
 open(OUT+'blog.html','w').write(b)
 for f in glob.glob(OUT+'*.html'):
     h=open(f).read()
