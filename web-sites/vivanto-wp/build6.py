@@ -5,7 +5,7 @@ CARDS=[('ev-bodas-tradicionales.html','Bodas',118),('ev-bodas-destino.html','Bod
 EVC3='<div class="vv-evs">'+''.join(f'<a href="{h}" style="background-image:url({UR(n)})"><span>{t}</span></a>' for h,t,n in CARDS)+'</div>'+EVC[EVC.index('<style>'):]
 home=remap(home,{76:114,118:81})
 s=json.dumps(home);s=s.replace(json.dumps(EVC2)[1:-1],json.dumps(EVC3)[1:-1]);home=json.loads(s)
-nos=remap(nos,{109:117});con=remap(con,{81:116})
+nos=[x for x in remap(nos,{109:117}) if 'share.google' not in json.dumps(x)];con=remap(con,{81:116})
 def feats(lst):
     return sec([col([H(t,'h3','vv-h3',align='left'),T(f'<p>{d}</p>','vv-text',align='left')],100//len(lst),'vv-value',inner=True,mob=100) for t,d in lst],'vv-values',inner=True)
 def fsec(k,t,lst,bg='#F8F4EC'):return sec([col([H(k,'span','vv-kicker'),H(t),feats(lst)])],'vv-mision',(80,80),bgc(bg))
