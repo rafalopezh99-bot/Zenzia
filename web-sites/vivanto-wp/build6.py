@@ -1,4 +1,5 @@
 exec(open('build5.py').read())
+F['88']=(0,'https://vivanto.com.uy/wp-content/uploads/2026/12/vivanto-f88.jpg')
 F['98']=(0,'https://vivanto.com.uy/wp-content/uploads/2026/12/vivanto-f98.jpg')
 def remap(p,m):
     s=json.dumps(p);s=re.sub(r'vivanto-f(\d+)\.jpg',lambda x:f'vivanto-f{m.get(int(x.group(1)),int(x.group(1)))}.jpg',s);return json.loads(s)
@@ -20,7 +21,7 @@ serv=[hero('Servicios','Tú lo sueñas, <em>nosotros lo hacemos realidad</em>','
  row('Aire libre','La naturaleza <em>como escenario</em>','Bodegas, chacras, hoteles y playas, con plan B incluido.',113,'ev-matrimonio-igualitario.html',False),
  row('Diseño y deco','Espacios <em>que emocionan</em>','Concepto, flores, luces y mobiliario a medida.',125,'ev-cumpleanos-de-15.html',True),
  serv[5],ctab()]
-bod=[hero('Bodas','Una boda que <em>los represente</em>','El comienzo de una historia que merece ser inolvidable.',89),
+bod=[hero('Bodas','Una boda que <em>los represente</em>','El comienzo de una historia que merece ser inolvidable.',88),
  duo('A su lado','Desde el primer día <em>hasta el gran día</em>','<p>Una boda inolvidable no es solo el resultado, también es cómo viven el camino.</p><p>Los acompañamos en cada etapa, transformando sus ideas en un proyecto con identidad, planificación y diseño, para que se sientan seguros, escuchados y libres de disfrutar.</p>',121),
  fsec('Nuestra forma de trabajar','Ustedes ponen el sueño, <em>nosotros la experiencia</em>',[('Una boda que habla de ustedes','Cada elección, detalle y espacio refleja su historia y sus gustos.'),('Un día para disfrutar','Nos ocupamos de cada detalle para que vivan la experiencia sin perderse nada.'),('Sin perder tiempo ni dinero','Orden, herramientas y proveedores de confianza para hacerlo realidad.')]),ctab()]
 des=[hero('Bodas destino','Casarse en <em>Uruguay</em>','Para parejas de todo el mundo, en destinos extraordinarios.',93),
@@ -35,7 +36,7 @@ dec=[hero('Diseño y decoración','Espacios que <em>emocionan</em>','Conceptos �
  duo('Diseño propio','Diseñamos <em>emociones</em>','<p>Transformamos sus ideas en una propuesta estética que habla de ustedes: cada flor, textura y luz se une para crear una atmósfera única.</p><p>No se trata solo de decorar, sino de dar vida a un universo que los represente y emocione a cada invitado.</p>',77),
  sec([col([H('Galería','span','vv-kicker'),H('Nuestros <em>diseños</em>'),HT(CARH,'vv-car')])],'vv-galsec',(80,80),bgc('#FFFDF8')),
  fsec('Cada detalle con su sello','Del concepto <em>al último rincón</em>',[('Concepto','Desarrollamos una idea propia para su boda.'),('Mobiliario y flores','Seleccionamos y coordinamos cada pieza y composición.'),('Piezas únicas','Papelería y elementos diseñados especialmente para ustedes.')]),ctab()]
-ALL=[118,114,81,89,105,109,124,107,72,119,117,116,111,110,90,113,125,78,121,93,120,76,95,123,77]+CAR
+ALL=[118,114,81,89,88,105,109,124,107,72,119,117,116,111,110,90,113,125,78,121,93,120,76,95,123,77]+CAR
 assert len(ALL)==len(set(ALL)),[n for n in ALL if ALL.count(n)>1]
 G=''.join(f'<a href="{UR(n)}" target="_blank"><img src="{UR(n)}" alt="Boda Vivanto"></a>' for n in ALL if n!=81)
 GH=f'<div class="vvm">{G}</div><style>.vvm{{columns:4 260px;column-gap:14px;max-width:1300px;margin:30px auto 0}}.vvm a{{display:block;margin:0 0 14px;break-inside:avoid}}.vvm img{{width:100%;height:auto;display:block;border-radius:12px;transition:opacity .3s}}.vvm a:hover img{{opacity:.85}}</style>'
