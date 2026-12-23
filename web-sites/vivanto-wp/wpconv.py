@@ -73,7 +73,7 @@ def conv(k):
     return json.loads(links(json.dumps(o,ensure_ascii=False)))
 def blog():
     h=open(SP+'vw/blog5.html').read()
-    o=[{"id":rid(),"elType":"section","isInner":False,"settings":{"layout":"full_width","gap":"no"},"elements":[{"id":rid(),"elType":"column","isInner":False,"settings":{"_column_size":100},"elements":[W('html',{"html":"<!-- CABECERA -->\n"+NAV+"\n"+SPC}),W('html',{"html":h})]}]}]
+    o=[{"id":rid(),"elType":"section","isInner":False,"settings":{"layout":"full_width","gap":"no","css_classes":"vv-hero","padding":{"unit":"px","top":"0","right":"0","bottom":"0","left":"0","isLinked":True}},"elements":[{"id":rid(),"elType":"column","isInner":False,"settings":{"_column_size":100},"elements":[W('html',{"html":"<!-- CABECERA -->\n"+NAV+"\n"+SPC}),W('html',{"html":h})]}]}]
     return json.loads(links(json.dumps(o,ensure_ascii=False)))
 out={k:conv(k) for k in ('home','nos','con','bod','gal')};out['blog']=blog()
 for k,v in out.items():
