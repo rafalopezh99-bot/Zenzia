@@ -63,7 +63,7 @@ def conv(k):
                 if isinstance(bi,dict) and bi.get('url'):
                     n=bi['url'].split('/')[-1];bi['id']=ID.get(n,bi.get('id',0))
                     y={'vivanto-f88.jpg':0,'vivanto-f107.jpg':22}.get(n)
-                    if y is not None:s.update({"background_position":"initial","background_xpos":{"unit":"%","size":50},"background_ypos":{"unit":"%","size":y}})
+                    if y is not None:s.update({"background_position":"initial","background_xpos":{"unit":"%","size":50},"background_ypos":{"unit":"%","size":y},**{f"background_{a}_{d}":v for d in ("tablet","mobile") for a,v in (("position","initial"),("xpos",{"unit":"%","size":50}),("ypos",{"unit":"%","size":y}))}})
                 im=s.get('image')
                 if isinstance(im,dict) and im.get('url'):im['id']=ID.get(im['url'].split('/')[-1],im.get('id',0))
             for v in x.values():walk(v)
