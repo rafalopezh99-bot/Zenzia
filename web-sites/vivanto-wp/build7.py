@@ -31,3 +31,18 @@ bodas=[bod[0],bod[1],bod[2],eq,anc(des[1],'destino'),des[2],anc(air[1],'aire-lib
 home=json.loads(json.dumps(home,ensure_ascii=False).replace('servicios.html#diseno','bodas.html#diseno').replace('servicios.html','bodas.html'))
 for k,v in (('home',home),('bod',bodas)):json.dump(v,open(SP+k+'5.json','w'))
 print('ok7')
+# fotos nuevas
+U='https://vivanto.com.uy/wp-content/uploads/2026/12/'
+NEW=[f'vivanto-n{i}.jpg' for i in range(201,221)]
+def sw(o,m):
+    t=json.dumps(o,ensure_ascii=False)
+    for a,b in m.items():t=t.replace(a,b)
+    return json.loads(t)
+json.dump(sw(json.load(open(SP+'home5.json')),{'vivanto-deco124.jpg':'vivanto-n220.jpg'}),open(SP+'home5.json','w'))
+json.dump(sw(json.load(open(SP+'bod5.json')),{'vivanto-f79.jpg':'vivanto-n205.jpg','vivanto-f87.jpg':'vivanto-n219.jpg','vivanto-f95.jpg':'vivanto-n215.jpg'}),open(SP+'bod5.json','w'))
+g=json.dumps(json.load(open(SP+'gal5.json')),ensure_ascii=False)
+add=''.join(f'<a href="{U}{n}" target="_blank"><img src="{U}{n}" alt="Boda Vivanto"></a>' for n in NEW).replace('"','\\"')
+g=g.replace('<div class=\\"vvm\\">','<div class=\\"vvm\\">'+add,1);assert 'n201' in g
+json.dump(json.loads(g),open(SP+'gal5.json','w'))
+b=open(SP+'blog5.html').read();open(SP+'blog5.html','w').write(b.replace('vivanto-f118.jpg','vivanto-n202.jpg',1))
+print('ok7b')
