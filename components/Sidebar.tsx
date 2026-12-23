@@ -63,6 +63,7 @@ export default function Sidebar({
   showNotifications = true,
   locked = [],
   webOnly = false,
+  webGestion = false,
 }: {
   modules: ModuleDef[];
   notificationCount?: number;
@@ -74,6 +75,8 @@ export default function Sidebar({
   locked?: string[];
   // Plan Web: el menú solo tiene "Mi web", "Galería" y cerrar sesión.
   webOnly?: boolean;
+  // Plan Web con alumnos/contactos y cobros activados para esta empresa.
+  webGestion?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const terms = getTerminology(vertical);
@@ -90,8 +93,9 @@ export default function Sidebar({
     ? [
         { href: "/dashboard", label: "Dashboard" },
         { href: "/mi-web", label: "Mi web" },
-        { href: "/contactos", label: terms.contacts },
-        { href: "/pagos", label: "Cobros" },
+        ...(webGestion
+          ? [{ href: "/contactos", label: terms.contacts }, { href: "/pagos", label: "Cobros" }]
+          : [{ href: "/galeria", label: "Galería" }]),
         { href: "/perfil", label: "Perfil" },
       ]
     : [
@@ -161,9 +165,11 @@ export default function Sidebar({
             <Link href="/mi-web" className={deskOnly("/mi-web")} onClick={close}>
               <NavIcon href="/mi-web" /> Mi web
             </Link>
-            <Link href="/galeria" className={item("/galeria")} onClick={close}>
+            <Link href="/galeria" className={webGestion ? item("/galeria") : deskOnly("/galeria")} onClick={close}>
               <NavIcon href="/galeria" /> Galería
             </Link>
+            {webGestion && (
+              <>
             <Link href="/contactos" className={deskOnly("/contactos")} onClick={close}>
               <NavIcon href="/contactos" /> {terms.contacts}
             </Link>
@@ -173,6 +179,8 @@ export default function Sidebar({
             <Link href="/facturacion" className={item("/facturacion")} onClick={close}>
               <NavIcon href="/facturacion" /> Facturación
             </Link>
+              </>
+            )}
           </>
         ) : (
           <>

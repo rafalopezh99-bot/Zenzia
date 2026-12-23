@@ -7,8 +7,9 @@ import { createClient } from "@/lib/supabase/server";
 import type { ModuleDef, ModuleKey } from "@/lib/modules";
 import type { WidgetKey } from "@/lib/widgets";
 
-// "web" es un plan interno (no se vende en la web): "Mi web", su galería y,
-// para llevar el negocio, contactos/alumnos y cobros (facturación sencilla).
+// "web" es un plan interno (no se vende en la web): solo "Mi web" y su galería.
+// Si la empresa tiene además el módulo "web_gestion" (company_modules), se le
+// abren contactos/alumnos, cobros y facturación (ver app/(dashboard)/layout.tsx).
 export type PlanKey = "start" | "smart" | "pro" | "web";
 
 export const PLAN_LABEL: Record<PlanKey, string> = { start: "Start", smart: "Smart", pro: "Pro", web: "Web" };
@@ -31,7 +32,7 @@ export const PLAN_USERS: Record<PlanKey, number | null> = { start: 1, smart: 3, 
 const START_MODULES: ModuleKey[] = ["agenda", "facturacion", "presupuestos"];
 
 export function planAllowsModule(plan: PlanKey, key: ModuleKey): boolean {
-  if (plan === "web") return key === "sitio_web" || key === "facturacion";
+  if (plan === "web") return key === "sitio_web";
   if (key === "sitio_web") return plan === "pro";
   return plan !== "start" || START_MODULES.includes(key);
 }

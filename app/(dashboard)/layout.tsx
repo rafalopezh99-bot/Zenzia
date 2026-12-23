@@ -68,7 +68,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
   // /planes para pagar y a /perfil. La cuenta de Zenzia (admin) no paga.
   const currentPath = (await headers()).get("x-pathname") ?? "";
   // Plan Web (interno): solo "Mi web" y su galería.
-  if (webOnly && !["/mi-web", "/galeria", "/dashboard", "/perfil", "/contactos", "/pagos", "/facturacion"].some((p) => currentPath.startsWith(p))) redirect("/mi-web");
+  // Plan Web con "web_gestion": además, contactos/alumnos, cobros y facturación.
+  const webGestion = webOnly
+    ? !!(await (await createClient()).from("company_modules").select("module_key").eq("company_id", profile.companyId).eq("module_key", "web_gestion").eq("enabled", true).maybeSingle()).data
+    : false;
+  const webPaths = ["/mi-web", "/galeria", "/dashboard", "/perfil", ...(webGestion ? ["/contactos", "/pagos", "/facturacion"] : [])];
+  if (webOnly && !webPaths.some((p) => currentPath.startsWith(p))) redirect("/mi-web");
   if (stripeEnabled() && !isAdmin && !webOnly && !profile.trialEndsAt && !["/planes", "/perfil"].some((p) => currentPath.startsWith(p))) {
     const { data: sub } = await (await createClient())
       .from("companies")
@@ -100,7 +105,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
   // Además de ocultarlos del menú, se bloquea la ruta: escribir la URL a
   // mano de algo que el plan no incluye lleva al dashboard.
   // Presupuestos (y proformas) están dentro de Facturación: sin enlace propio en el menú.
-  const modules = filterModulesByPlan(allModules, profile.plan);
+  const modules = filterModulesByPlan(allModules, profile.plan).concat(
+    webGestion ? allModules.filter((m) => m.key === "facturacion" || m.key === "presupuestos") : [],
+  );
   const menuModules = modules.filter((m) => m.key !== "presupuestos");
   const pathname = (await headers()).get("x-pathname") ?? "";
   const inPath = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -133,6 +140,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         showNotifications={showNotifications}
         locked={locked}
         webOnly={webOnly}
+        webGestion={webGestion}
       />
       <main className="min-w-0 flex-1 overflow-x-hidden p-4 pb-28 sm:p-8">
         {trialDaysLeft !== null && !isAdmin && (
