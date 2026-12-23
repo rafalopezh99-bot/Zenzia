@@ -1,6 +1,6 @@
 :root{--pet:#0e4a5c;--pet2:#0b3a48;--gold:#f0b429;--teal:#2bb3a8;--cream:#faf6ef;--paper:#fffdf8;--ink:#17262c;--mut:#5f6e73;--line:#e6e0d4}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:auto;scroll-padding-top:84px}
 body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;font-size:16px}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
@@ -109,7 +109,7 @@ section.s{padding:88px 0}
 .art .tx p b{color:var(--pet)}
 .x{position:absolute;top:14px;right:14px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--pet);font-size:22px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.18)}
 .art .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px dashed var(--line);margin-top:26px;padding-top:22px}
-body.lock{overflow:hidden}
+html:has(body.lock),body.lock{overflow:hidden}
 
 /* convocatoria */
 .conv{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
@@ -250,3 +250,5 @@ footer a:hover{color:#fff}
  .art .in{padding:24px 22px 30px}
  .reader{padding:0}.art{border-radius:0;min-height:100%}
 }
+
+html,body{overscroll-behavior-y:none}

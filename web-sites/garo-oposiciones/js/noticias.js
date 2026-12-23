@@ -77,7 +77,7 @@ function abrir(id,push=true){
  R.firstChild.innerHTML=`<button class="x" aria-label="Cerrar">×</button>${cover(n)}<div class="in"><span class="date">${fmt(n.fecha)}</span><h1>${n.titulo}</h1><div class="tx">${n.texto.map(p=>`<p>${p}</p>`).join('')}</div><div class="foot"><a class="more" href="noticias.html">Todas las noticias</a><a class="btn b-gold" href="index.html#reserva">Reserva tu plaza</a></div></div>`;
  R.classList.add('on');document.body.classList.add('lock');R.scrollTop=0;
  if(push)history.pushState(null,'','#'+id);
- R.querySelector('.x').focus();
+ R.querySelector('.x').focus({preventScroll:true});
 }
 function cerrar(){if(!R.classList.contains('on'))return;R.classList.remove('on');document.body.classList.remove('lock');if(NOTICIAS.some(n=>'#'+n.id===location.hash))history.pushState(null,'',location.pathname)}
 R.addEventListener('click',e=>{if(e.target===R||e.target.closest('.x'))cerrar()});
