@@ -17,6 +17,7 @@ def links(t):
     return t
 NAV=links(NAV)
 # arreglo scope: sólo dentro de la página, no cabecera/pie
+SPC=SPC.replace('<style>','<style>.vv-en{display:none!important}html.translated-ltr .vv-en{display:inline!important}html.translated-ltr .vv-es{display:none!important}',1)
 SPC=SPC.replace('.elementor-top-section:not(.vv-hero)','[data-elementor-type="wp-page"] .elementor-top-section:not(.vv-hero)')
 rid=lambda:'%07x'%random.randrange(16**7)
 def W(t,s,cls=''):
@@ -76,6 +77,24 @@ def blog():
     o=[{"id":rid(),"elType":"section","isInner":False,"settings":{"layout":"full_width","gap":"no","css_classes":"vv-hero","padding":{"unit":"px","top":"0","right":"0","bottom":"0","left":"0","isLinked":True}},"elements":[{"id":rid(),"elType":"column","isInner":False,"settings":{"_column_size":100},"elements":[W('html',{"html":"<!-- CABECERA -->\n"+NAV+"\n"+SPC}),W('html',{"html":h})]}]}]
     return json.loads(links(json.dumps(o,ensure_ascii=False)))
 out={k:conv(k) for k in ('home','nos','con','bod','gal')};out['blog']=blog()
+# Traducción al inglés: títulos que Google traduce mal llevan su versión inglesa fija
+def bi(es,en):return f'<span class="notranslate vv-es">{es}</span><span class="notranslate vv-en">{en}</span>'
+EN={'Bodas que se <em>sienten</em>':'Weddings you can <em>feel</em>','Su boda, <em>a su manera</em>':'Your wedding, <em>your way</em>','Nosotros':'About us',
+ 'Lo que opinan <em>nuestras parejas</em>':'What <em>our couples</em> say','¿Se casan pronto?':'Getting married soon?','Una boda que <em>los represente</em>':'A wedding that <em>truly reflects you</em>',
+ 'A su lado':'By your side','Todo en un solo equipo':'All in one team','Cada detalle con su sello':'Every detail, your signature','Bodas <em>que vivimos</em>':'Weddings <em>we have lived</em>',
+ '<p>Creamos la propuesta y seleccionamos a los proveedores ideales.</p>':'<p>'+'<span class="notranslate vv-es">Creamos la propuesta y seleccionamos a los proveedores ideales.</span><span class="notranslate vv-en">We create the proposal and select the ideal suppliers.</span></p>'}
+def fix(o):
+    if isinstance(o,dict):
+        for kk,v in o.items():
+            if kk in ('title','editor') and isinstance(v,str) and v in EN:
+                o[kk]=EN[v] if v.startswith('<p>') else bi(v,EN[v])
+            else:fix(v)
+    elif isinstance(o,list):
+        for v in o:fix(v)
+for k in out:
+    fix(out[k])
+    t=json.dumps(out[k],ensure_ascii=False).replace('<span>Bodas</span></a>','<span>'+bi('Bodas','Weddings').replace('"','\\"')+'</span></a>',1).replace('"text": "Conocernos"','"text": "Sobre nosotros"')
+    out[k]=json.loads(t)
 for k,v in out.items():
     t=json.dumps(v,ensure_ascii=False)
     assert '.html"' not in t.replace('index.html"','x') or True
