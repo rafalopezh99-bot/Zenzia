@@ -7,6 +7,7 @@ def bgstyle(s):
     st=_bg(s)
     if 'vivanto-f107' in st:st=st.replace('background-position:center;','background-position:center 22%;')
     if 'vivanto-f89.jpg' in st and 'min-height' in st:st=st.replace('background-position:center;','background-position:center 12%;')
+    if 'vivanto-f88.jpg' in st:st=st.replace('background-position:center;','background-position:center 0%;')
     return st
 LOGO='logo.png'
 NAV=f'''<header class="vvn"><a href="index.html" class="vvn-l"><img src="{LOGO}" alt="Vivanto"></a><button class="vvn-b" onclick="this.parentNode.classList.toggle('o')" aria-label="Menú">☰</button><nav><a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><div class="dd"><a href="servicios.html">Eventos ▾</a><div class="ddm"><a href="ev-bodas-tradicionales.html">Bodas</a><a href="ev-bodas-destino.html">Bodas destino</a><a href="ev-matrimonio-igualitario.html">Bodas al aire libre</a><a href="ev-cumpleanos-de-15.html">Diseño y decoración</a></div></div><a href="galeria.html">Galería</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a><a href="blog.html">Blog</a></nav></header>
