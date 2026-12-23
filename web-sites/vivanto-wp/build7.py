@@ -39,7 +39,7 @@ def sw(o,m):
     for a,b in m.items():t=t.replace(a,b)
     return json.loads(t)
 json.dump(sw(json.load(open(SP+'home5.json')),{'vivanto-deco124.jpg':'vivanto-n220.jpg'}),open(SP+'home5.json','w'))
-json.dump(sw(json.load(open(SP+'bod5.json')),{'vivanto-f79.jpg':'vivanto-n205.jpg','vivanto-f87.jpg':'vivanto-n219.jpg','vivanto-f95.jpg':'vivanto-n215.jpg'}),open(SP+'bod5.json','w'))
+json.dump(sw(json.load(open(SP+'bod5.json')),{'vivanto-f79.jpg':'vivanto-deco123.jpg','vivanto-f87.jpg':'vivanto-n219.jpg','vivanto-f95.jpg':'vivanto-n214.jpg'}),open(SP+'bod5.json','w'))
 g=json.dumps(json.load(open(SP+'gal5.json')),ensure_ascii=False)
 add=''.join(f'<a href="{U}{n}" target="_blank"><img src="{U}{n}" alt="Boda Vivanto"></a>' for n in NEW).replace('"','\\"')
 g=g.replace('<div class=\\"vvm\\">','<div class=\\"vvm\\">'+add,1);assert 'n201' in g
