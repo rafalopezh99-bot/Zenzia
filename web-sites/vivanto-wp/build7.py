@@ -1,4 +1,12 @@
 exec(open('build6.py').read())
+def row(k,t,txt,n,href,rev):
+    a=col([PIMG(n)],50);b=col([H(k,'span','vv-kicker',align='left'),H(t,align='left'),T(txt,'vv-text',align='left'),B('Ver más',href,'vv-btn-gold')],50)
+    return sec([b,a] if rev else [a,b],'vv-about',(70,70),bgc('#FFFDF8' if rev else '#F8F4EC'),extra={"content_position":"middle","gap":"extended"})
+serv[1]=row('Bodas','Una boda <em>que los represente</em>','<p>Su boda es el comienzo de una historia que merece ser inolvidable. Los acompañamos desde la primera idea hasta el último baile, cuidando cada decisión como si fuera nuestra.</p><p>Ustedes viven la ilusión; nosotros nos ocupamos de que todo salga tal como lo soñaron.</p>',110,'bodas.html',False)
+serv[2]=row('Bodas destino','Casarse <em>en Uruguay</em>','<p>Parejas de todo el mundo eligen Uruguay para decir «sí, acepto». Nosotros hacemos que se sientan como en casa, aunque estén lejos.</p><p>Buscamos el lugar perfecto, coordinamos proveedores e invitados y resolvemos cada detalle. Ustedes solo llegan a disfrutar.</p>',90,'bodas.html#destino',True)
+serv[3]=row('Aire libre','La naturaleza <em>como escenario</em>','<p>Un atardecer entre viñedos, una ceremonia frente al mar o una noche bajo las estrellas en el campo. Uruguay tiene paisajes que enamoran.</p><p>Elegimos con ustedes el lugar que cuenta su historia y lo preparamos todo, con plan B incluido, para que nada empañe el día.</p>',113,'bodas.html#aire-libre',False)
+serv[5]=sec([col([H('Todo en un solo equipo','span','vv-kicker'),H('Ustedes disfrutan, <em>nosotros nos ocupamos</em>'),
+   items([("fas fa-clipboard-list","Planificación","Calendario, presupuesto y cada decisión, paso a paso, para que avancen con tranquilidad."),("fas fa-pencil-ruler","Diseño","Un concepto propio que refleje quiénes son y emocione a cada invitado."),("fas fa-handshake","Proveedores","Los mejores profesionales del país, con beneficios exclusivos para ustedes."),("fas fa-glass-cheers","Coordinación","El gran día estamos en cada detalle, para que ustedes solo vivan el momento.")])])],'vv-mision',(80,80),bgc('#F8F4EC'))
 def anc(s,i):s['settings']['_element_id']=i;return s
 # Bodas unificada (mismos textos)
 def kick(sx,new):
