@@ -43,6 +43,9 @@ json.dump(sw(json.load(open(SP+'bod5.json')),{'vivanto-f79.jpg':'vivanto-deco123
 g=json.dumps(json.load(open(SP+'gal5.json')),ensure_ascii=False)
 add=''.join(f'<a href="{U}{n}" target="_blank"><img src="{U}{n}" alt="Boda Vivanto"></a>' for n in NEW).replace('"','\\"')
 g=g.replace('<div class=\\"vvm\\">','<div class=\\"vvm\\">'+add,1);assert 'n201' in g
+g=g.replace('vivanto-f107.jpg','vivanto-n225.jpg').replace('vivanto-f72.jpg','vivanto-n222.jpg')
+add2=''.join(f'<a href="{U}{n}" target="_blank"><img src="{U}{n}" alt="Boda Vivanto"></a>' for n in ('vivanto-n223.jpg','vivanto-n224.jpg')).replace('"','\\"')
+g=g.replace('<div class=\\"vvm\\">','<div class=\\"vvm\\">'+add2,1);assert 'n223' in g
 json.dump(json.loads(g),open(SP+'gal5.json','w'))
 b=open(SP+'blog5.html').read();open(SP+'blog5.html','w').write(b.replace('vivanto-f118.jpg','vivanto-n202.jpg',1))
 print('ok7b')
