@@ -46,3 +46,34 @@ g=g.replace('<div class=\\"vvm\\">','<div class=\\"vvm\\">'+add,1);assert 'n201'
 json.dump(json.loads(g),open(SP+'gal5.json','w'))
 b=open(SP+'blog5.html').read();open(SP+'blog5.html','w').write(b.replace('vivanto-f118.jpg','vivanto-n202.jpg',1))
 print('ok7b')
+# carrusel robusto (Safari) + stats
+import re
+from PIL import Image as _I
+def dims(m):
+    n=m.group(2);w,h=_I.open('/home/user/Zenzia/web-sites/vivanto-antes-despues/nueva/img/'+n).size
+    return f'<img src=\\"{m.group(1)}{n}\\" width=\\"{w}\\" height=\\"{h}\\" alt=\\"Decoración de boda Vivanto\\">'
+t=json.dumps(json.load(open(SP+'bod5.json')),ensure_ascii=False)
+t=re.sub(r'<img src=\\"(https://vivanto\.com\.uy/wp-content/uploads/2026/12/)([a-z0-9-]+\.jpg)\\" alt=\\"Decoración de boda Vivanto\\">',dims,t)
+t=t.replace('.vvc-t img{height:480px;width:auto;','.vvc-t img{height:480px;width:auto;max-width:none;min-width:0;').replace('scrollbar-width:none;padding:4px}','scrollbar-width:none;padding:4px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}')
+t=t.replace('@media(max-width:767px){.vvc-t img{height:340px}}','@media(max-width:767px){.vvc-t img{height:340px;width:84vw;object-fit:cover}}')
+assert 'width=\\"' in t and '84vw' in t
+json.dump(json.loads(t),open(SP+'bod5.json','w'))
+def stats(page,lab250):
+    o=json.load(open(SP+page+'5.json'))
+    def walk(x):
+        if isinstance(x,dict):
+            if 'vv-stats' in str(x.get('settings',{}).get('css_classes','')) and x.get('elements'):
+                e=x['elements'];
+                if len(e)==3:
+                    s=json.dumps(e,ensure_ascii=False)
+                    a,b,c=[json.dumps(i,ensure_ascii=False) for i in e]
+                    a=a.replace('"title": "16"','"title": "+16"')
+                    c=c.replace('creadores de la feria','creadores de la expo más grande de Uruguay')
+                    x['elements']=[json.loads(b),json.loads(c),json.loads(a)];return True
+            return any(walk(v) for v in x.values())
+        if isinstance(x,list):return any(walk(v) for v in x)
+        return False
+    assert walk(o),page
+    json.dump(o,open(SP+page+'5.json','w'))
+stats('home',0);stats('nos',0)
+print('ok7c')
