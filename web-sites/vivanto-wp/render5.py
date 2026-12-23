@@ -10,7 +10,7 @@ def bgstyle(s):
     if 'vivanto-f88.jpg' in st:st=st.replace('background-position:center;','background-position:center 0%;')
     return st
 LOGO='logo.png'
-NAV=f'''<header class="vvn"><a href="index.html" class="vvn-l"><img src="{LOGO}" alt="Vivanto"></a><button class="vvn-b" onclick="this.parentNode.classList.toggle('o')" aria-label="Menú">☰</button><nav><a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="bodas.html">Bodas</a><a href="galeria.html">Galería</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a><a href="blog.html">Blog</a></nav></header>
+NAV=f'''<header class="vvn"><a href="index.html" class="vvn-l"><img src="{LOGO}" alt="Vivanto"></a><button class="vvn-b" onclick="this.parentNode.classList.toggle('o')" aria-label="Menú">☰</button><nav><a href="index.html">Inicio</a><a href="bodas.html">Bodas</a><a href="galeria.html">Galería</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a><a href="blog.html">Blog</a></nav></header>
 <style>[data-elementor-type="jet_header"]{{display:none!important}}.vvn{{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:14px 4%;background:#0E0D0B;border-bottom:1px solid rgba(201,162,75,.35);font-family:Jost,sans-serif}}.vvn-l img{{height:58px;width:auto;display:block}}.vvn nav{{display:flex;gap:34px;align-items:center}}.vvn nav a{{color:#fff;text-decoration:none;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}}.vvn nav a:hover{{color:#C9A24B}}.dd{{position:relative}}.ddm{{display:none;position:absolute;top:100%;left:-16px;padding:14px 0;background:#0E0D0B;min-width:230px;border:1px solid rgba(201,162,75,.3)}}.dd:hover .ddm{{display:block}}.ddm a{{display:block;padding:9px 18px}}.vvn-b{{display:none;background:none;border:0;font-size:30px;color:#fff}}@media(max-width:1024px){{.vvn-b{{display:block}}.vvn nav{{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0E0D0B}}.vvn.o nav{{display:flex}}.vvn nav a{{padding:14px;display:block;text-align:center}}.ddm{{display:block;position:static;border:0;padding:0}}.ddm a{{font-size:.75rem;color:#C9A24B}}}}</style>'''
 CARN={'vivanto-deco122.jpg','vivanto-f73.jpg','vivanto-f75.jpg','vivanto-f98.jpg','vivanto-f87.jpg','vivanto-f106.jpg','vivanto-f108.jpg','vivanto-f82.jpg','vivanto-f115.jpg','vivanto-f79.jpg'}
 U12=r'https://vivanto\.com\.uy/wp-content/uploads/2026/12/([a-z0-9-]+\.jpg)'
@@ -36,7 +36,7 @@ def wrap(fn,body,title):
     doc=doc.replace('href="https://vivanto.com.uy/"','href="index.html"').replace('href="/contacto/"','href="contacto.html"').replace('href="/nosotros/"','href="nosotros.html"')
     doc=opt(doc)
     open(OUT+fn,'w').write(doc)
-for k,fn,t in (('home','index.html','Inicio'),('nos','nosotros.html','Nosotros'),('con','contacto.html','Contacto'),('serv','servicios.html','Servicios'),('bod','bodas.html','Bodas'),('gal','galeria.html','Galería')):
+for k,fn,t in (('home','index.html','Inicio'),('nos','nosotros.html','Nosotros'),('con','contacto.html','Contacto'),('bod','bodas.html','Bodas'),('gal','galeria.html','Galería')):
     wrap(fn,''.join(node(n) for n in json.load(open(SP+k+'5.json'))),t)
 wrap('blog.html',open(SP+'blog5.html').read(),'Blog')
 for f in glob.glob(OUT+'*.html'):
