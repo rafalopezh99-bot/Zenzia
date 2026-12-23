@@ -17,7 +17,7 @@ def links(t):
     return t
 NAV=links(NAV)
 # arreglo scope: sólo dentro de la página, no cabecera/pie
-SPC=SPC.replace('<style>','<style>.vv-en{display:none!important}html.translated-ltr .vv-en{display:inline!important}html.translated-ltr .vv-es{display:none!important}',1)
+SPC=SPC.replace('<style>','<style>/*HEROCSS*/.vv-en{display:none!important}html.translated-ltr .vv-en{display:inline!important}html.translated-ltr .vv-es{display:none!important}',1)
 SPC=SPC.replace('.elementor-top-section:not(.vv-hero)','[data-elementor-type="wp-page"] .elementor-top-section:not(.vv-hero)')
 rid=lambda:'%07x'%random.randrange(16**7)
 def W(t,s,cls=''):
@@ -64,8 +64,6 @@ def conv(k):
                     n=bi['url'].split('/')[-1];bi['id']=ID.get(n,bi.get('id',0))
                     y={'vivanto-f88.jpg':0,'vivanto-f107.jpg':22}.get(n)
                     if y is not None:s.update({"background_position":"initial","background_xpos":{"unit":"%","size":50},"background_ypos":{"unit":"%","size":y}})
-                    xm={'vivanto-f88.jpg':45,'vivanto-f107.jpg':64}.get(n)
-                    if xm is not None:s.update({"background_position_mobile":"initial","background_xpos_mobile":{"unit":"%","size":xm},"background_ypos_mobile":{"unit":"%","size":40}})
                 im=s.get('image')
                 if isinstance(im,dict) and im.get('url'):im['id']=ID.get(im['url'].split('/')[-1],im.get('id',0))
             for v in x.values():walk(v)
@@ -93,6 +91,14 @@ def fix(o):
             else:fix(v)
     elif isinstance(o,list):
         for v in o:fix(v)
+HC=''
+for k in out:
+    for sec in out[k]:
+        st=sec['settings'];ch=st.get('custom_height')
+        if 'vv-hero' in st.get('css_classes','') and st.get('height')=='min-height' and ch:
+            e='html body .elementor-element-'+sec['id'];HC+=f"{e}{{min-height:{ch['size']}vh}}{e}>.elementor-container{{min-height:0!important}}"
+for k in out:
+    out[k]=json.loads(json.dumps(out[k],ensure_ascii=False).replace('/*HEROCSS*/',HC.replace('"','\\"')))
 for k in out:
     fix(out[k])
     t=json.dumps(out[k],ensure_ascii=False).replace('<span>Bodas</span></a>','<span>'+bi('Bodas','Weddings').replace('"','\\"')+'</span></a>',1).replace('"text": "Conocernos"','"text": "Sobre nosotros"')
