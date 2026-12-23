@@ -7,7 +7,8 @@ import { createClient } from "@/lib/supabase/server";
 import type { ModuleDef, ModuleKey } from "@/lib/modules";
 import type { WidgetKey } from "@/lib/widgets";
 
-// "web" es un plan interno (no se vende en la web): solo "Mi web" y su galería.
+// "web" es un plan interno (no se vende en la web): "Mi web", su galería y,
+// para llevar el negocio, contactos/alumnos y cobros (facturación sencilla).
 export type PlanKey = "start" | "smart" | "pro" | "web";
 
 export const PLAN_LABEL: Record<PlanKey, string> = { start: "Start", smart: "Smart", pro: "Pro", web: "Web" };
@@ -20,7 +21,7 @@ export const PLAN_LIMITS: Record<PlanKey, Record<LimitKey, number | null>> = {
   start: { contacts: 40, invoices: null, quotes: null, proformas: null },
   smart: { contacts: null, invoices: null, quotes: null, proformas: null },
   pro: { contacts: null, invoices: null, quotes: null, proformas: null },
-  web: { contacts: 0, invoices: 0, quotes: 0, proformas: 0 },
+  web: { contacts: null, invoices: null, quotes: 0, proformas: 0 },
 };
 
 export const PLAN_USERS: Record<PlanKey, number | null> = { start: 1, smart: 3, pro: 10, web: 1 };
@@ -30,7 +31,7 @@ export const PLAN_USERS: Record<PlanKey, number | null> = { start: 1, smart: 3, 
 const START_MODULES: ModuleKey[] = ["agenda", "facturacion", "presupuestos"];
 
 export function planAllowsModule(plan: PlanKey, key: ModuleKey): boolean {
-  if (plan === "web") return key === "sitio_web";
+  if (plan === "web") return key === "sitio_web" || key === "facturacion";
   if (key === "sitio_web") return plan === "pro";
   return plan !== "start" || START_MODULES.includes(key);
 }

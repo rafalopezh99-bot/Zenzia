@@ -90,7 +90,8 @@ export default function Sidebar({
     ? [
         { href: "/dashboard", label: "Dashboard" },
         { href: "/mi-web", label: "Mi web" },
-        { href: "/galeria", label: "Galería" },
+        { href: "/contactos", label: terms.contacts },
+        { href: "/pagos", label: "Cobros" },
         { href: "/perfil", label: "Perfil" },
       ]
     : [
@@ -160,8 +161,17 @@ export default function Sidebar({
             <Link href="/mi-web" className={deskOnly("/mi-web")} onClick={close}>
               <NavIcon href="/mi-web" /> Mi web
             </Link>
-            <Link href="/galeria" className={deskOnly("/galeria")} onClick={close}>
+            <Link href="/galeria" className={item("/galeria")} onClick={close}>
               <NavIcon href="/galeria" /> Galería
+            </Link>
+            <Link href="/contactos" className={deskOnly("/contactos")} onClick={close}>
+              <NavIcon href="/contactos" /> {terms.contacts}
+            </Link>
+            <Link href="/pagos" className={deskOnly("/pagos")} onClick={close}>
+              <NavIcon href="/pagos" /> Cobros
+            </Link>
+            <Link href="/facturacion" className={item("/facturacion")} onClick={close}>
+              <NavIcon href="/facturacion" /> Facturación
             </Link>
           </>
         ) : (
