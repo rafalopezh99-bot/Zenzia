@@ -1,15 +1,20 @@
 exec(open('build5.py').read())
+F['98']=(0,'https://vivanto.com.uy/wp-content/uploads/2026/12/vivanto-f98.jpg')
 def remap(p,m):
     s=json.dumps(p);s=re.sub(r'vivanto-f(\d+)\.jpg',lambda x:f'vivanto-f{m.get(int(x.group(1)),int(x.group(1)))}.jpg',s);return json.loads(s)
 CARDS=[('ev-bodas-tradicionales.html','Bodas',118),('ev-bodas-destino.html','Bodas destino',105),('ev-matrimonio-igualitario.html','Bodas al aire libre',109),('ev-cumpleanos-de-15.html','Diseño y decoración',124)]
 EVC3='<div class="vv-evs">'+''.join(f'<a href="{h}" style="background-image:url({UR(n)})"><span>{t}</span></a>' for h,t,n in CARDS)+'</div>'+EVC[EVC.index('<style>'):]
 home=remap(home,{76:114,118:81})
+_s=json.dumps(home,ensure_ascii=False)
+for a,c in (('Conocemos su historia, su estilo y sus prioridades.','Conocemos su historia, su estilo y lo que sueñan para ese día.'),('Elegimos proveedores y planificamos cada etapa.','Creamos la propuesta y seleccionamos a los proveedores ideales.'),('El gran día dirigimos todo. Ustedes, a disfrutar.','Estamos presentes de principio a fin para que todo salga según lo planeado.')):
+    assert a in _s,a;_s=_s.replace(a,c)
+home=json.loads(_s)
 s=json.dumps(home);s=s.replace(json.dumps(EVC2)[1:-1],json.dumps(EVC3)[1:-1]);home=json.loads(s)
 nos=[x for x in remap(nos,{109:117}) if 'share.google' not in json.dumps(x)];con=remap(con,{81:116})
 def feats(lst):
     return sec([col([H(t,'h3','vv-h3',align='left'),T(f'<p>{d}</p>','vv-text',align='left')],100//len(lst),'vv-value',inner=True,mob=100) for t,d in lst],'vv-values',inner=True)
 def fsec(k,t,lst,bg='#F8F4EC'):return sec([col([H(k,'span','vv-kicker'),H(t),feats(lst)])],'vv-mision',(80,80),bgc(bg))
-serv=[hero('Servicios','Tú lo sueñas, <em>nosotros lo hacemos</em>','Planificación, diseño y coordinación de bodas en Uruguay.',111),
+serv=[hero('Servicios','Tú lo sueñas, <em>nosotros lo hacemos realidad</em>','Planificación, diseño y coordinación de bodas en Uruguay.',111),
  row('Bodas','Una boda <em>que los represente</em>','Organización integral, de la primera idea al último baile.',110,'ev-bodas-tradicionales.html',False),
  row('Bodas destino','Casarse <em>en Uruguay</em>','Para parejas de todo el mundo. Ustedes solo llegan.',90,'ev-bodas-destino.html',True),
  row('Aire libre','La naturaleza <em>como escenario</em>','Bodegas, chacras, hoteles y playas, con plan B incluido.',113,'ev-matrimonio-igualitario.html',False),
@@ -24,7 +29,7 @@ des=[hero('Bodas destino','Casarse en <em>Uruguay</em>','Para parejas de todo el
 air=[hero('Bodas al aire libre','La naturaleza <em>como escenario</em>','Bodegas, viñedos, chacras, hoteles y playas.',76),
  duo('Escenarios que enamoran','Bodas que <em>dejan huella</em>','<p>Uruguay ofrece escenarios extraordinarios para celebrar el amor.</p><p>Encontramos el lugar que conecta con su historia y unimos paisaje, diseño y emoción en una experiencia inolvidable. Siempre con plan B.</p>',95),
  fsec('Dónde celebrar','Elijan <em>su paisaje</em>',[('Bodegas, viñedos y chacras','La naturaleza como inspiración, con cada detalle integrado al paisaje.'),('Hoteles y playas','Celebrar frente al mar: bodas elegantes, relajadas y a su medida.')]),ctab()]
-CAR=[122,73,75,84,87,106,108,82,115,79]
+CAR=[122,73,75,98,87,106,108,82,115,79]
 CARH='<div class="vvc"><button class="vvc-b p" onclick="this.nextElementSibling.scrollBy({left:-500,behavior:\'smooth\'})">‹</button><div class="vvc-t">'+''.join(f'<img src="{UR(n)}" alt="Decoración de boda Vivanto">' for n in CAR)+'</div><button class="vvc-b n" onclick="this.previousElementSibling.scrollBy({left:500,behavior:\'smooth\'})">›</button></div><style>.vvc{position:relative;max-width:1300px;margin:30px auto 0}.vvc-t{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px}.vvc-t::-webkit-scrollbar{display:none}.vvc-t img{height:480px;width:auto;flex:0 0 auto;border-radius:14px;scroll-snap-align:center;object-fit:cover}.vvc-b{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,253,248,.92);color:#1C1A17;font-size:28px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}.vvc-b.p{left:10px}.vvc-b.n{right:10px}@media(max-width:767px){.vvc-t img{height:340px}}</style>'
 dec=[hero('Diseño y decoración','Espacios que <em>emocionan</em>','Conceptos únicos que transforman espacios en escenarios inolvidables.',123,0.45),
  duo('Diseño propio','Diseñamos <em>emociones</em>','<p>Transformamos sus ideas en una propuesta estética que habla de ustedes: cada flor, textura y luz se une para crear una atmósfera única.</p><p>No se trata solo de decorar, sino de dar vida a un universo que los represente y emocione a cada invitado.</p>',77),
