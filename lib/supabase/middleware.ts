@@ -23,7 +23,13 @@ export async function updateSession(request: NextRequest) {
     }
   );
 
-  await supabase.auth.getUser();
+  // getClaims() comprueba la firma del token en local con la clave pública
+  // del proyecto (ES256, se descarga una vez y queda en caché) y lo renueva
+  // si ha caducado. getUser() hacía un viaje a Supabase en cada página;
+  // como el servidor está lejos de la base de datos, ese viaje se notaba.
+  // Diferencia: una sesión cerrada en otro dispositivo sigue valiendo aquí
+  // hasta que caduca su token (1 hora como mucho).
+  await supabase.auth.getClaims();
 
   return supabaseResponse;
 }

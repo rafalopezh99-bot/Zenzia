@@ -74,13 +74,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
     : false;
   const webPaths = ["/mi-web", "/galeria", "/dashboard", "/perfil", ...(webGestion ? ["/contactos", "/pagos", "/facturacion"] : [])];
   if (webOnly && !webPaths.some((p) => currentPath.startsWith(p))) redirect("/mi-web");
+  // El estado de la suscripción ya viene en el perfil: no hace falta otra consulta.
   if (stripeEnabled() && !isAdmin && !webOnly && !profile.trialEndsAt && !["/planes", "/perfil"].some((p) => currentPath.startsWith(p))) {
-    const { data: sub } = await (await createClient())
-      .from("companies")
-      .select("subscription_status")
-      .eq("id", profile.companyId)
-      .single();
-    if (!["active", "trialing", "past_due"].includes(sub?.subscription_status ?? "")) redirect("/planes?pagar=1");
+    if (!["active", "trialing", "past_due"].includes(profile.subscriptionStatus ?? "")) redirect("/planes?pagar=1");
   }
 
   // Estas consultas no dependen una de otra (solo del companyId, que ya

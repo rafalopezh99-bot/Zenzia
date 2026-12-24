@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Card, Input, PrimaryButton } from "@/components/ui";
 import ZenziaLogo from "@/components/ZenziaLogo";
+import Captcha from "@/components/Captcha";
 import { requestPasswordReset } from "@/lib/actions/passwordReset";
 
 export default async function RecuperarPage(props: { searchParams: Promise<{ enviado?: string; error?: string }> }) {
@@ -23,6 +24,7 @@ export default async function RecuperarPage(props: { searchParams: Promise<{ env
             {sp.error && <p className="mb-3 text-center text-sm text-red-600">{sp.error}</p>}
             <form action={requestPasswordReset} className="space-y-3">
               <Input name="email" type="email" placeholder="Email" required className="w-full" />
+              <Captcha />
               <PrimaryButton className="w-full">Enviar enlace</PrimaryButton>
             </form>
           </>

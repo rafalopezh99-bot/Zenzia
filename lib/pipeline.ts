@@ -48,11 +48,12 @@ export function getStage(customFields: Record<string, unknown> | null | undefine
 // que el pipeline, se guarda en contacts.custom_fields.contacted_via —
 // lista cerrada en el formulario para no acabar con mil variantes del
 // mismo canal escritas a mano.
-export const CONTACT_CHANNELS = ["gmail", "instagram", "facebook", "presencial", "otro"] as const;
+export const CONTACT_CHANNELS = ["whatsapp", "instagram", "gmail", "facebook", "presencial", "otro"] as const;
 
 export type ContactChannel = (typeof CONTACT_CHANNELS)[number];
 
 export const CHANNEL_LABEL: Record<ContactChannel, string> = {
+  whatsapp: "WhatsApp",
   gmail: "Gmail",
   instagram: "Instagram",
   facebook: "Facebook",

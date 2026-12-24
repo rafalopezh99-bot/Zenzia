@@ -493,7 +493,7 @@ export default function LandingPage() {
       </a>
 
       {/* Métricas de visitas y clics (las mismas que el plan Web de los clientes). */}
-      <script src="/zz/site.js" data-company="5a279e59-d107-4341-80a2-f33bb5f71b24" defer />
+      <script src="/zz/site.js" data-company="fc72a15f-58ba-4159-b8a1-706fe5f54de4" defer />
     </div>
   );
 }

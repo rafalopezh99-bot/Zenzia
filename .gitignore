@@ -4,3 +4,4 @@ node_modules
 tsconfig.tsbuildinfo
 .netlify/
 web-sites/vivanto-wp/backup-publicacion/
+Claude outputs/

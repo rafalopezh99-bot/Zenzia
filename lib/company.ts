@@ -7,7 +7,7 @@ import { toPlanKey } from "@/lib/plans";
 // puede ver /solicitudes (las peticiones de gente que quiere registrarse) —
 // mismo id que ya usan las políticas de Supabase para el formulario público
 // de contacto y el de notificaciones.
-export const ZENZIA_ADMIN_COMPANY_ID = "5a279e59-d107-4341-80a2-f33bb5f71b24";
+export const ZENZIA_ADMIN_COMPANY_ID = "fc72a15f-58ba-4159-b8a1-706fe5f54de4";
 
 // Toda pantalla del panel cuelga de la empresa (tenant) del usuario logueado,
 // así que esto se acaba pidiendo varias veces en la misma carga de página
@@ -43,7 +43,7 @@ export const getCurrentCompanyProfile = cache(async () => {
   // viaje de red en vez de dos.
   const { data: membership } = await supabase
     .from("company_users")
-    .select("company_id, full_name, companies(name, onboarded, vertical, logo_path, dashboard_widgets, plan, activated, trial_ends_at)")
+    .select("company_id, full_name, companies(name, onboarded, vertical, logo_path, dashboard_widgets, plan, activated, trial_ends_at, subscription_status)")
     .eq("user_id", user.id)
     .limit(1)
     .single();
@@ -70,6 +70,7 @@ export const getCurrentCompanyProfile = cache(async () => {
     plan: toPlanKey(company?.plan),
     activated: (company?.activated as boolean | undefined) ?? true,
     trialEndsAt: (company?.trial_ends_at as string | null) ?? null,
+    subscriptionStatus: (company?.subscription_status as string | null) ?? null,
   };
 });
 
