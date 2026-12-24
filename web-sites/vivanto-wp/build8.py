@@ -16,7 +16,7 @@ g = re.sub(A, lambda m: '' if m.group(1) in otras else m.group(0), g)
 
 # Repartir las nuevas entre las que quedan (una de cada tres posiciones aprox.)
 quedan = [m.group(0) for m in re.finditer(A, g)]
-nuevas = [f'<a href=\\"{U}vivanto-n{i}.jpg\\" target=\\"_blank\\"><img src=\\"{U}vivanto-n{i}.jpg\\" alt=\\"Boda Vivanto\\"></a>' for i in range(226, 238) if i != 230]
+nuevas = [f'<a href=\\"{U}vivanto-n{i}.jpg\\" target=\\"_blank\\"><img src=\\"{U}vivanto-n{i}.jpg\\" alt=\\"Boda Vivanto\\"></a>' for i in range(226, 238) if i != 230 and f'vivanto-n{i}.jpg ' in open('/tmp/claude-0/s/268809450627/scratchpad/upl.txt').read()]  # solo las ya subidas a WP
 mix = []
 for i, a in enumerate(quedan):
     mix.append(a)
