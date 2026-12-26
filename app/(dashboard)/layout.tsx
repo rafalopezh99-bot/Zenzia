@@ -72,7 +72,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const webGestion = webOnly
     ? !!(await (await createClient()).from("company_modules").select("module_key").eq("company_id", profile.companyId).eq("module_key", "web_gestion").eq("enabled", true).maybeSingle()).data
     : false;
-  const webPaths = ["/mi-web", "/galeria", "/dashboard", "/perfil", ...(webGestion ? ["/contactos", "/pagos", "/facturacion"] : [])];
+  const webPaths = ["/mi-web", "/galeria", "/dashboard", "/perfil", ...(webGestion ? ["/contactos", "/pagos", "/facturacion", "/cursos"] : [])];
   if (webOnly && !webPaths.some((p) => currentPath.startsWith(p))) redirect("/mi-web");
   // El estado de la suscripción ya viene en el perfil: no hace falta otra consulta.
   if (stripeEnabled() && !isAdmin && !webOnly && !profile.trialEndsAt && !["/planes", "/perfil"].some((p) => currentPath.startsWith(p))) {
@@ -102,7 +102,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   // mano de algo que el plan no incluye lleva al dashboard.
   // Presupuestos (y proformas) están dentro de Facturación: sin enlace propio en el menú.
   const modules = filterModulesByPlan(allModules, profile.plan).concat(
-    webGestion ? allModules.filter((m) => m.key === "facturacion" || m.key === "presupuestos") : [],
+    webGestion ? allModules.filter((m) => m.key === "facturacion" || m.key === "presupuestos" || m.key === "cursos") : [],
   );
   const menuModules = modules.filter((m) => m.key !== "presupuestos");
   const pathname = (await headers()).get("x-pathname") ?? "";
@@ -137,6 +137,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         locked={locked}
         webOnly={webOnly}
         webGestion={webGestion}
+        webCursos={webGestion && allModules.some((m) => m.key === "cursos")}
       />
       <main className="min-w-0 flex-1 overflow-x-hidden p-4 pb-28 sm:p-8">
         {trialDaysLeft !== null && !isAdmin && (

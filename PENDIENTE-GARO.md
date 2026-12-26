@@ -11,21 +11,19 @@ Web: https://oposicionesgaro.es · Panel: zenzia.es (oposicionesgaro@gmail.com)
 ## Datos que hay que pedirle a Alberto
 - [ ] **Reseñas reales de Google** (nombre, estrellas y texto). Las de la web son de ejemplo y hay que quitarlas.
 - [ ] **Enlace para ver las reseñas** y **enlace para escribir una reseña** (g.page/r/…/review).
-- [ ] **Nombre o razón social, NIF y dirección**, para el Aviso legal, la Privacidad y las Cookies (obligatorias por el formulario).
-- [ ] **Teléfono o WhatsApp y email** que se muestran en la web (ahora no hay contacto directo).
 - [ ] Confirmar o cambiar las **noticias del tablón**: las fechas y los textos son de ejemplo.
 
 ## Lo hago yo (Claude) cuando lleguen los datos
 - [ ] Poner las reseñas reales y conectar los botones de Google.
-- [ ] Crear las páginas de Aviso legal, Privacidad y Cookies, y enlazarlas en el pie y en el formulario.
-- [ ] Añadir teléfono, email y botón de WhatsApp.
 - [ ] Opcional: alta en Google Search Console y mapa del sitio.
-- [ ] Opcional: conectar «Mi web» del panel para que Alberto edite textos y noticias.
 
 ## Cobro
 - [ ] Quedan **140 €**.
 
 ## Ya hecho
+- Páginas legales (Aviso legal, Privacidad, Cookies) con sus datos; teléfono, email y WhatsApp en la web; casilla de privacidad en el formulario.
+- «Mi web» conectada: Alberto edita textos, fotos y noticias (la primera de la lista sale primero en el tablón).
+- Módulo **Cursos** en el panel: crea cursos con plazas, apunta alumnos y la web muestra las plazas libres (sección «Cursos y plazas», oculta si no hay cursos).
 - Web publicada con su dominio (OVH → Netlify).
 - Arreglados los saltos de scroll en Safari (Mac e iPhone).
 - Formulario conectado a Netlify Forms (falta solo el aviso al correo).

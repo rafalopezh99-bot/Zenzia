@@ -15,7 +15,8 @@ export type ModuleKey =
   | "facturacion"
   | "sitio_web"
   | "proveedores"
-  | "tienda";
+  | "tienda"
+  | "cursos";
 
 export interface ModuleDef {
   key: ModuleKey;
@@ -36,6 +37,7 @@ export const MODULE_CATALOG: ModuleDef[] = [
   { key: "sitio_web", label: "Mi web", href: "/mi-web" },
   { key: "proveedores", label: "Proveedores", href: "/proveedores" },
   { key: "tienda", label: "Tienda", href: "/tienda" },
+  { key: "cursos", label: "Cursos", href: "/cursos" },
 ];
 
 // Packs por vertical: qué módulos se activan por defecto al dar de alta

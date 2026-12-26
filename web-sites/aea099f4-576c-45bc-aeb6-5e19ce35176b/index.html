@@ -61,7 +61,7 @@
    <div><span class="tag" style="color:var(--gold)">Tablón de la academia</span><h2>Últimas novedades</h2><p class="lead">Fechas, avisos y noticias del curso.</p></div>
    <a class="more" href="noticias.html">Ver todas las noticias →</a>
   </div>
-  <div class="pins" id="tablon"></div>
+  <div class="pins" id="tablon" data-zz-skip></div>
  </div>
 </section>
 
@@ -90,6 +90,27 @@
   </div>
  </div>
 </section>
+
+<section class="s" id="plazas" data-zz-skip hidden>
+ <div class="wrap">
+  <span class="tag">Plazas</span>
+  <h2>Cursos y plazas disponibles</h2>
+  <p class="lead">Grupos reducidos: cuando se completa un curso, cerramos la matrícula.</p>
+  <div class="plz" id="plz"></div>
+ </div>
+</section>
+<script>
+fetch('https://app.zenzia.es/api/cursos/aea099f4-576c-45bc-aeb6-5e19ce35176b').then(r=>r.ok?r.json():null).then(d=>{
+ if(!d||!d.courses||!d.courses.length)return;
+ const el=document.getElementById('plz'),e=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+ el.innerHTML=d.courses.map(c=>{const full=c.free<=0,pct=c.seats?Math.round((c.seats-c.free)/c.seats*100):100;
+  return '<div class="plc'+(full?' full':'')+'"><h3>'+e(c.name)+'</h3>'+(c.description?'<p>'+e(c.description)+'</p>':'')+
+  '<div class="left">'+(full?'<b>Completo</b>':'<b>'+c.free+'</b>'+(c.free==1?'plaza libre':'plazas libres')+' de '+c.seats)+'</div>'+
+  '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+  (full?'<a class="btn b-ghost" href="#reserva">Lista de espera</a>':'<a class="btn b-gold" href="#reserva">Reservar plaza</a>')+'</div>'}).join('');
+ document.getElementById('plazas').hidden=false;
+}).catch(()=>{});
+</script>
 
 <section class="s" id="curso" style="background:#fff">
  <div class="wrap">
@@ -168,6 +189,7 @@
    <h2>Prepárala acompañada</h2>
    <p class="lead">Déjanos tus datos y te contamos precio, horarios y cómo empezar. Sin compromiso.</p>
    <ul class="side-list"><li>Te respondemos personalmente</li><li>Puedes pedir una clase de prueba</li><li>Plazas limitadas por grupo</li></ul>
+   <ul class="contact-l"><li>📞 <a href="tel:+34641509032">641 509 032</a></li><li>💬 <a href="https://wa.me/34641509032" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></li><li>✉️ <a href="mailto:oposicionesgaro@gmail.com">oposicionesgaro@gmail.com</a></li></ul>
   </div>
   <form class="res" id="fres" name="reserva" method="POST" data-netlify="true" netlify-honeypot="bot-field">
    <input type="hidden" name="form-name" value="reserva"><p hidden><label>No rellenar<input name="bot-field"></label></p>
@@ -175,7 +197,7 @@
    <label>Email<input name="email" type="email" required></label>
    <label>Me interesa<select name="interes"><option>Reservar plaza</option><option>Quiero una clase de prueba</option></select></label>
    <button class="btn b-gold" type="submit">Enviar</button>
-   <p class="lgl">Al enviar aceptas la <a href="#">política de privacidad</a>.</p>
+   <label class="lgl" style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" name="privacidad" required style="width:auto;margin-top:4px"> He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>.</label>
    <div class="ok" id="okres">¡Recibido! Te escribimos en breve.</div>
   </form>
  </div>
@@ -187,8 +209,9 @@
    <div><a href="index.html" class="brand"><img src="logo.svg" alt=""><div>Oposiciones GARO<small>PT ANDALUCÍA</small></div></a><p style="max-width:320px">Preparación de oposiciones de Pedagogía Terapéutica en Andalucía, 100% online.</p></div>
    <div><h4>Academia</h4><ul><li><a href="#curso">El curso</a></li><li><a href="#metodo">Método</a></li><li><a href="#modalidad">Online</a></li><li><a href="noticias.html">Noticias</a></li></ul></div>
    <div><h4>Alumnas</h4><ul><li><a href="https://classroom.google.com" target="_blank" rel="noopener">Aula virtual</a></li><li><a href="#faq">Dudas frecuentes</a></li><li><a href="#reserva">Reserva tu plaza</a></li></ul></div>
+ <div><h4>Contacto</h4><ul><li><a href="tel:+34641509032">641 509 032</a></li><li><a href="https://wa.me/34641509032" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:oposicionesgaro@gmail.com">oposicionesgaro@gmail.com</a></li></ul></div>
   </div>
-  <div class="fb"><span>© 2026 Oposiciones GARO</span><span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span></div>
+  <div class="fb"><span>© 2026 Oposiciones GARO</span><span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></span></div>
  </div>
 </footer>
 
@@ -207,5 +230,6 @@ document.getElementById('resenas').innerHTML=RESENAS.map((r,i)=>`<div class="rc 
 tablon(document.getElementById('tablon'));
 document.querySelectorAll('[data-pide]').forEach(a=>a.addEventListener('click',()=>{const s=document.querySelector('#fres select');s.value=a.dataset.pide}));
 </script>
+<a class="wa-f" href="https://wa.me/34641509032" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-zz-skip><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg></a>
 </body>
 </html>
