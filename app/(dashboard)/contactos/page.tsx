@@ -31,7 +31,7 @@ function EmailIcon() {
   );
 }
 
-export default async function ContactosPage(props: { searchParams: Promise<{ q?: string }> }) {
+export default async function ContactosPage(props: { searchParams: Promise<{ q?: string; curso?: string }> }) {
   const searchParams = await props.searchParams;
   const supabase = await createClient();
   const { vertical, plan } = await getCurrentCompanyProfile();
@@ -53,7 +53,21 @@ export default async function ContactosPage(props: { searchParams: Promise<{ q?:
     .eq("status", "active")
     .order("created_at", { ascending: false });
   if (consulta && q) query = query.or(`full_name.ilike.%${q}%,phone.ilike.%${q}%`);
-  const { data: contacts } = await query;
+  const { data: allContacts } = await query;
+
+  // Módulo Cursos: curso(s) activos de cada alumno y filtro ?curso=<id>.
+  const { companyId } = await getCurrentCompanyProfile();
+  const { data: cursosMod } = await supabase.from("company_modules").select("module_key").eq("company_id", companyId).eq("module_key", "cursos").eq("enabled", true).maybeSingle();
+  const courseList = cursosMod ? ((await supabase.from("courses").select("id, name").eq("active", true).order("start_date", { nullsFirst: false })).data ?? []) : [];
+  const coursesByContact = new Map<string, string[]>();
+  if (cursosMod) {
+    const { data: enr } = await supabase.from("course_students").select("contact_id, course_id, courses(name)").eq("status", "activo");
+    for (const e of (enr ?? []) as unknown as { contact_id: string; course_id: string; courses: { name: string } | null }[]) {
+      if (searchParams.curso && e.course_id !== searchParams.curso) continue;
+      coursesByContact.set(e.contact_id, [...(coursesByContact.get(e.contact_id) ?? []), e.courses?.name ?? ""]);
+    }
+  }
+  const contacts = searchParams.curso ? (allContacts ?? []).filter((c) => coursesByContact.has(c.id)) : allContacts;
 
   if (consulta) {
     // Contador del límite mensual del plan junto al botón de alta.
@@ -184,6 +198,23 @@ export default async function ContactosPage(props: { searchParams: Promise<{ q?:
       {/* En móvil la tabla completa no cabe y obliga a hacer scroll lateral
           para ver nada útil: de ID/Nombre/Tipo de negocio/Etapa para abajo,
           el resto de columnas solo se muestran a partir de "sm" (escritorio). */}
+      {courseList.length > 0 && (
+        <div className="mb-4 flex flex-wrap gap-2 text-sm">
+          {[{ id: "", name: "Todos" }, ...courseList].map((c) => {
+            const on = (searchParams.curso ?? "") === c.id;
+            return (
+              <Link
+                key={c.id || "todos"}
+                href={c.id ? `/contactos?curso=${c.id}` : "/contactos"}
+                className={`rounded-full border px-3 py-1 ${on ? "border-brand bg-brand text-white" : "border-line text-slate hover:border-brand hover:text-brand"}`}
+              >
+                {c.name}
+              </Link>
+            );
+          })}
+        </div>
+      )}
+
       <div className={tableWrap}>
         <table className={tableEl}>
           <thead className={theadEl}>
@@ -215,7 +246,7 @@ export default async function ContactosPage(props: { searchParams: Promise<{ q?:
               const stage = getStage(c.custom_fields);
               const demoUrl: string = c.custom_fields?.demo_url ?? "";
               const contactedVia: string = c.custom_fields?.contacted_via ?? "";
-              const curso: string = c.custom_fields?.curso ?? "";
+              const curso: string = coursesByContact.get(c.id)?.join(", ") || (c.custom_fields?.curso ?? "");
               const subjectList: string[] = c.custom_fields?.subjects ?? [];
               const whatsappDigits: string = (c.phone ?? "").replace(/[^\d]/g, "");
               return (

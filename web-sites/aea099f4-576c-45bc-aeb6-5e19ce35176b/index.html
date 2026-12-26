@@ -104,11 +104,16 @@ fetch('https://app.zenzia.es/api/cursos/aea099f4-576c-45bc-aeb6-5e19ce35176b').t
  if(!d||!d.courses||!d.courses.length)return;
  const el=document.getElementById('plz'),e=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
  el.innerHTML=d.courses.map(c=>{const full=c.free<=0,pct=c.seats?Math.round((c.seats-c.free)/c.seats*100):100;
-  return '<div class="plc'+(full?' full':'')+'"><h3>'+e(c.name)+'</h3>'+(c.description?'<p>'+e(c.description)+'</p>':'')+
+  const M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],K={intensivo:'Intensivo',larga_duracion:'Larga duración'};
+  let when='';if(c.start_date){const[y,m,dd]=c.start_date.split('-');when=(new Date(c.start_date)>new Date()?'Empieza el ':'Empezó el ')+(+dd)+' de '+M[m-1]+' de '+y}
+  return '<div class="plc'+(full?' full':'')+'">'+(K[c.kind]?'<span class="tag">'+K[c.kind]+'</span>':'')+'<h3>'+e(c.name)+'</h3>'+(when?'<p><b>'+when+'</b></p>':'')+(c.description?'<p>'+e(c.description)+'</p>':'')+
   '<div class="left">'+(full?'<b>Completo</b>':'<b>'+c.free+'</b>'+(c.free==1?'plaza libre':'plazas libres')+' de '+c.seats)+'</div>'+
   '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
   (full?'<a class="btn b-ghost" href="#reserva">Lista de espera</a>':'<a class="btn b-gold" href="#reserva">Reservar plaza</a>')+'</div>'}).join('');
  document.getElementById('plazas').hidden=false;
+ const sel=document.querySelector('#fres select[name=interes]');
+ if(sel)d.courses.filter(c=>c.free>0).reverse().forEach(c=>sel.insertAdjacentHTML('afterbegin','<option>Plaza en '+e(c.name)+'</option>'));
+ if(sel)sel.selectedIndex=0;
 }).catch(()=>{});
 </script>
 

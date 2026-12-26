@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { CURSOS } from "@/lib/academia";
 import { PIPELINE_STAGES, STAGE_LABEL, CONTACT_CHANNELS, CHANNEL_LABEL } from "@/lib/pipeline";
 import { BILLING_FREQUENCIES, BILLING_FREQUENCY_LABEL } from "@/lib/billing";
+import { isEnrollable, courseStateLabel, kindLabel, type CourseRow } from "@/lib/courses";
 
 export default async function NuevoContactoPage() {
   const { companyId, vertical } = await getCurrentCompanyProfile();
@@ -16,6 +17,17 @@ export default async function NuevoContactoPage() {
 
   let bonoGroups: Record<string, { id: string; name: string; price_eur: number }[]> = {};
   let subjects: { id: string; name: string }[] = [];
+
+  // Módulo Cursos: el alumno se apunta a uno de los cursos de la academia
+  // (sustituye al curso escolar de la vertical academia).
+  const sb = await createClient();
+  const { data: cursosMod } = await sb.from("company_modules").select("module_key").eq("company_id", companyId).eq("module_key", "cursos").eq("enabled", true).maybeSingle();
+  const hasCourses = !!cursosMod;
+  const courses = hasCourses
+    ? ((await sb.from("courses").select("id, name, kind, seats, start_date, end_date, enrollment_open, show_on_web, active, course_students(status)").eq("active", true).order("start_date", { nullsFirst: false })).data ?? [])
+        .map((c) => ({ ...(c as unknown as CourseRow), taken: ((c.course_students ?? []) as { status: string }[]).filter((s) => s.status === "activo").length }))
+        .filter((c) => isEnrollable(c))
+    : [];
 
   if (showAcademia) {
     const supabase = await createClient();
@@ -75,8 +87,27 @@ export default async function NuevoContactoPage() {
             </Select>
           )}
 
+          {hasCourses && (
+            <div>
+              <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate">Curso en el que se inscribe</div>
+              <Select name="course_id" defaultValue="" className="w-full">
+                <option value="">Sin curso (se puede apuntar después)</option>
+                {courses.map((c) => {
+                  const free = Math.max(0, c.seats - c.taken);
+                  return (
+                    <option key={c.id} value={c.id} disabled={free === 0}>
+                      {c.name} · {kindLabel(c.kind)} · {courseStateLabel(c)} · {free === 0 ? "completo" : `${free} plazas libres`}
+                    </option>
+                  );
+                })}
+              </Select>
+              {courses.length === 0 && <p className="mt-1 text-xs text-slate">Todavía no hay cursos. Créalos en Cursos.</p>}
+            </div>
+          )}
+
           {showAcademia && (
             <>
+              {!hasCourses && (
               <Select name="curso" defaultValue="" className="w-full">
                 <option value="" disabled>
                   Curso
@@ -91,6 +122,7 @@ export default async function NuevoContactoPage() {
                   </optgroup>
                 ))}
               </Select>
+              )}
 
               <Select name="bono_type_id" defaultValue="" className="w-full">
                 <option value="">Sin bono (se puede añadir después)</option>
@@ -105,6 +137,7 @@ export default async function NuevoContactoPage() {
                 ))}
               </Select>
 
+              {!(hasCourses && subjects.length === 0) && (
               <div>
                 <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate">
                   Asignaturas (máximo 7)
@@ -121,6 +154,7 @@ export default async function NuevoContactoPage() {
                   ))}
                 </div>
               </div>
+              )}
 
               <Input name="pueblo" placeholder="Pueblo" className="w-full" />
             </>
@@ -163,7 +197,7 @@ export default async function NuevoContactoPage() {
         </form>
       </Card>
 
-      {showAcademia && (
+      {showAcademia && !hasCourses && (
         <Card className="mt-6 max-w-sm">
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate">Añadir asignatura nueva</h2>
           <form action={createSubject} className="flex gap-2">

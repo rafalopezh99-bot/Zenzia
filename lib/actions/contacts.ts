@@ -5,6 +5,7 @@ import { assertWithinLimit } from "@/lib/plans";
 import { getCurrentCompanyId, getCurrentCompanyProfile } from "@/lib/company";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { enrollInCourse } from "@/lib/actions/courses";
 
 export async function createContact(formData: FormData) {
   await assertWithinLimit((await getCurrentCompanyProfile()).plan, "contacts");
@@ -59,6 +60,17 @@ export async function createContact(formData: FormData) {
   if (country) custom_fields.country = country;
   if (billing_frequency) custom_fields.billing_frequency = billing_frequency;
 
+  // Módulo Cursos: curso al que se apunta (se comprueba antes que haya plaza).
+  const course_id = String(formData.get("course_id") ?? "").trim();
+  if (course_id) {
+    const [{ data: course }, { count }] = await Promise.all([
+      supabase.from("courses").select("name, seats").eq("id", course_id).single(),
+      supabase.from("course_students").select("contact_id", { count: "exact", head: true }).eq("course_id", course_id).eq("status", "activo"),
+    ]);
+    if (!course) throw new Error("Curso no encontrado");
+    if ((count ?? 0) >= course.seats) throw new Error(`El curso «${course.name}» está completo. Amplía sus plazas en Cursos o elige otro.`);
+  }
+
   const { data: contact, error } = await supabase
     .from("contacts")
     .insert({
@@ -73,6 +85,7 @@ export async function createContact(formData: FormData) {
     .select("id")
     .single();
   if (error) throw new Error(error.message);
+  if (course_id && contact) await enrollInCourse(course_id, contact.id);
 
   // Si se ha elegido un bono al dar de alta (vertical academia), se activa
   // ya con sus horas listas para consumir — mismo efecto que crearlo a mano
@@ -112,6 +125,7 @@ export async function createContact(formData: FormData) {
   revalidatePath("/contactos");
   revalidatePath("/bonos");
   revalidatePath("/facturacion");
+  if (course_id) revalidatePath("/cursos");
   redirect("/contactos");
 }
 

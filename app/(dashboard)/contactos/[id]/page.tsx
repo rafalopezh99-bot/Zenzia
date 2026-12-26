@@ -7,6 +7,7 @@ import { getCurrentCompanyProfile } from "@/lib/company";
 import { showsAgencyPipeline, showsAcademiaFields } from "@/lib/terminology";
 import { BILLING_FREQUENCIES, BILLING_FREQUENCY_LABEL } from "@/lib/billing";
 import Link from "next/link";
+import { ContactCourses } from "@/components/cursos/ContactCourses";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://app.zenzia.es";
 const PORTAL_MSG = "Aquí tienes tu área personal con tus citas, pautas y facturas: ";
@@ -235,6 +236,8 @@ export default async function ContactoDetailPage(props: { params: Promise<{ id: 
           </p>
         )}
       </div>
+
+      <ContactCourses contactId={contact.id} companyId={companyId} />
 
       <form action={updateContactForContact}>
         <Card className="mb-6">
