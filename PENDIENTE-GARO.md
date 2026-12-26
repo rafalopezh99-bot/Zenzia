@@ -9,7 +9,7 @@ Web: https://oposicionesgaro.es · Panel: zenzia.es (oposicionesgaro@gmail.com)
 - [ ] Decirle a Alberto que cambie la contraseña del panel desde su perfil.
 
 ## Datos que hay que pedirle a Alberto
-- [ ] **Reseñas reales de Google** (nombre, estrellas y texto). Las de la web son de ejemplo y hay que quitarlas.
+- [ ] **Reseñas de Google** cuando las tenga (la sección de opiniones está quitada de la web hasta entonces; está en el historial de git).
 - [ ] **Enlace para ver las reseñas** y **enlace para escribir una reseña** (g.page/r/…/review).
 - [ ] Confirmar o cambiar las **noticias del tablón**: las fechas y los textos son de ejemplo.
 

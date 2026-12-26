@@ -19,7 +19,7 @@
  <div class="wrap nav">
   <a href="index.html" class="brand"><img src="logo.svg" alt="Oposiciones GARO"><div>Oposiciones GARO<small>PEDAGOGÍA TERAPÉUTICA</small></div></a>
   <nav class="links">
-   <a href="#curso">El curso</a><a href="#modalidad">Online</a><a href="#opiniones">Opiniones</a><a href="noticias.html">Noticias</a><a href="#faq">Dudas</a>
+   <a href="#curso">El curso</a><a href="#modalidad">Online</a><a href="noticias.html">Noticias</a><a href="#faq">Dudas</a>
    <a class="btn b-ghost" href="https://classroom.google.com" target="_blank" rel="noopener">Aula virtual</a>
    <a class="btn b-gold" href="#reserva">Reserva tu plaza</a>
   </nav>
@@ -151,23 +151,6 @@ fetch('https://app.zenzia.es/api/cursos/aea099f4-576c-45bc-aeb6-5e19ce35176b').t
  </div>
 </section>
 
-<section class="s" id="opiniones">
- <div class="wrap">
-  <div class="head">
-   <div><span class="tag">Opiniones</span><h2>Lo que dicen nuestras alumnas</h2><p class="lead">Reseñas de Google de quienes se preparan con nosotros.</p></div>
-   <span class="demo-b">Reseñas de ejemplo</span>
-  </div>
-  <div class="rvw">
-   <div class="gsum rv">
-    <svg class="glogo" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.2-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.9-4.7l-7.8-6A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>
-    <b class="sc">5,0</b><div class="gt"><div class="stars">★★★★★</div><small>Basado en reseñas de Google</small></div>
-    <div class="gb"><a class="btn b-gold" href="#" target="_blank" rel="noopener">Escribir una reseña</a><a class="btn b-ghost" href="#" target="_blank" rel="noopener">Ver todas en Google</a></div>
-   </div>
-   <div class="rcards" id="resenas"></div>
-  </div>
- </div>
-</section>
-
 <section class="s" id="faq">
  <div class="wrap faq">
   <div><span class="tag">Dudas frecuentes</span><h2>Lo que más nos preguntáis</h2><p class="lead">¿No ves tu duda? Escríbenos desde el formulario y te respondemos.</p></div>
@@ -216,15 +199,6 @@ fetch('https://app.zenzia.es/api/cursos/aea099f4-576c-45bc-aeb6-5e19ce35176b').t
 </footer>
 
 <script src="js/noticias.js"></script>
-<script>
-/* RESEÑAS (de ejemplo: se sustituyen por las reales de Google) */
-const RESENAS=[
- {n:'Lucía M.',t:'hace 2 semanas',x:'Lo que más valoro es la corrección de cada supuesto. Sabes exactamente qué tienes que mejorar y no estudias a ciegas.'},
- {n:'Marta R.',t:'hace 1 mes',x:'Trabajo por las mañanas y poder ver las clases grabadas me ha salvado. El plan semanal me ayuda muchísimo a organizarme.'},
- {n:'Carmen G.',t:'hace 1 mes',x:'Con la programación iba perdida. Me han ido corrigiendo cada borrador y ahora la tengo clara y lista para defender.'},
- ];
-document.getElementById('resenas').innerHTML=RESENAS.map((r,i)=>`<div class="rc rv"><div class="rh"><span class="av" style="background:${['#0e4a5c','#2bb3a8','#c98f10','#5b7f8a'][i%4]}">${r.n[0]}</span><div><b>${r.n}</b><small>${r.t}</small></div><svg class="gmini" viewBox="0 0 48 48"><path fill="#4285F4" d="M46.5 24.5c0-1.6-.2-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.9-4.7l-7.8-6A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.8-6z"/><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/></svg></div><div class="stars">★★★★★</div><p>${r.x}</p><a class="vm" href="#" target="_blank" rel="noopener">Ver más en Google →</a></div>`).join('');
-</script>
 <script src="js/site.js"></script>
 <script>
 tablon(document.getElementById('tablon'));
