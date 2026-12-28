@@ -35,6 +35,7 @@ function tablon(el){
   const d=new DOMParser().parseFromString(h,'text/html');
   const ns=[...d.querySelectorAll('#lista [data-zz-item]')].slice(0,3);
   el.innerHTML='';
+  if(EDITOR()){const t=document.createElement('a');t.href='noticias.html';t.textContent='✎ Estas 3 novedades salen solas de la página Noticias. Pulsa aquí para editarlas o añadir una nueva.';t.style.cssText='grid-column:1/-1;display:block;padding:12px 16px;border:2px dashed #f0b429;border-radius:12px;background:#fff8e6;color:#7a4b00;font:600 14px/1.4 sans-serif;text-decoration:none';el.appendChild(t)}
   ns.forEach(n=>{
    const a=document.createElement('a');a.className='pin';a.href='noticias.html#'+encodeURIComponent(n.getAttribute('data-zz-item'));
    const cv=n.querySelector('.cv').cloneNode(true);
