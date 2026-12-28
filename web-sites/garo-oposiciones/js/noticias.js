@@ -7,7 +7,8 @@ if(EDITOR())document.documentElement.classList.add('zz-on');
 
 const R=document.createElement('div');R.className='reader';R.innerHTML='<article class="art" role="dialog" aria-modal="true"></article>';
 document.body.appendChild(R);
-const item=id=>document.querySelector('#lista [data-zz-item="'+CSS.escape(id)+'"]');
+const IT='[data-item],[data-zz-item]',iid=n=>n.getAttribute('data-item')||n.getAttribute('data-zz-item');
+const item=id=>[...document.querySelectorAll('#lista > *')].find(n=>iid(n)===id);
 function abrir(id,push=true){
  const n=item(id);if(!n)return;
  const q=s=>n.querySelector(s);
@@ -22,7 +23,7 @@ R.addEventListener('click',e=>{if(e.target===R||e.target.closest('.x'))cerrar()}
 addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
 document.addEventListener('click',e=>{
  if(EDITOR())return;
- const c=e.target.closest('#lista [data-zz-item]');if(c)abrir(c.getAttribute('data-zz-item'));
+ const c=e.target.closest('#lista > *');if(c&&iid(c))abrir(iid(c));
 });
 const desdeHash=()=>{const id=decodeURIComponent(location.hash.slice(1));id&&item(id)?abrir(id,false):cerrar()};
 addEventListener('popstate',desdeHash);
@@ -33,11 +34,11 @@ function tablon(el){
  if(!el)return;
  fetch('noticias.html').then(r=>r.text()).then(h=>{
   const d=new DOMParser().parseFromString(h,'text/html');
-  const ns=[...d.querySelectorAll('#lista [data-zz-item]')].slice(0,3);
+  const ns=[...d.querySelectorAll('#lista > :not(.zz-flag-off)')].filter(n=>iid(n)).slice(0,3)//].slice(0,3);
   el.innerHTML='';
-  if(EDITOR()){const t=document.createElement('a');t.href='noticias.html';t.textContent='✎ Estas 3 novedades salen solas de la página Noticias. Pulsa aquí para editarlas o añadir una nueva.';t.style.cssText='grid-column:1/-1;display:block;padding:12px 16px;border:2px dashed #f0b429;border-radius:12px;background:#fff8e6;color:#7a4b00;font:600 14px/1.4 sans-serif;text-decoration:none';el.appendChild(t)}
+  if(EDITOR()){const t=document.createElement('a');t.href='noticias.html';t.setAttribute('data-zz-goto','noticias.html');t.textContent='✎ Estas 3 novedades salen solas de la página Noticias. Pulsa aquí para editarlas, añadir una nueva o elegir cuáles salen aquí.';t.style.cssText='grid-column:1/-1;display:block;padding:12px 16px;border:2px dashed #f0b429;border-radius:12px;background:#fff8e6;color:#7a4b00;font:600 14px/1.4 sans-serif;text-decoration:none';el.appendChild(t)}
   ns.forEach(n=>{
-   const a=document.createElement('a');a.className='pin';a.href='noticias.html#'+encodeURIComponent(n.getAttribute('data-zz-item'));
+   const a=document.createElement('a');a.className='pin';a.href='noticias.html#'+encodeURIComponent(iid(n));
    const cv=n.querySelector('.cv').cloneNode(true);
    const bd=document.createElement('div');bd.className='bd';
    bd.innerHTML='<span class="date"></span><h3 class="nt"></h3><p class="ex"></p><span class="rm">Ver más</span>';

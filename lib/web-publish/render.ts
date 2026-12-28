@@ -211,8 +211,27 @@ function renderExtras(document: El, saved: string | undefined) {
   return extra;
 }
 
+// ---- Varias páginas: las claves de las páginas que no son index.html se guardan
+// como "<pagina>|<clave>" ("img:<pagina>|<clave>" para fotos). Las de index.html
+// no llevan prefijo (así siguen valiendo las claves ya guardadas).
+export const pagePrefix = (page?: string) => (!page || page === "index.html" ? "" : page + "|");
+export function pageRows(rows: SavedRow[], page?: string): SavedRow[] {
+  const P = pagePrefix(page);
+  const out: SavedRow[] = [];
+  rows.forEach((r) => {
+    const img = r.key.startsWith("img:");
+    const k = img ? r.key.slice(4) : r.key;
+    if (P) {
+      if (k.startsWith(P)) out.push({ key: (img ? "img:" : "") + k.slice(P.length), value: r.value });
+    } else if (!/\.html\|/.test(k)) out.push(r);
+  });
+  return out;
+}
+
 export type RenderOptions = {
   mode: "publish" | "edit";
+  // Página que se pinta (por defecto index.html).
+  page?: string;
   // Convierte la URL guardada de una foto (Supabase Storage) en la que se usa en
   // la página: en "publish" una ruta propia de la web (las fotos se suben junto
   // al HTML); en "edit" se deja tal cual.
@@ -227,7 +246,7 @@ export type RenderOptions = {
 export function renderSite(html: string, rows: SavedRow[], opts: RenderOptions) {
   const { document } = parseHTML(html);
   const map: Record<string, string> = {};
-  rows.forEach((r) => (map[r.key] = r.value));
+  pageRows(rows, opts.page).forEach((r) => (map[r.key] = r.value));
   const mediaUrl = opts.mediaUrl ?? ((u: string) => u);
 
   // Cualquier resto del script antiguo de Zenzia fuera (ya no se usa en la web pública).
@@ -240,6 +259,13 @@ export function renderSite(html: string, rows: SavedRow[], opts: RenderOptions) 
   });
   assignKeys(document);
   document.querySelectorAll("[data-zz-list]").forEach((list: El) => keyItems(list, list.getAttribute("data-zz-list")));
+  // Listas con interruptor (data-zz-flag, p. ej. «Mostrar en inicio»): "flag:<lista>.<id>" = "0" lo apaga.
+  document.querySelectorAll("[data-zz-list][data-zz-flag]").forEach((list: El) => {
+    const name = list.getAttribute("data-zz-list");
+    Array.from(list.children).forEach((it: El) => {
+      if (map[`flag:${name}.${it.getAttribute("data-zz-item")}`] === "0") it.classList.add("zz-flag-off");
+    });
+  });
   const extra = renderExtras(document, map.sections);
   apply(document, map, mediaUrl);
 
@@ -249,6 +275,8 @@ export function renderSite(html: string, rows: SavedRow[], opts: RenderOptions) 
     // Secciones ocultas y fotos sin poner: fuera. Marcas del editor: fuera.
     document.querySelectorAll('[data-zz-hidden="1"]').forEach((e: El) => e.remove());
     document.querySelectorAll("img[data-zz-ph]").forEach((i: El) => (i.closest("[data-zz-photo]") || i).remove());
+    // Los elementos de listas conservan su id (data-item) para enlaces como noticias.html#i0.
+    document.querySelectorAll("[data-zz-item]").forEach((it: El) => it.setAttribute("data-item", it.getAttribute("data-zz-item")));
     document.querySelectorAll("*").forEach((el: El) => {
       Array.from(el.attributes as { name: string }[])
         .map((a) => a.name)
@@ -260,7 +288,7 @@ export function renderSite(html: string, rows: SavedRow[], opts: RenderOptions) 
     const data = document.createElement("script");
     data.setAttribute("type", "application/json");
     data.setAttribute("id", "zz-editor-data");
-    data.textContent = JSON.stringify({ listTemplates, sections: extra }).replace(/</g, "\\u003c");
+    data.textContent = JSON.stringify({ listTemplates, sections: extra, page: opts.page ?? "index.html" }).replace(/</g, "\\u003c");
     document.body.appendChild(data);
     const s = document.createElement("script");
     s.setAttribute("src", opts.editorScript ?? "/zz/editor.js");

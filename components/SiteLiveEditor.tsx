@@ -47,12 +47,15 @@ export default function SiteLiveEditor({
   publishMode = false,
   publishedAt = null,
   lastEditAt = null,
+  pages = [],
 }: {
   siteUrl: string;
   companyId: string;
   publishMode?: boolean;
   publishedAt?: string | null;
   lastEditAt?: string | null;
+  // Páginas de la web (index.html primero), para elegir cuál editar.
+  pages?: { file: string; label: string }[];
 }) {
   const supabase = createClient();
   const [origin, setOrigin] = useState(() => (publishMode ? "" : new URL(siteUrl).origin));
@@ -68,6 +71,7 @@ export default function SiteLiveEditor({
   const fileInput = useRef<HTMLInputElement>(null);
   const pendingImageKey = useRef<string | null>(null);
   const [edit, setEdit] = useState(false);
+  const [page, setPage] = useState("index.html");
   const [version, setVersion] = useState(0);
   const [status, setStatus] = useState("");
   const [album, setAlbum] = useState<Category | null>(null);
@@ -151,6 +155,8 @@ export default function SiteLiveEditor({
         const { error } = await supabase.from("web_texts").upsert({ company_id: companyId, key: d.key, value: d.value, updated_at: new Date().toISOString() });
         flash(error ? `Error: ${error.message}` : "✓ Texto guardado");
         if (!error) setPending(true);
+      } else if (d.type === "zz-goto") {
+        if (pages.some((p) => p.file === d.page)) setPage(d.page);
       } else if (d.type === "zz-img") {
         pendingImageKey.current = d.key;
         setPicking(d.key);
@@ -280,7 +286,7 @@ export default function SiteLiveEditor({
   };
 
   const src = publishMode
-    ? `/api/mi-web/preview/index.html?${edit ? "edit=1&" : ""}v=${version}`
+    ? `/api/mi-web/preview/${page}?${edit ? "edit=1&" : ""}v=${version}`
     : `${siteUrl}/?${edit ? "zz_edit=1&" : ""}v=${version}`;
   const btn = "rounded-full border border-line px-4 py-2 text-sm font-medium text-ink transition hover:border-brand";
 
@@ -342,6 +348,21 @@ export default function SiteLiveEditor({
           </button>
         </div>
       </div>
+
+      {publishMode && pages.length > 1 && (
+        <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-slate">Página:</span>
+          {pages.map((p) => (
+            <button
+              key={p.file}
+              onClick={() => setPage(p.file)}
+              className={`rounded-full border px-3 py-1 ${page === p.file ? "border-brand bg-brand text-white" : "border-line text-ink hover:border-brand"}`}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      )}
 
       {publishMode && (
         <div className={`mb-3 rounded-xl px-4 py-2 text-sm ${publishError ? "bg-red-50 text-red-700" : pending ? "bg-amber-50 text-amber-800" : "bg-surface text-slate"}`}>

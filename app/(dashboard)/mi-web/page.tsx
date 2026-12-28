@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getCurrentCompanyId } from "@/lib/company";
 import { updateSiteContent, addService, removeService, toggleSitePublished } from "@/lib/actions/siteContent";
 import { getSiteTemplate } from "@/lib/site-templates/registry";
-import { hasSiteSource } from "@/lib/web-publish/source";
+import { hasSiteSource, listSiteFiles } from "@/lib/web-publish/source";
 import { Card, PageHeader, PrimaryButton } from "@/components/ui";
 
 // Módulo "Mi Web" (sitio_web): pensado para poder venderse suelto, sin el
@@ -26,6 +26,15 @@ export default async function MiWebPage() {
     // «Editar y publicar» (lib/web-publish): plantilla en el repo + sitio de Netlify.
     const publishMode = !!co.netlify_site_id && (await hasSiteSource(companyId));
     let lastEditAt: string | null = null;
+    // Páginas que se pueden editar (index.html primero; las legales al final).
+    const LABEL: Record<string, string> = { "index.html": "Inicio", "aviso-legal.html": "Aviso legal", "privacidad.html": "Privacidad", "cookies.html": "Cookies" };
+    const LEGAL = ["aviso-legal.html", "privacidad.html", "cookies.html"];
+    const pages = publishMode
+      ? (await listSiteFiles(companyId))
+          .filter((f) => f.endsWith(".html") && !f.includes("/"))
+          .sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : (LEGAL.includes(a) ? 1 : 0) - (LEGAL.includes(b) ? 1 : 0) || a.localeCompare(b)))
+          .map((f) => ({ file: f, label: LABEL[f] ?? f.replace(/\.html$/, "").replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase()) }))
+      : [];
     if (publishMode) {
       const { data: last } = await supabase
         .from("web_texts")
@@ -43,6 +52,7 @@ export default async function MiWebPage() {
         publishMode={publishMode}
         publishedAt={(co.web_published_at as string | null) ?? null}
         lastEditAt={lastEditAt}
+        pages={pages}
       />
     );
   }

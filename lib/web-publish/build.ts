@@ -18,8 +18,8 @@ export async function buildSite(companyId: string, rows: SavedRow[]): Promise<De
   for (const rel of await listSiteFiles(companyId)) {
     const body = await readSiteFile(companyId, rel);
     if (!body) continue;
-    if (rel === "index.html") {
-      const html = renderSite(body.toString("utf8"), rows, { mode: "publish", mediaUrl: mediaPath });
+    if (rel.endsWith(".html")) {
+      const html = renderSite(body.toString("utf8"), rows, { mode: "publish", mediaUrl: mediaPath, page: rel });
       files.push({ path: rel, body: Buffer.from(html, "utf8") });
     } else {
       files.push({ path: rel, body });

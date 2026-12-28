@@ -19,7 +19,12 @@
   var PH = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="#e8edf3"/><text x="50%" y="50%" font-family="sans-serif" font-size="30" fill="#6b7a8c" text-anchor="middle">Pulsa para poner una foto</text></svg>');
   var EXTRA = Array.isArray(DATA.sections) ? DATA.sections : [];
 
-  function post(msg) { if (window.parent !== window) window.parent.postMessage(msg, location.origin); }
+  // Páginas que no son la de inicio: sus claves llevan delante "<pagina>|".
+  var PREFIX = DATA.page && DATA.page !== 'index.html' ? DATA.page + '|' : '';
+  function post(msg) {
+    if (msg.key && PREFIX) msg.key = PREFIX + msg.key;
+    if (window.parent !== window) window.parent.postMessage(msg, location.origin);
+  }
 
   // ---- Mismas reglas de claves que el servidor (para los elementos nuevos de listas) ----
   function isLeaf(el) {
@@ -143,6 +148,24 @@
       post({ type: 'zz-text', key: 'list:' + list.getAttribute('data-zz-list'), value: listOrder(list) });
     }, true);
     it.appendChild(del);
+    // Interruptor de la lista (p. ej. «Mostrar en inicio»).
+    var flag = list.getAttribute('data-zz-flag');
+    if (flag) {
+      var lab = document.createElement('label');
+      lab.setAttribute('data-zz-ui', '1');
+      lab.style.cssText = 'position:absolute;top:8px;left:8px;z-index:41;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);font:600 12px/1 sans-serif;color:#123;cursor:pointer;white-space:nowrap';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !it.classList.contains('zz-flag-off');
+      cb.style.cssText = 'margin:0;width:14px;height:14px';
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(flag));
+      cb.addEventListener('change', function () {
+        it.classList.toggle('zz-flag-off', !cb.checked);
+        post({ type: 'zz-text', key: 'flag:' + list.getAttribute('data-zz-list') + '.' + it.getAttribute('data-zz-item'), value: cb.checked ? '1' : '0' });
+      });
+      it.appendChild(lab);
+    }
     it.querySelectorAll('[data-zz]').forEach(makeEditable);
   }
 
@@ -154,6 +177,7 @@
       '[data-zz]:focus{outline:2px solid #2f9ce0;background:rgba(47,156,224,.08)}' +
       '[data-zz-img]{outline:3px dashed rgba(47,156,224,.9);outline-offset:-3px;cursor:pointer}' +
       '[data-zz-block]{position:relative}' +
+      '.zz-flag-off{opacity:.6}' +
       '*{animation-play-state:paused}' +
       '.reveal,[class*="reveal"]{opacity:1!important;transform:none!important}' +
       '.zz-add{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 0;position:relative;z-index:40}';
@@ -305,6 +329,8 @@
 
     // Nada navega: los clics editan. Las imágenes se sustituyen desde Zenzia.
     document.addEventListener('click', function (e) {
+      var go = e.target.closest('[data-zz-goto]');
+      if (go) { e.preventDefault(); e.stopPropagation(); post({ type: 'zz-goto', page: go.getAttribute('data-zz-goto') }); return; }
       if (e.target.closest('[data-zz-ui]')) return;
       var card = e.target.closest(ALBUM);
       if (card) { e.preventDefault(); e.stopPropagation(); post({ type: 'zz-album', slug: card.getAttribute('data-zz-album') || card.getAttribute('data-category') }); return; }

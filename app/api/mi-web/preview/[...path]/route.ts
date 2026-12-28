@@ -37,10 +37,10 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ path: strin
   const body = await readSiteFile(companyId, rel);
   if (!body) return new NextResponse("No encontrado", { status: 404, headers: HEADERS });
 
-  if (rel === "index.html") {
+  if (rel.endsWith(".html")) {
     const { data: rows } = await supabase.from("web_texts").select("key, value").eq("company_id", companyId);
     const edit = req.nextUrl.searchParams.get("edit") === "1";
-    const html = renderSite(body.toString("utf8"), rows ?? [], { mode: edit ? "edit" : "publish", inZenzia: true });
+    const html = renderSite(body.toString("utf8"), rows ?? [], { mode: edit ? "edit" : "publish", inZenzia: true, page: rel });
     return new NextResponse(html, { headers: { ...HEADERS, "Content-Type": "text/html; charset=utf-8" } });
   }
 
