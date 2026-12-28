@@ -156,6 +156,12 @@ export default async function NuevoContactoPage() {
               </div>
               )}
 
+<Select name="billing_frequency" defaultValue="" className="w-full">
+                <option value="">Periodo de facturación…</option>
+                <option value="mensual">Mensual</option>
+                <option value="anual">Anual</option>
+              </Select>
+
               <Input name="pueblo" placeholder="Pueblo" className="w-full" />
             </>
           )}

@@ -305,8 +305,15 @@ export default async function ContactoDetailPage(props: { params: Promise<{ id: 
 
         {showAcademia ? (
           <Card className="mb-6">
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate">Pueblo</h2>
-            <Input name="pueblo" placeholder="Pueblo" defaultValue={pueblo} className="w-full" />
+            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate">Facturación y pueblo</h2>
+            <div className="space-y-2">
+              <Select name="billing_frequency" defaultValue={billingFrequency} className="w-full">
+                <option value="">Periodo de facturación…</option>
+                <option value="mensual">Mensual</option>
+                <option value="anual">Anual</option>
+              </Select>
+              <Input name="pueblo" placeholder="Pueblo" defaultValue={pueblo} className="w-full" />
+            </div>
           </Card>
         ) : (
           <Card className="mb-6">
