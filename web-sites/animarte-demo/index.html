@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnimArte Animaciones · Animación de comuniones, cumpleaños y bodas en Sevilla</title>
+<meta name="description" content="Animación infantil para comuniones, cumpleaños y bodas en Sevilla y provincia: Grand Prix, Mini Chef, Glitter, Beauty Party, miniferia, mesas de chuches y decoración con globos.">
+<link rel="icon" href="img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito:wght@400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFF8EE;--ink:#2B1B3D;--mut:#6B5D78;--pink:#E6307A;--sun:#FFC93C;--sky:#22B5D6;--lime:#7DBB3F;--ora:#FF7A2F;--vio:#8E5BD9;--line:#EDE2D2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body,main{overflow-x:clip}
+body{font-family:Nunito,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.05;letter-spacing:-.02em}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 16px Nunito;padding:15px 26px;border-radius:999px;text-decoration:none;border:2px solid var(--ink);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.btn-main{background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:0 5px 0 #a81d57}
+.btn-main:hover{transform:translateY(2px);box-shadow:0 3px 0 #a81d57}
+.btn-ghost{background:transparent}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn svg{width:20px;height:20px;fill:currentColor}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,248,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:58px;height:58px}
+.brand b{font:800 20px 'Bricolage Grotesque';display:block;line-height:1}
+.brand small{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.menu{display:flex;gap:28px;font-weight:700;font-size:15px}
+.menu a{text-decoration:none;position:relative}
+.menu a:after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:3px;border-radius:3px;background:var(--sun);transition:right .25s}
+.menu a:hover:after{right:0}
+.nav .btn{padding:11px 20px;font-size:15px}
+/* hero */
+.hero{position:relative;padding:70px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(125,187,63,.2)}
+.hero h1{font-size:clamp(44px,6.2vw,78px);font-weight:800;margin:22px 0 10px}
+.hero h1 em{font-style:normal;position:relative;white-space:nowrap}
+.hero h1 em:before{content:"";position:absolute;left:-4px;right:-4px;bottom:6px;height:.32em;background:var(--sun);z-index:-1;border-radius:6px;transform:rotate(-1.2deg)}
+.hero .hand{font-size:34px;color:var(--pink);transform:rotate(-2deg);display:inline-block}
+.hero p.lead{font-size:19px;color:var(--mut);max-width:520px;margin:16px 0 30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.facts{display:flex;gap:30px;margin-top:38px;flex-wrap:wrap}
+.facts div{font-size:14px;color:var(--mut)}
+.facts b{display:block;font:800 26px 'Bricolage Grotesque';color:var(--ink)}
+.collage{position:relative;height:600px}
+.pol{position:absolute;background:#fff;padding:10px 10px 38px;border-radius:6px;box-shadow:0 18px 40px rgba(43,27,61,.18)}
+.pol img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.pol span{position:absolute;left:0;right:0;bottom:7px;text-align:center;font:700 22px Caveat;color:var(--ink)}
+.p1{width:240px;height:300px;left:0;top:30px;transform:rotate(-6deg);z-index:3}
+.p2{width:230px;height:280px;right:0;top:0;transform:rotate(5deg)}
+.p3{width:270px;height:240px;right:12%;bottom:0;transform:rotate(2deg);z-index:2}
+.p4{width:180px;height:200px;left:3%;bottom:10px;transform:rotate(-4deg)}
+.tape{position:absolute;width:90px;height:26px;background:rgba(255,201,60,.75);top:-12px;left:50%;margin-left:-45px;transform:rotate(-3deg)}
+.splash{position:absolute;z-index:-1;filter:blur(.3px);opacity:.9}
+/* marquee */
+.strip{background:var(--ink);color:#fff;overflow:hidden;padding:16px 0;transform:rotate(-1.2deg);margin:0 -20px}
+.strip div{display:flex;gap:44px;white-space:nowrap;animation:mq 30s linear infinite;font:800 22px 'Bricolage Grotesque'}
+.strip span:nth-child(3n+1){color:var(--sun)}.strip span:nth-child(3n+2){color:#ff8fbd}.strip span:nth-child(3n){color:#7fdcf0}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:100px 0}
+.kick{font:700 13px Nunito;letter-spacing:.22em;text-transform:uppercase;color:var(--pink)}
+.h2{font-size:clamp(34px,4.4vw,54px);font-weight:800;margin:10px 0 14px}
+.sub{color:var(--mut);font-size:18px;max-width:620px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+/* services */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc{background:#fff;border:1.5px solid var(--line);border-radius:24px;overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.svc:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 20px 40px rgba(43,27,61,.12)}
+.svc .ph{height:210px;display:grid;grid-template-rows:202px;gap:4px;padding:4px;overflow:hidden}
+.svc .ph img{width:100%;height:202px;object-fit:cover;border-radius:18px 18px 4px 4px}
+.svc .ph.two{grid-template-columns:1fr 1fr}.svc .ph.two img:first-child{border-radius:18px 4px 4px 4px}.svc .ph.two img:last-child{border-radius:4px 18px 4px 4px}
+.svc .ph.three{grid-template-columns:1fr 1fr 1fr}.svc .ph.three img{border-radius:4px}.svc .ph.three img:first-child{border-radius:18px 4px 4px 4px}.svc .ph.three img:last-child{border-radius:4px 18px 4px 4px}
+.svc .bd{padding:22px 24px 26px;flex:1;display:flex;flex-direction:column}
+.svc h3{font-size:25px;font-weight:800;display:flex;align-items:center;gap:10px}
+.svc h3 i{width:12px;height:12px;border-radius:50%;flex:none}
+.svc p{color:var(--mut);margin-top:8px;font-size:15.5px;flex:1}
+.svc .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.svc .meta span{font-size:12.5px;font-weight:700;background:var(--paper);border-radius:999px;padding:5px 12px}
+.svc.mini{flex-direction:row;align-items:center}
+.svc.mini .ico{width:86px;height:86px;flex:none;margin:20px 0 20px 22px;border-radius:22px;display:grid;place-items:center;font-size:40px}
+.svc.mini .bd{padding:20px 22px}
+.svc.mini h3{font-size:21px}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+/* miniferia */
+.feria{background:#fff;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);position:relative}
+.feria .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.games figure{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3}
+.games img{width:100%;height:100%;object-fit:cover}
+.games figcaption{position:absolute;left:10px;bottom:10px;background:#fff;border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px}
+.games figure:nth-child(odd){transform:rotate(-1.5deg)}.games figure:nth-child(even){transform:rotate(1.5deg) translateY(14px)}
+.list{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 30px}
+.list span{border:1.5px dashed var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14.5px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pack{border-radius:18px;padding:18px 16px;color:#fff}
+.pack b{font:800 20px 'Bricolage Grotesque';display:block}
+.pack small{opacity:.9;font-size:13.5px}
+/* events */
+.events{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ev{border-radius:24px;padding:30px 26px;position:relative;overflow:hidden;min-height:220px}
+.ev .em{font-size:44px}
+.ev h3{font-size:26px;font-weight:800;margin:14px 0 6px}
+.ev p{font-size:15px}
+/* about */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.ab-ph{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ab-ph img{border-radius:20px;width:100%;height:290px;object-fit:cover}
+.ab-ph img:nth-child(2){margin-top:44px}
+.vals{display:grid;gap:16px;margin-top:26px}
+.vals>div{display:flex;gap:14px;align-items:flex-start}
+.vals i{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:22px}
+.vals b{display:block;font-size:17px}
+.vals span{color:var(--mut);font-size:15px}
+/* contact */
+.contact{background:var(--ink);color:#fff;border-radius:36px;padding:70px 60px;display:grid;grid-template-columns:1fr 1.1fr;gap:60px;position:relative;overflow:hidden}
+.contact .kick{color:var(--sun)}
+.contact .sub{color:rgba(255,255,255,.72)}
+.contact .h2 .hand{color:#ff8fbd;font-size:1.1em}
+.info{margin-top:30px;display:grid;gap:14px}
+.info a,.info div{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:17px}
+.info i{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-style:normal}
+form{background:#fff;color:var(--ink);border-radius:26px;padding:32px;display:grid;gap:14px;position:relative;z-index:1}
+form h3{font-size:24px;font-weight:800}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:13px;font-weight:700;display:grid;gap:6px}
+input,select,textarea{font:600 15px Nunito;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pink)}
+textarea{resize:vertical;min-height:84px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;font-weight:600}
+.chips input{display:none}
+.chips span{border:1.5px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13.5px;cursor:pointer;transition:.15s}
+.chips input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+form .btn{justify-content:center;border:0}
+form small{color:var(--mut);font-size:12.5px;text-align:center}
+footer{padding:50px 0 40px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .brand img{width:46px;height:46px}
+.soc{display:flex;gap:10px}
+.soc a{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center}
+.soc svg{width:18px;height:18px;fill:var(--ink)}
+.wa{position:fixed;right:22px;bottom:22px;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45);z-index:30;transition:transform .2s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:32px;height:32px;fill:#fff}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:980px){
+ .menu{display:none}
+ .hero .wrap,.feria .wrap,.about .wrap,.contact{grid-template-columns:1fr}
+ .collage{height:460px;max-width:520px;margin:0 auto;width:100%}
+ .grid,.extras{grid-template-columns:1fr 1fr}
+ .events{grid-template-columns:1fr 1fr}
+ .contact{padding:44px 26px}
+}
+@media(max-width:620px){
+ .nav .btn span{display:none}
+ .grid,.extras,.events,.packs{grid-template-columns:1fr}
+ .row{grid-template-columns:1fr}
+ .collage{height:470px}.p1{width:165px;height:210px}.p2{width:160px;height:200px}.p3{width:185px;height:170px;right:4%}.p4{width:135px;height:150px}
+ section{padding:70px 0}
+ .hero{padding:40px 0 60px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#"><img src="img/logo.png" alt="AnimArte Animaciones"><div><b>AnimArte</b><small>Animaciones</small></div></a>
+  <nav class="menu"><a href="#servicios">Animaciones</a><a href="#miniferia">Miniferia</a><a href="#eventos">Eventos</a><a href="#nosotros">Nosotros</a></nav>
+  <a class="btn btn-main" href="#reserva"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14z"/></svg><span>Reserva tu fecha</span></a>
+ </div>
+</header>
+
+<section class="hero">
+ <svg class="splash" style="left:-80px;top:40px;width:340px" viewBox="0 0 200 200"><path fill="#FFC93C" opacity=".35" d="M41 25c25-21 71-24 98-4 28 21 49 52 39 87-9 33-39 62-75 70-37 8-80-9-93-45C-3 99 15 47 41 25z"/></svg>
+ <svg class="splash" style="right:-60px;bottom:30px;width:300px" viewBox="0 0 200 200"><path fill="#22B5D6" opacity=".22" d="M52 18c33-16 82-8 110 18 26 25 34 66 16 98-19 33-62 56-101 50C38 178 6 141 3 101 0 63 20 33 52 18z"/></svg>
+ <div class="wrap">
+  <div>
+   <span class="tag"><i></i>Abrimos agenda 2027 · Sevilla y provincia</span>
+   <h1>Que los peques<br>lo pasen <em>en grande</em></h1>
+   <span class="hand">y tú disfrutes de la fiesta</span>
+   <p class="lead">Animación para comuniones, cumpleaños y bodas. Llegamos con monitores, juegos y todo el material, lo montamos y nos encargamos de los niños de principio a fin.</p>
+   <div class="cta">
+    <a class="btn btn-main" href="#reserva">Pide tu presupuesto</a>
+    <a class="btn btn-ghost" href="#servicios">Ver animaciones</a>
+   </div>
+   <div class="facts">
+    <div><b>+10</b>animaciones distintas</div>
+    <div><b>2 h</b>de diversión sin parar</div>
+    <div><b>A medida</b>de tu celebración</div>
+   </div>
+  </div>
+  <div class="collage">
+   <figure class="pol p1"><div class="tape"></div><img src="img/glitter-1.jpg" alt="Maquillaje glitter infantil"><span>Glitter ✨</span></figure>
+   <figure class="pol p2"><img src="img/beauty-mascarillas.jpg" alt="Beauty Party para niñas"><span>Beauty Party</span></figure>
+   <figure class="pol p3"><div class="tape" style="background:rgba(34,181,214,.55)"></div><img src="img/gp-1.jpg" alt="Juegos Grand Prix en una comunión"><span>Grand Prix</span></figure>
+   <figure class="pol p4"><img src="img/chef-2.jpg" alt="Taller de cocina infantil"><span>Mini Chef</span></figure>
+  </div>
+ </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div>
+ <span>Grand Prix</span><span>Mini Chef</span><span>Glitter Party</span><span>Beauty Party</span><span>Miniferia</span><span>Mesa de chuches</span><span>Juegos de agua</span><span>Taller de pulseras</span><span>Hora loca</span>
+ <span>Grand Prix</span><span>Mini Chef</span><span>Glitter Party</span><span>Beauty Party</span><span>Miniferia</span><span>Mesa de chuches</span><span>Juegos de agua</span><span>Taller de pulseras</span><span>Hora loca</span>
+</div></div>
+
+<section id="servicios">
+ <div class="wrap">
+  <div class="head rv">
+   <div><div class="kick">Nuestras animaciones</div><h2 class="h2">Elige la diversión</h2><p class="sub">Cada animación dura unas 2 horas e incluye monitores, material y montaje. Las combinamos como quieras según la edad de los niños y el tipo de fiesta.</p></div>
+   <a class="btn btn-ghost" href="#reserva">Pedir presupuesto</a>
+  </div>
+  <div class="grid">
+   <article class="svc rv">
+    <div class="ph three"><img src="img/gp-1.jpg" alt=""><img src="img/gp-2.jpg" alt=""><img src="img/gp-3.jpg" alt=""></div>
+    <div class="bd"><h3><i style="background:var(--sky)"></i>Grand Prix</h3><p>Pruebas por equipos, carreras y retos para que todos compitan, se rían y acaben con medalla. El favorito de las comuniones.</p><div class="meta"><span>2 horas</span><span>Por equipos</span><span>Peluche de regalo</span></div></div>
+   </article>
+   <article class="svc rv">
+    <div class="ph three"><img src="img/agua-1.jpg" alt=""><img src="img/agua-2.jpg" alt=""><img src="img/agua-3.jpg" alt=""></div>
+    <div class="bd"><h3><i style="background:#3FA9F5"></i>Grand Prix acuático</h3><p>La versión de verano: pruebas con agua, cubos y pistolas para refrescar las fiestas de mayo y junio.</p><div class="meta"><span>2 horas</span><span>Verano</span><span>Al aire libre</span></div></div>
+   </article>
+   <article class="svc rv">
+    <div class="ph three"><img src="img/chef-1.jpg" alt=""><img src="img/chef-2.jpg" alt=""><img src="img/chef-3.jpg" alt=""></div>
+    <div class="bd"><h3><i style="background:var(--ora)"></i>Mini Chef</h3><p>Taller de cocina con delantal y gorro: los niños preparan y decoran su propio menú. Pensado para grupos de hasta 20.</p><div class="meta"><span>1 h 30 min</span><span>Hasta 20 niños</span><span>Cumpleaños</span></div></div>
+   </article>
+   <article class="svc rv">
+    <div class="ph two"><img src="img/glitter-2.jpg" alt=""><img src="img/glitter-3.jpg" alt=""></div>
+    <div class="bd"><h3><i style="background:var(--vio)"></i>Mesa Glitter</h3><p>Maquillaje con purpurina, gemas y colores para niños y mayores. Una o dos monitoras durante 2 horas.</p><div class="meta"><span>1 o 2 monitoras</span><span>2 horas</span><span>Niños y adultos</span></div></div>
+   </article>
+   <article class="svc rv">
+    <div class="ph two"><img src="img/beauty-mesa.jpg" alt=""><img src="img/beauty-grupo.jpg" alt=""></div>
+    <div class="bd"><h3><i style="background:var(--pink)"></i>Beauty Party</h3><p>Un spa de mentira con mascarillas, batas, uñas y peinados. Elige la opción con glitter o sin él.</p><div class="meta"><span>Con o sin glitter</span><span>Decoración incluida</span></div></div>
+   </article>
+   <article class="svc rv">
+    <div class="ph two"><img src="img/chuches-1.jpg" alt=""><img src="img/chuches-2.jpg" alt=""></div>
+    <div class="bd"><h3><i style="background:var(--lime)"></i>Mesa de chuches y dulces</h3><p>Diseñada con la temática que quieras, de su equipo de fútbol a su personaje favorito. Montaje y decoración incluidos.</p><div class="meta"><span>Diseño personalizado</span><span>Extras a elegir</span></div></div>
+   </article>
+  </div>
+  <div class="extras">
+   <article class="svc mini rv"><div class="ico" style="background:#FFE9A8">🎈</div><div class="bd"><h3>Decoración con globos</h3><p>Arcos, columnas y photocall a juego con tu fiesta.</p></div></article>
+   <article class="svc mini rv"><div class="ico" style="background:#FFD6E6">🍿</div><div class="bd"><h3>Palomitas y algodón</h3><p>Carrito con monitor, desde 1 hora, para todo tipo de eventos.</p></div></article>
+   <article class="svc mini rv"><div class="ico" style="background:#D4F1F8">📿</div><div class="bd"><h3>Taller de pulseras</h3><p>Cada niño diseña y se lleva su pulsera de recuerdo.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="feria" id="miniferia">
+ <div class="wrap">
+  <div class="games rv">
+   <figure><img src="img/juego-1.jpg" alt=""><figcaption>4 en raya gigante</figcaption></figure>
+   <figure><img src="img/juego-2.jpg" alt=""><figcaption>Lanza hachas</figcaption></figure>
+   <figure><img src="img/juego-3.jpg" alt=""><figcaption>Bolos</figcaption></figure>
+   <figure><img src="img/juego-4.jpg" alt=""><figcaption>Pesca tu premio</figcaption></figure>
+  </div>
+  <div class="rv">
+   <div class="kick">Miniferia</div>
+   <h2 class="h2">Una feria entera en tu celebración</h2>
+   <p class="sub">Puestos de juegos de toda la vida para que los niños vayan de uno a otro. Montaje rápido y seguro, en interior o exterior.</p>
+   <div class="list"><span>4 en raya</span><span>Lanza hachas</span><span>Tiros a canasta</span><span>Tiros a portería</span><span>Tiros al payaso</span><span>Tiro con arco</span><span>Mini baloncesto</span><span>Tiros a diana</span><span>Bolos</span><span>Puesto de patos</span><span>Tira latas</span><span>Explota globos</span></div>
+   <div class="packs">
+    <div class="pack" style="background:var(--sky)"><b>Básico</b><small>3 o 4 puestos</small></div>
+    <div class="pack" style="background:var(--pink)"><b>Deluxe</b><small>7 u 8 puestos</small></div>
+    <div class="pack" style="background:var(--ora)"><b>Premium</b><small>Todos los puestos</small></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="eventos">
+ <div class="wrap">
+  <div class="head rv"><div><div class="kick">Para cada celebración</div><h2 class="h2">Nos adaptamos a tu fiesta</h2><p class="sub">Dinos qué celebras, cuántos niños vienen y qué edades tienen, y te proponemos la combinación ideal.</p></div></div>
+  <div class="events">
+   <div class="ev rv" style="background:#FFE9A8"><div class="em">⛪</div><h3>Comuniones</h3><p>Grand Prix, miniferia y glitter para que los niños disfruten mientras los mayores comen tranquilos.</p></div>
+   <div class="ev rv" style="background:#FFD6E6"><div class="em">🎂</div><h3>Cumpleaños</h3><p>Mini Chef, Beauty Party o fiesta temática con mesa de chuches a juego.</p></div>
+   <div class="ev rv" style="background:#D4F1F8"><div class="em">💍</div><h3>Bodas</h3><p>Zona infantil con monitores durante el banquete y la barra libre, y hora loca para todos.</p></div>
+   <div class="ev rv" style="background:#E2F2D0"><div class="em">🍼</div><h3>Bautizos y más</h3><p>Talleres, palomitas, algodón de azúcar y decoración para cualquier evento.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="about" id="nosotros" style="padding-top:20px">
+ <div class="wrap">
+  <div class="ab-ph rv"><img src="img/beauty-mascarillas.jpg" alt=""><img src="img/glitter-4.jpg" alt=""></div>
+  <div class="rv">
+   <div class="kick">Quiénes somos</div>
+   <h2 class="h2">Hacemos que su día brille</h2>
+   <p class="sub">En AnimArte llevamos la fiesta a comuniones, cumpleaños y bodas de Sevilla y su provincia. Tú nos cuentas tu idea y nosotros la convertimos en una animación a medida.</p>
+   <div class="vals">
+    <div><i style="background:#FFE9A8">👧</i><div><b>Monitores con experiencia</b><span>Cuidan, animan y se ocupan de los niños todo el tiempo.</span></div></div>
+    <div><i style="background:#FFD6E6">🎨</i><div><b>Todo a tu medida</b><span>La temática, los colores y los juegos los eliges tú.</span></div></div>
+    <div><i style="background:#D4F1F8">🚚</i><div><b>Lo llevamos y lo montamos</b><span>Material incluido, montaje rápido y recogida al terminar.</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="reserva" style="padding-top:30px">
+ <div class="wrap">
+  <div class="contact rv">
+   <div>
+    <div class="kick">Reserva tu fecha</div>
+    <h2 class="h2">¿Celebras algo? <span class="hand">¡Cuéntanoslo!</span></h2>
+    <p class="sub">Rellena el formulario y te contestamos por WhatsApp con una propuesta y el presupuesto. Las fechas de mayo y junio vuelan.</p>
+    <div class="info">
+     <a href="https://wa.me/34690250250"><i>💬</i>690 250 250</a>
+     <a href="https://www.instagram.com/animarteanimaciones_/" target="_blank" rel="noopener"><i>📸</i>@animarteanimaciones_</a>
+     <div><i>📍</i>Sevilla y provincia</div>
+    </div>
+   </div>
+   <form id="f">
+    <h3>Pide tu presupuesto</h3>
+    <div class="row">
+     <label>Tu nombre<input name="n" required placeholder="Nombre"></label>
+     <label>Tipo de evento<select name="e"><option>Comunión</option><option>Cumpleaños</option><option>Boda</option><option>Bautizo</option><option>Otro evento</option></select></label>
+    </div>
+    <div class="row">
+     <label>Fecha<input name="d" type="date"></label>
+     <label>Nº de niños aprox.<input name="k" type="number" min="1" placeholder="20"></label>
+    </div>
+    <label>¿Qué te interesa?</label>
+    <div class="chips">
+     <label><input type="checkbox" name="s" value="Grand Prix"><span>Grand Prix</span></label>
+     <label><input type="checkbox" name="s" value="Mini Chef"><span>Mini Chef</span></label>
+     <label><input type="checkbox" name="s" value="Mesa Glitter"><span>Glitter</span></label>
+     <label><input type="checkbox" name="s" value="Beauty Party"><span>Beauty Party</span></label>
+     <label><input type="checkbox" name="s" value="Miniferia"><span>Miniferia</span></label>
+     <label><input type="checkbox" name="s" value="Mesa de chuches"><span>Mesa de chuches</span></label>
+     <label><input type="checkbox" name="s" value="Decoración con globos"><span>Globos</span></label>
+     <label><input type="checkbox" name="s" value="Palomitas / algodón"><span>Palomitas</span></label>
+    </div>
+    <label>Lugar y comentarios<textarea name="m" placeholder="Pueblo, salón o finca, edades de los niños…"></textarea></label>
+    <button class="btn btn-main" type="submit"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Enviar por WhatsApp</button>
+    <small>Te responderemos lo antes posible.</small>
+   </form>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <a class="brand" href="#"><img src="img/logo.png" alt=""><div><b>AnimArte</b><small>Animaciones</small></div></a>
+  <span>Animación de eventos en Sevilla y provincia · 690 250 250</span>
+  <div class="soc">
+   <a href="https://www.instagram.com/animarteanimaciones_/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2z"/></svg></a>
+   <a href="https://wa.me/34690250250" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg></a>
+  </div>
+ </div>
+</footer>
+
+<a class="wa" href="https://wa.me/34690250250?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20vuestras%20animaciones" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg></a>
+
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim();
+ const s=[...f.querySelectorAll('[name=s]:checked')].map(x=>x.value).join(', ');
+ const d=v('d')?new Date(v('d')+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}):'';
+ const t=['Hola AnimArte, soy '+v('n')+'.','Evento: '+v('e')+(d?' · '+d:''),v('k')?'Niños: '+v('k'):'',s?'Me interesa: '+s:'',v('m')].filter(Boolean).join('\n');
+ window.open('https://wa.me/34690250250?text='+encodeURIComponent(t),'_blank')});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+</script>
+</body>
+</html>
