@@ -101,7 +101,8 @@
  </div>
 </section>
 <script>
-fetch('https://app.zenzia.es/api/cursos/aea099f4-576c-45bc-aeb6-5e19ce35176b').then(r=>r.ok?r.json():null).then(d=>{
+// Plazas en directo desde Zenzia (función pública public_courses; clave pública de solo lectura).
+fetch('https://fztomfxebxovgqahkqsy.supabase.co/rest/v1/rpc/public_courses',{method:'POST',headers:{apikey:'sb_publishable_xP24V2ahFJDonoeqoC2wiw_0Ina4oUO','Content-Type':'application/json'},body:JSON.stringify({p_company:'aea099f4-576c-45bc-aeb6-5e19ce35176b'})}).then(r=>r.ok?r.json():null).then(c=>c&&{courses:c}).then(d=>{
  if(!d||!d.courses||!d.courses.length)return;
  const el=document.getElementById('plz'),e=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
  el.innerHTML=d.courses.map(c=>{const full=c.free<=0,pct=c.seats?Math.round((c.seats-c.free)/c.seats*100):100;
