@@ -227,7 +227,7 @@ export default async function ContactosPage(props: { searchParams: Promise<{ q?:
                   <th className={`${thEl} hidden sm:table-cell`}>Curso</th>
                   <th className={`${thEl} hidden sm:table-cell`}>Asignaturas</th>
                   <th className={`${thEl} hidden sm:table-cell`}>Pago</th>
-                  <th className={`${thEl} hidden sm:table-cell`}>Pueblo</th>
+                  <th className={`${thEl} hidden sm:table-cell`}>{cursosMod ? "Provincia" : "Pueblo"}</th>
                 </>
               )}
               {!showAcademia && <th className={`${thEl} hidden sm:table-cell`}>Alta</th>}
@@ -299,7 +299,7 @@ export default async function ContactosPage(props: { searchParams: Promise<{ q?:
                         )}
                       </td>
                       <td className={`${tdEl} hidden sm:table-cell`}>
-                        {c.custom_fields?.pueblo || <span className="text-slate/50">—</span>}
+                        {(cursosMod ? c.custom_fields?.province : c.custom_fields?.pueblo) || <span className="text-slate/50">—</span>}
                       </td>
                     </>
                   )}

@@ -162,7 +162,11 @@ export default async function NuevoContactoPage() {
                 <option value="anual">Anual</option>
               </Select>
 
-              <Input name="pueblo" placeholder="Pueblo" className="w-full" />
+              {hasCourses ? (
+                <Input name="province" placeholder="Provincia" className="w-full" />
+              ) : (
+                <Input name="pueblo" placeholder="Pueblo" className="w-full" />
+              )}
             </>
           )}
 

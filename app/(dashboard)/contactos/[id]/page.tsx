@@ -40,7 +40,9 @@ export default async function ContactoDetailPage(props: { params: Promise<{ id: 
   const contactedVia: string = contact.custom_fields?.contacted_via ?? "";
   const curso: string = contact.custom_fields?.curso ?? "";
   const subjectList: string[] = contact.custom_fields?.subjects ?? [];
-  const pueblo: string = contact.custom_fields?.pueblo ?? "";
+  // Academias con Cursos (oposiciones): provincia en lugar de pueblo.
+  const useProvince = !!(await supabase.from("company_modules").select("module_key").eq("company_id", companyId).eq("module_key", "cursos").eq("enabled", true).maybeSingle()).data;
+  const pueblo: string = (useProvince ? contact.custom_fields?.province : contact.custom_fields?.pueblo) ?? "";
   const taxId: string = contact.custom_fields?.tax_id ?? "";
   const billingAddress: string = contact.custom_fields?.billing_address ?? "";
   const postalCode: string = contact.custom_fields?.postal_code ?? "";
@@ -305,14 +307,14 @@ export default async function ContactoDetailPage(props: { params: Promise<{ id: 
 
         {showAcademia ? (
           <Card className="mb-6">
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate">Facturación y pueblo</h2>
+            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate">{useProvince ? "Facturación y provincia" : "Facturación y pueblo"}</h2>
             <div className="space-y-2">
               <Select name="billing_frequency" defaultValue={billingFrequency} className="w-full">
                 <option value="">Periodo de facturación…</option>
                 <option value="mensual">Mensual</option>
                 <option value="anual">Anual</option>
               </Select>
-              <Input name="pueblo" placeholder="Pueblo" defaultValue={pueblo} className="w-full" />
+              <Input name={useProvince ? "province" : "pueblo"} placeholder={useProvince ? "Provincia" : "Pueblo"} defaultValue={pueblo} className="w-full" />
             </div>
           </Card>
         ) : (
