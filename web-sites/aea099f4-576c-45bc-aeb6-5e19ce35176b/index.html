@@ -111,11 +111,12 @@ fetch('https://fztomfxebxovgqahkqsy.supabase.co/rest/v1/rpc/public_courses',{met
   return '<div class="plc'+(full?' full':'')+'">'+(K[c.kind]?'<span class="tag">'+K[c.kind]+'</span>':'')+'<h3>'+e(c.name)+'</h3>'+(when?'<p><b>'+when+'</b></p>':'')+(c.description?'<p>'+e(c.description)+'</p>':'')+
   '<div class="left">'+(full?'<b>Completo</b>':'<b>'+c.free+'</b>'+(c.free==1?'plaza libre':'plazas libres')+' de '+c.seats)+'</div>'+
   '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
-  (full?'<a class="btn b-ghost" href="#reserva">Lista de espera</a>':'<a class="btn b-gold" href="#reserva">Reservar plaza</a>')+'</div>'}).join('');
+  (full?'<a class="btn b-ghost" href="#reserva">Lista de espera</a>':'<a class="btn b-gold" href="#reserva" data-curso="Inscripción en '+e(c.name)+'">Reservar plaza</a>')+'</div>'}).join('');
  document.getElementById('plazas').hidden=false;
  const sel=document.querySelector('#fres select[name=interes]');
- if(sel)d.courses.filter(c=>c.free>0).reverse().forEach(c=>sel.insertAdjacentHTML('afterbegin','<option>Plaza en '+e(c.name)+'</option>'));
+ if(sel)d.courses.filter(c=>c.free>0).reverse().forEach(c=>sel.options[0].insertAdjacentHTML('afterend','<option>Inscripción en '+e(c.name)+'</option>'));
  if(sel)sel.selectedIndex=0;
+ el.querySelectorAll('[data-curso]').forEach(a=>a.addEventListener('click',()=>{sel.value=a.dataset.curso}));
 }).catch(()=>{});
 </script>
 
@@ -185,7 +186,7 @@ fetch('https://fztomfxebxovgqahkqsy.supabase.co/rest/v1/rpc/public_courses',{met
    <input type="hidden" name="form-name" value="reserva"><p hidden><label>No rellenar<input name="bot-field"></label></p>
    <div class="two"><label>Nombre<input name="nombre" required></label><label>Teléfono<input name="telefono" type="tel" required></label></div>
    <label>Email<input name="email" type="email" required></label>
-   <label>Me interesa<select name="interes"><option>Reservar plaza</option><option>Quiero una clase de prueba</option></select></label>
+   <label>Me interesa<select name="interes"><option>Información</option><option>Quiero una clase de prueba</option></select></label>
    <button class="btn b-gold" type="submit">Enviar</button>
    <label class="lgl" style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" name="privacidad" required style="width:auto;margin-top:4px"> He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>.</label>
    <div class="ok" id="okres">¡Recibido! Te escribimos en breve.</div>
