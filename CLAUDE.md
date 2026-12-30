@@ -1,7 +1,8 @@
 # Zenzia · notas para Claude
 
 ## Webs de clientes con formulario (regla fija de Rafa)
-Toda web de cliente que tenga formulario de contacto/reserva se conecta a Zenzia:
+Toda web de cliente que tenga formulario de contacto/reserva Y cuyo cliente tenga panel en Zenzia se conecta a Zenzia
+(si el cliente no tiene panel, p. ej. Limpieza Vega, el formulario se deja como esté, p. ej. abriendo WhatsApp):
 - La web hace `POST https://app.zenzia.es/api/web-form/<company_id>` con JSON
   `{nombre, email, telefono, interes, mensaje, website}` (`website` = honeypot vacío).
 - Esa ruta (`app/api/web-form/[companyId]/route.ts`) guarda la solicitud en Notificaciones del panel
