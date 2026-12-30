@@ -6,8 +6,10 @@ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 const f=document.getElementById('fres');
 if(f)f.onsubmit=e=>{e.preventDefault();const b=f.querySelector('button'),ok=document.getElementById('okres');b.disabled=true;b.textContent='Enviando…';
 const fd=new FormData(f),v=k=>(fd.get(k)||'').toString().trim();
-// Copia al panel de Zenzia (bandeja de Notificaciones) para que la solicitud quede registrada.
-fetch('https://fztomfxebxovgqahkqsy.supabase.co/rest/v1/rpc/public_web_request',{method:'POST',headers:{apikey:'sb_publishable_xP24V2ahFJDonoeqoC2wiw_0Ina4oUO','Content-Type':'application/json'},body:JSON.stringify({p_company:'aea099f4-576c-45bc-aeb6-5e19ce35176b',p_full_name:v('nombre'),p_email:v('email'),p_phone:v('telefono'),p_message:'Web · Me interesa: '+v('interes')})}).catch(()=>{});
+// Copia al panel de Zenzia: Notificaciones + correo a la academia y confirmación al alumno.
+// Si Zenzia no responde, se guarda al menos en Notificaciones directamente.
+const zz={nombre:v('nombre'),email:v('email'),telefono:v('telefono'),interes:v('interes'),website:v('bot-field')};
+fetch('https://app.zenzia.es/api/web-form/aea099f4-576c-45bc-aeb6-5e19ce35176b',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(zz)}).then(r=>{if(!r.ok)throw 0}).catch(()=>fetch('https://fztomfxebxovgqahkqsy.supabase.co/rest/v1/rpc/public_web_request',{method:'POST',headers:{apikey:'sb_publishable_xP24V2ahFJDonoeqoC2wiw_0Ina4oUO','Content-Type':'application/json'},body:JSON.stringify({p_company:'aea099f4-576c-45bc-aeb6-5e19ce35176b',p_full_name:zz.nombre,p_email:zz.email,p_phone:zz.telefono,p_message:'Web · Me interesa: '+zz.interes})}).catch(()=>{}));
 fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()})
 .then(r=>{if(!r.ok)throw 0;ok.textContent='¡Recibido! Te escribimos en breve.';ok.style.display='block';b.textContent='Enviado';f.reset()})
 .catch(()=>{ok.textContent='No se ha podido enviar. Escríbenos a oposicionesgaro@gmail.com';ok.style.display='block';b.disabled=false;b.textContent='Enviar'})};
