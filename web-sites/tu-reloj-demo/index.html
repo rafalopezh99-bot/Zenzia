@@ -201,7 +201,7 @@ button{font:inherit;cursor:pointer}
 
 <section class="sec gift" id="packs">
  <div class="wrap">
-  <div class="box"><span class="kick" style="color:#ffd6d1">Packs regalo</span><h2>Reloj, pulsera y rosas en su caja</h2><p>Nuestros packs llegan listos para regalar: caja Tu Reloj, rosas eternas y bolsa roja. Para ella o para él.</p><a class="btn" href="#catalogo" style="background:#fff;color:var(--red);margin-top:22px" onclick="setTimeout(function(){var b=[].find.call(document.querySelectorAll('.chip'),function(x){return x.textContent==='Packs regalo'});b&&b.click()},50)">Ver packs</a><svg><use href="#crown"/></svg></div>
+  <div class="box"><span class="kick" style="color:#ffd6d1">Packs regalo</span><h2>Reloj, pulsera y rosas en su caja</h2><p>Nuestros packs llegan listos para regalar: caja Tu Reloj, rosas eternas y bolsa roja. Para ella o para él.</p><a class="btn" href="#catalogo" style="background:#fff;color:var(--red);margin-top:22px" onclick="setTimeout(function(){var b=[].find.call(document.querySelectorAll('.chip'),function(x){return x.textContent==='Pack rojo mujer'});b&&b.click()},50)">Ver packs</a><svg><use href="#crown"/></svg></div>
   <ul>
    <li><svg><use href="#check"/></svg><div><b>Pack rojo</b>Para ella: reloj, pulsera y rosas en caja roja.</div></li>
    <li><svg><use href="#check"/></svg><div><b>Pack negro</b>Para él: reloj, pulsera y rosas en caja negra.</div></li>
@@ -286,11 +286,11 @@ button{font:inherit;cursor:pointer}
     {id:5,n:'Reloj acero esfera azul',c:'Hombre',d:'Cronógrafo, brazalete de acero',p:50,a:{m:'b'}},
     {id:6,n:'Reloj acero clásico',c:'Hombre',d:'Esfera blanca, brazalete de acero',p:45,a:{m:'s'}},
     {id:7,n:'Reloj negro mate',c:'Hombre',d:'Caja y correa en negro',p:45,a:{m:'k'},tag:'new'},
-    {id:8,n:'Pack rojo dorado',c:'Packs regalo',d:'Reloj + pulsera + rosas en caja roja',p:55,a:{m:'g',box:'red'},tag:'new'},
-    {id:9,n:'Pack rojo plata',c:'Packs regalo',d:'Reloj + pulsera + rosas en caja roja',p:55,a:{m:'s',box:'red'}},
-    {id:10,n:'Pack negro caballero',c:'Packs regalo',d:'Reloj + pulsera + rosas en caja negra',p:55,a:{m:'b',box:'black'}},
-    {id:11,n:'Pack negro flores',c:'Packs regalo',d:'Reloj + pulsera + rosas rojas',p:60,a:{m:'g',box:'black'}},
-    {id:12,n:'Pack rojo rosé',c:'Packs regalo',d:'Reloj digital + pulsera + rosas',p:50,a:{m:'r',box:'red',sq:1,digital:1}}
+    {id:8,n:'Pack rojo dorado',c:'Pack rojo mujer',d:'Reloj + pulsera + rosas en caja roja',p:55,a:{m:'g',box:'red'},tag:'new'},
+    {id:9,n:'Pack rojo plata',c:'Pack rojo mujer',d:'Reloj + pulsera + rosas en caja roja',p:55,a:{m:'s',box:'red'}},
+    {id:10,n:'Pack negro caballero',c:'Pack negro hombre',d:'Reloj + pulsera + rosas en caja negra',p:55,a:{m:'b',box:'black'}},
+    {id:11,n:'Pack negro flores',c:'Pack negro hombre',d:'Reloj + pulsera + rosas rojas',p:60,a:{m:'g',box:'black'}},
+    {id:12,n:'Pack rojo rosé',c:'Pack rojo mujer',d:'Reloj digital + pulsera + rosas',p:50,a:{m:'r',box:'red',sq:1,digital:1}}
   ];
   var cart=[];try{cart=JSON.parse(localStorage.getItem('tr_cart')||'[]')}catch(e){}
   var eur=function(n){return n.toFixed(2).replace('.',',')+' €'};
@@ -309,7 +309,7 @@ button{font:inherit;cursor:pointer}
     }).catch(function(){init()});
   }
   function init(){
-    var cats=['Todo'].concat(P.map(function(x){return x.c}).filter(function(c,i,a){return a.indexOf(c)===i}));
+    var ORD=['Pack rojo mujer','Pack negro hombre','Mujer','Hombre'];var cats=['Todo'].concat(ORD,P.map(function(x){return x.c}).filter(function(c,i,a){return a.indexOf(c)===i&&ORD.indexOf(c)<0}));
     F.innerHTML='';
     cats.forEach(function(c){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=c;b.setAttribute('aria-pressed',c===cur);b.onclick=function(){cur=c;[].forEach.call(F.children,function(x){x.setAttribute('aria-pressed',x===b)});render()};F.appendChild(b)});
     Q.oninput=render;render();draw();
