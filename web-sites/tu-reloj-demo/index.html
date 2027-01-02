@@ -149,6 +149,7 @@ button{font:inherit;cursor:pointer}
 .modal h3{font-family:'Playfair Display',serif;font-size:32px;margin-bottom:8px}
 .modal p{color:#544c46;font-size:15px}
 .hero .b-red{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink)}.hero .b-red:hover{background:var(--gold2)}.gift .box{background:linear-gradient(135deg,var(--red3),var(--red2))}
+.price-ask{font-size:13px;font-weight:600;color:var(--red);letter-spacing:.02em}.card .ph img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -248,7 +249,7 @@ button{font:inherit;cursor:pointer}
  <div class="dh"><h3>Tu carrito</h3><button class="x" id="close-cart" type="button" aria-label="Cerrar">×</button></div>
  <div class="db" id="items"></div>
  <form class="co hide" id="checkout" novalidate>
-  <div class="tot"><span>Total</span><span id="total"></span></div>
+  <div class="tot" style="display:none"><span>Total</span><span id="total"></span></div>
   <input id="cn" placeholder="Nombre y apellidos" autocomplete="name">
   <input id="ct" placeholder="Teléfono" type="tel" autocomplete="tel">
   <input id="ca" placeholder="Dirección (calle, número, piso)" autocomplete="street-address">
@@ -279,18 +280,14 @@ button{font:inherit;cursor:pointer}
     return '<svg viewBox="0 0 200 200" role="img" aria-label=""><defs><pattern id="mesh'+c.m+'" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="rgba(0,0,0,.18)" stroke-width=".8"/></pattern></defs>'+(c.box?'':'')+strap+face+hands+box+'</svg>';
   }
   var P=[
-    {id:1,n:'Reloj malla dorado',c:'Mujer',d:'Esfera cuadrada, correa de malla',p:45,a:{m:'g',mesh:1,sq:1},tag:'new'},
-    {id:2,n:'Reloj malla plata',c:'Mujer',d:'Esfera cuadrada, correa de malla',p:45,a:{m:'s',mesh:1,sq:1}},
-    {id:3,n:'Reloj digital rosé',c:'Mujer',d:'Pantalla digital, brazalete de acero',p:39,a:{m:'r',sq:1,digital:1}},
-    {id:4,n:'Reloj brazalete dorado',c:'Mujer',d:'Esfera redonda con brillantes',p:49,o:42,a:{m:'g'}},
-    {id:5,n:'Reloj acero esfera azul',c:'Hombre',d:'Cronógrafo, brazalete de acero',p:50,a:{m:'b'}},
-    {id:6,n:'Reloj acero clásico',c:'Hombre',d:'Esfera blanca, brazalete de acero',p:45,a:{m:'s'}},
-    {id:7,n:'Reloj negro mate',c:'Hombre',d:'Caja y correa en negro',p:45,a:{m:'k'},tag:'new'},
-    {id:8,n:'Pack rojo dorado',c:'Pack rojo mujer',d:'Reloj + pulsera + rosas en caja roja',p:55,a:{m:'g',box:'red'},tag:'new'},
-    {id:9,n:'Pack rojo plata',c:'Pack rojo mujer',d:'Reloj + pulsera + rosas en caja roja',p:55,a:{m:'s',box:'red'}},
-    {id:10,n:'Pack negro caballero',c:'Pack negro hombre',d:'Reloj + pulsera + rosas en caja negra',p:55,a:{m:'b',box:'black'}},
-    {id:11,n:'Pack negro flores',c:'Pack negro hombre',d:'Reloj + pulsera + rosas rojas',p:60,a:{m:'g',box:'black'}},
-    {id:12,n:'Pack rojo rosé',c:'Pack rojo mujer',d:'Reloj digital + pulsera + rosas',p:50,a:{m:'r',box:'red',sq:1,digital:1}}
+    {id:1,n:'Pack rojo con brillantes',c:'Pack rojo mujer',d:'Reloj dorado con brillantes, pulsera de tréboles y rosas eternas en caja roja',photo:'img/pack-rojo.jpg',tag:'new'},
+    {id:2,n:'Pack negro bicolor',c:'Pack negro hombre',d:'Reloj cronógrafo plata y oro, pulsera de eslabones y rosas rojas en caja negra',photo:'img/pack-negro.jpg',tag:'new'},
+    {id:3,n:'Reloj digital dorado',c:'Mujer',d:'Esfera redonda digital, brazalete dorado',photo:'img/digital-dorado.jpg'},
+    {id:4,n:'Reloj digital bicolor',c:'Mujer',d:'Esfera cuadrada con brillantes, plata y rosé',photo:'img/digital-bicolor.jpg'},
+    {id:5,n:'Reloj digital con brillantes',c:'Mujer',d:'Esfera cuadrada con brillantes. En plata o dorado',photo:'img/digital-duo.jpg'},
+    {id:6,n:'Reloj acero esfera azul',c:'Hombre',d:'Cronógrafo, brazalete de acero',a:{m:'b'}},
+    {id:7,n:'Reloj acero clásico',c:'Hombre',d:'Esfera blanca, brazalete de acero',a:{m:'s'}},
+    {id:8,n:'Reloj negro mate',c:'Hombre',d:'Caja y correa en negro',a:{m:'k'}}
   ];
   var cart=[];try{cart=JSON.parse(localStorage.getItem('tr_cart')||'[]')}catch(e){}
   var eur=function(n){return n.toFixed(2).replace('.',',')+' €'};
@@ -322,7 +319,7 @@ button{font:inherit;cursor:pointer}
       var d=document.createElement('article');d.className='card';
       var tag=x.o?'<span class="tag">Oferta</span>':(x.tag?'<span class="tag new">Novedad</span>':'');
       d.innerHTML='<div class="ph">'+tag+pic(x)+'</div><div class="body"><span class="cat">'+esc(x.c)+'</span><h3>'+esc(x.n)+'</h3><span class="d">'+esc(x.d)+'</span>'+
-        '<div class="row"><span class="price'+(x.o?' sale':'')+'">'+eur(price(x))+(x.o?'<s>'+eur(x.p)+'</s>':'')+'</span><button class="add" type="button" aria-label="Añadir '+esc(x.n)+' al carrito">+</button></div></div>';
+        '<div class="row"><span class="price-ask">Consúltanos</span><button class="add" type="button" aria-label="Añadir '+esc(x.n)+' al carrito">+</button></div></div>';
       var b=d.querySelector('.add');
       if(x.out){b.disabled=true;b.textContent='–';b.title='Agotado'}
       b.onclick=function(){add(x.id);b.textContent='✓';b.classList.add('ok');setTimeout(function(){b.textContent='+';b.classList.remove('ok')},1200)};
@@ -342,7 +339,7 @@ button{font:inherit;cursor:pointer}
     cart.forEach(function(c,i){
       var x=P.find(function(p){return p.id===c.id});
       var r=document.createElement('div');r.className='it';
-      r.innerHTML='<div class="mini">'+pic(x)+'</div><div><h4>'+esc(x.n)+'</h4><div class="qty"><button type="button" aria-label="Quitar uno">−</button><span>'+c.q+'</span><button type="button" aria-label="Añadir uno">+</button></div></div><span class="p">'+eur(price(x)*c.q)+'</span>';
+      r.innerHTML='<div class="mini">'+pic(x)+'</div><div><h4>'+esc(x.n)+'</h4><div class="qty"><button type="button" aria-label="Quitar uno">−</button><span>'+c.q+'</span><button type="button" aria-label="Añadir uno">+</button></div></div><span class="p"></span>';
       var b=r.querySelectorAll('.qty button');
       b[0].onclick=function(){c.q--;if(c.q<1)cart.splice(i,1);save()};
       b[1].onclick=function(){c.q++;save()};
@@ -364,8 +361,8 @@ button{font:inherit;cursor:pointer}
     var w=window.open('','_blank');
     var finish=function(num,tot){
       var lines=['¡Hola Tu Reloj! 👑 Quiero hacer este pedido ('+num+'):',''];
-      cart.forEach(function(c){var x=P.find(function(p){return p.id===c.id});lines.push('• '+c.q+' x '+x.n+' – '+eur(price(x)*c.q))});
-      lines.push('','Total: '+eur(tot),'Pago: contra reembolso','','Nombre: '+v('cn'),'Teléfono: '+v('ct'),'Dirección: '+v('ca')+', '+v('cp')+' '+v('cc'));
+      cart.forEach(function(c){var x=P.find(function(p){return p.id===c.id});lines.push('• '+c.q+' x '+x.n)});
+      lines.push('','Pago: contra reembolso','','Nombre: '+v('cn'),'Teléfono: '+v('ct'),'Dirección: '+v('ca')+', '+v('cp')+' '+v('cc'));
       var url='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));
       if(w){w.location.href=url}else{location.href=url}
       document.getElementById('onum').textContent=num;
