@@ -108,7 +108,7 @@ button{font:inherit;cursor:pointer}
 .faq p{margin-top:10px;color:#544c46;font-size:15px}
 /* Pie */
 .ft{background:var(--ink);color:#bdb4ad;padding:52px 0 28px;font-size:14px}
-.ft .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.ft .wrap{display:grid;grid-template-columns:2fr 1fr;gap:30px}
 .ft h4{color:#fff;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
 .ft a{text-decoration:none;display:block;margin:6px 0}.ft a:hover{color:var(--gold2)}
 .ft .copy{grid-column:1/-1;border-top:1px solid #2a2524;padding-top:20px;margin-top:10px;font-size:12px}
@@ -167,7 +167,7 @@ button{font:inherit;cursor:pointer}
 <header class="hd">
  <div class="wrap">
   <a class="logo" href="#"><svg><use href="#crown"/></svg><b>TU RELOJ</b></a>
-  <nav class="nav"><a href="#catalogo">Catálogo</a><a href="#packs">Packs regalo</a><a href="#como">Cómo pedir</a><a href="#dudas">Dudas</a></nav>
+  <nav class="nav"><a href="#catalogo">Catálogo</a></nav>
   <button class="cartb" id="open-cart" type="button" aria-label="Abrir carrito"><svg><use href="#cart"/></svg>Carrito<span id="count"></span></button>
  </div>
 </header>
@@ -196,40 +196,6 @@ button{font:inherit;cursor:pointer}
   <div class="sh"><div><span class="kick" style="color:var(--red)">Catálogo</span><h2>Elige el tuyo</h2></div><input class="search" id="q" type="search" placeholder="Buscar en el catálogo" aria-label="Buscar"></div>
   <div class="chips" id="filters" style="margin-bottom:22px"></div>
   <div class="grid" id="grid"></div>
-  <p class="note">Imágenes de ejemplo. Cada producto lleva su foto real, que se sube desde el panel.</p>
- </div>
-</section>
-
-<section class="sec gift" id="packs">
- <div class="wrap">
-  <div class="box"><span class="kick" style="color:#ffd6d1">Packs regalo</span><h2>Reloj, pulsera y rosas en su caja</h2><p>Nuestros packs llegan listos para regalar: caja Tu Reloj, rosas eternas y bolsa roja. Para ella o para él.</p><a class="btn" href="#catalogo" style="background:#fff;color:var(--red);margin-top:22px" onclick="setTimeout(function(){var b=[].find.call(document.querySelectorAll('.chip'),function(x){return x.textContent==='Pack rojo mujer'});b&&b.click()},50)">Ver packs</a><svg><use href="#crown"/></svg></div>
-  <ul>
-   <li><svg><use href="#check"/></svg><div><b>Pack rojo</b>Para ella: reloj, pulsera y rosas en caja roja.</div></li>
-   <li><svg><use href="#check"/></svg><div><b>Pack negro</b>Para él: reloj, pulsera y rosas en caja negra.</div></li>
-   <li><svg><use href="#check"/></svg><div><b>Envoltorio incluido</b>Bolsa Tu Reloj con cada pedido.</div></li>
-   <li><svg><use href="#check"/></svg><div><b>Combina como quieras</b>Añade cualquier reloj a la caja que prefieras.</div></li>
-  </ul>
- </div>
-</section>
-
-<section class="sec how" id="como">
- <div class="wrap">
-  <div class="sh"><div><span class="kick" style="color:var(--red)">Así de fácil</span><h2>Cómo hacer tu pedido</h2></div></div>
-  <div class="steps">
-   <div class="step"><span>1</span><h3>Añade al carrito</h3><p>Elige los relojes o packs que quieras.</p></div>
-   <div class="step"><span>2</span><h3>Envía por WhatsApp</h3><p>Rellena tus datos y pulsa «Hacer pedido». Se abre WhatsApp con tu pedido escrito.</p></div>
-   <div class="step"><span>3</span><h3>Paga al recibirlo</h3><p>Te confirmamos el envío y pagas en efectivo al repartidor.</p></div>
-  </div>
- </div>
-</section>
-
-<section class="sec" id="dudas">
- <div class="wrap faq">
-  <div class="sh"><div><span class="kick" style="color:var(--red)">Dudas</span><h2>Preguntas frecuentes</h2></div></div>
-  <details><summary>¿Cómo pago?</summary><p>Contra reembolso: pagas en efectivo al repartidor cuando recibes el pedido. No tienes que pagar nada por adelantado.</p></details>
-  <details><summary>¿Cuánto tarda el envío?</summary><p>Normalmente entre 24 y 72 horas laborables desde que confirmamos tu pedido por WhatsApp.</p></details>
-  <details><summary>¿Puedo cambiar o devolver?</summary><p>No se hacen cambios ni devoluciones. Si tienes cualquier duda antes de pedir, escríbenos y te mandamos más fotos o vídeos.</p></details>
-  <details><summary>¿Viene preparado para regalar?</summary><p>Sí. Todos los pedidos van con caja y bolsa Tu Reloj.</p></details>
  </div>
 </section>
 
@@ -237,7 +203,6 @@ button{font:inherit;cursor:pointer}
  <div class="wrap">
   <div><a class="logo" href="#" style="color:#fff"><svg><use href="#crown"/></svg><b>TU RELOJ</b></a><p style="margin-top:12px;max-width:300px">No es solo un reloj, es un regalo perfecto.</p></div>
   <div><h4>Contacto</h4><a href="https://wa.me/34697137428" target="_blank" rel="noopener">WhatsApp 697 13 74 28</a><a href="https://www.instagram.com/tu.reloj_/" target="_blank" rel="noopener">Instagram @tu.reloj_</a><a href="https://www.tiktok.com/@tu.reloj_" target="_blank" rel="noopener">TikTok @tu.reloj_</a></div>
-  <div><h4>Información</h4><a href="#como">Cómo pedir</a><a href="#dudas">Envíos y pagos</a><a href="#">Aviso legal</a><a href="#">Privacidad</a></div>
   <div class="copy">© 2026 Tu Reloj</div>
  </div>
 </footer>
@@ -294,7 +259,7 @@ button{font:inherit;cursor:pointer}
   var price=function(x){return x.o||x.p};
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function pic(x){return x.photo?'<img src="'+esc(x.photo)+'" alt="" loading="lazy">':art(x.a||{})}
-  var F=document.getElementById('filters'),G=document.getElementById('grid'),Q=document.getElementById('q'),cur='Todo';
+  var F=document.getElementById('filters'),G=document.getElementById('grid'),Q=document.getElementById('q'),cur='Pack rojo mujer';
 
   function load(){
     if(!SHOP_ID){init();return}
@@ -306,7 +271,7 @@ button{font:inherit;cursor:pointer}
     }).catch(function(){init()});
   }
   function init(){
-    var ORD=['Pack rojo mujer','Pack negro hombre','Mujer','Hombre'];var cats=['Todo'].concat(ORD,P.map(function(x){return x.c}).filter(function(c,i,a){return a.indexOf(c)===i&&ORD.indexOf(c)<0}));
+    var ORD=['Pack rojo mujer','Pack negro hombre','Mujer','Hombre'];var cats=[].concat(ORD,P.map(function(x){return x.c}).filter(function(c,i,a){return a.indexOf(c)===i&&ORD.indexOf(c)<0}));
     F.innerHTML='';
     cats.forEach(function(c){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=c;b.setAttribute('aria-pressed',c===cur);b.onclick=function(){cur=c;[].forEach.call(F.children,function(x){x.setAttribute('aria-pressed',x===b)});render()};F.appendChild(b)});
     Q.oninput=render;render();draw();
